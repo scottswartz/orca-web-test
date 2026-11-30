@@ -538,6 +538,52 @@ textarea.orca-node-input {
     padding-top: 4px;
 }
 
+/* DBC Export Unit Conversions tooltip: charcoal popup with white text. The popup is Syncfusion's,
+   outside the component, so scoped CSS can't reach it; :has picks only the popup holding that table. */
+.e-tooltip-wrap:has(.orca-dbc-conversion-tip) {
+    background: #36454f;
+    border-color: #36454f;
+    opacity: 1;
+}
+
+    .e-tooltip-wrap:has(.orca-dbc-conversion-tip) .e-tip-content {
+        background: #36454f;
+        color: #fff;
+    }
+
+    .e-tooltip-wrap:has(.orca-dbc-conversion-tip) .e-arrow-tip-inner {
+        color: #36454f;
+    }
+
+    .e-tooltip-wrap:has(.orca-dbc-conversion-tip) .e-arrow-tip-outer.e-tip-bottom {
+        border-top-color: #36454f;
+    }
+
+    .e-tooltip-wrap:has(.orca-dbc-conversion-tip) .e-arrow-tip-outer.e-tip-top {
+        border-bottom-color: #36454f;
+    }
+
+    .e-tooltip-wrap:has(.orca-dbc-conversion-tip) .e-arrow-tip-outer.e-tip-left {
+        border-right-color: #36454f;
+    }
+
+    .e-tooltip-wrap:has(.orca-dbc-conversion-tip) .e-arrow-tip-outer.e-tip-right {
+        border-left-color: #36454f;
+    }
+
+/* DBC Export: the wizard stretches to the dialog's height when it's resized or maximized */
+.orca-dbc-export-sized.e-dialog {
+    display: flex;
+    flex-direction: column;
+}
+
+    .orca-dbc-export-sized .e-dlg-content {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+    }
+
 /* Guided Add's Progress tab sits outside the dialog */
 .orca-wizard-dialog-tabbed.e-dialog {
     overflow: visible;
@@ -680,6 +726,19 @@ textarea.orca-node-input {
     cursor: pointer;
     transition: background-color .15s, color .15s;
 }
+
+    /* A grid column holding only the navigate button: just wide enough for it (22px + 2px each side).
+       Add CustomAttributes class "orca-nav-cell" to the GridColumn and give it Width="26" */
+    .e-grid .e-rowcell.orca-nav-cell,
+    .e-grid .e-headercell.orca-nav-cell {
+        padding: 0 2px !important;
+        text-overflow: clip;
+    }
+
+        .e-grid .e-headercell.orca-nav-cell .e-headercelldiv {
+            padding: 0;
+            margin: 0;
+        }
 
     /* Drawn arrow-in-a-ring; currentColor so hover/disabled colours apply */
     .orca-navigate-icon {

@@ -103,7 +103,7 @@
     margin-left: .15rem;
     padding: .05rem .35rem;
     border-radius: var(--orca-border-radius);
-    background: var(--orca-color-primary-dark);
+    background: var(--orca-color-text-muted);
     color: var(--orca-color-text-on-primary);
     font-family: Consolas, "Cascadia Mono", monospace;
     font-size: .8125rem;
@@ -235,10 +235,6 @@
     z-index: 2;
     top: .75rem;
     right: .75rem;
-    padding: .1rem;
-    border-radius: var(--orca-border-radius);
-    background: var(--orca-color-bg);
-    color: #212529;
 }
 
 .orca-base-expression .orca-base-expression-message[b-yjyt9w0j3g] {
@@ -993,6 +989,92 @@
     gap: .4rem;
     font-size: var(--orca-font-size-sm);
     color: var(--orca-color-text-muted);
+}
+/* _content/Orca.UI/CAN/CanCommandDetail.razor.rz.scp.css */
+/* Sits at the bottom of the field row, level with the inputs */
+.orca-command-send[b-8vuls4r4j3] {
+    justify-content: flex-end;
+    flex: 0 0 auto;
+}
+
+.orca-command-send-btn[b-8vuls4r4j3] {
+    height: 30px;
+    padding: 2px 16px;
+    font: inherit;
+    color: #fff;
+    background-color: var(--orca-color-primary);
+    border: none;
+    border-radius: var(--orca-border-radius);
+    cursor: pointer;
+}
+/* _content/Orca.UI/CAN/CanCommandSummary.razor.rz.scp.css */
+.orca-command-transmitting[b-8jsywdmkwu] {
+    color: var(--orca-color-success);
+}
+/* _content/Orca.UI/CAN/CanConnectBar.razor.rz.scp.css */
+.orca-can-connect-bar[b-qadlxnwg6f] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+}
+
+    .orca-can-connect-bar .orca-cell-select[b-qadlxnwg6f] {
+        width: auto;
+        min-width: 110px;
+    }
+
+.orca-can-light[b-qadlxnwg6f] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-left: 6px;
+    background-color: var(--orca-color-faded);
+}
+
+.orca-can-light-ok[b-qadlxnwg6f] {
+    background-color: var(--orca-color-success);
+}
+
+.orca-can-light-warning[b-qadlxnwg6f] {
+    background-color: var(--orca-color-warning);
+}
+
+.orca-can-light-error[b-qadlxnwg6f] {
+    background-color: var(--orca-color-error);
+}
+
+.orca-can-state[b-qadlxnwg6f] {
+    color: var(--orca-color-text-muted);
+}
+
+/* The main action, so it looks like a button and not a toolbar link */
+.orca-can-connect[b-qadlxnwg6f] {
+    padding: 3px 12px;
+    color: #fff;
+    background-color: var(--orca-color-primary);
+    border-radius: var(--orca-border-radius);
+}
+
+    .orca-can-connect:disabled[b-qadlxnwg6f] {
+        opacity: 0.5;
+    }
+
+/* Bordered so they read as dropdowns, not text */
+.orca-can-connect-bar .orca-cell-select[b-qadlxnwg6f] {
+    height: 28px;
+    padding: 2px 6px;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-can-connect-bar .orca-can-device[b-qadlxnwg6f] {
+    max-width: 220px;
+}
+
+.orca-can-label[b-qadlxnwg6f] {
+    font-weight: 600;
 }
 /* _content/Orca.UI/CAN/CanMessageLinkTxDetail.razor.rz.scp.css */
 /* CSS for CanMessageLinkTxDetail component */
@@ -1949,11 +2031,62 @@
     font-weight: 600;
     color: var(--orca-color-text);
 }
+/* _content/Orca.UI/CAN/CanTrace.razor.rz.scp.css */
+.orca-can-trace[b-0jqptzsbo9] {
+    overflow: auto;
+    height: calc(100vh - 220px);
+}
+
+.orca-can-trace-table[b-0jqptzsbo9] {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+    .orca-can-trace-table th[b-0jqptzsbo9] {
+        position: sticky;
+        top: 0;
+        background-color: var(--orca-color-surface);
+        border-bottom: 1px solid var(--orca-color-border);
+        text-align: left;
+        padding: 4px 8px;
+    }
+
+    .orca-can-trace-table td[b-0jqptzsbo9] {
+        padding: 2px 8px;
+    }
+
+.orca-num[b-0jqptzsbo9] {
+    text-align: right;
+}
+
+.orca-mono[b-0jqptzsbo9] {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.orca-can-trace-signals td[b-0jqptzsbo9] {
+    color: var(--orca-color-text-muted);
+    font-size: 0.9em;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--orca-color-border);
+}
+
+.orca-can-trace-unknown td[b-0jqptzsbo9] {
+    color: var(--orca-color-warning);
+    border-bottom: 1px solid var(--orca-color-border);
+}
+
+.orca-can-trace-summary[b-0jqptzsbo9],
+.orca-can-trace-empty[b-0jqptzsbo9] {
+    color: var(--orca-color-text-muted);
+    margin: 0 8px;
+}
 /* _content/Orca.UI/CAN/DBC/DbcExport.razor.rz.scp.css */
 .orca-dbc-export[b-7ijyeie9i7] {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: .75rem;
+    min-height: 0;
 }
 
     .orca-dbc-export p[b-7ijyeie9i7] {
@@ -1971,7 +2104,8 @@
     gap: .75rem 1.25rem;
 }
 
-.orca-dbc-export-transmitter[b-7ijyeie9i7] {
+.orca-dbc-export-transmitter[b-7ijyeie9i7],
+.orca-dbc-export-target-device[b-7ijyeie9i7] {
     flex: 1 1 200px;
     min-width: 0;
 }
@@ -2113,13 +2247,192 @@
     padding: 0 0 0 .4rem;
     vertical-align: baseline;
 }
+
+/* Wizard: copied from CanSignalWizard.razor.css (scoped CSS doesn't reach here) */
+
+/* Step bar: an icon per step joined by lines, label underneath; done steps go green with a tick */
+.orca-wizard-steps[b-7ijyeie9i7] {
+    display: flex;
+    align-items: flex-start;
+    margin: .1rem 0 .25rem;
+    padding: 0;
+    list-style: none;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-wizard-step[b-7ijyeie9i7] {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+    width: 96px;
+    text-align: center;
+}
+
+.orca-wizard-step-icon[b-7ijyeie9i7] {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--orca-color-border);
+    border-radius: 50%;
+    background: var(--orca-color-bg);
+    color: var(--orca-color-text-muted);
+}
+
+    .orca-wizard-step-icon svg[b-7ijyeie9i7] {
+        width: 15px;
+        height: 15px;
+    }
+
+.orca-wizard-step-on[b-7ijyeie9i7] {
+    color: var(--orca-color-text);
+    font-weight: 600;
+}
+
+    .orca-wizard-step-on .orca-wizard-step-icon[b-7ijyeie9i7] {
+        border-color: var(--orca-color-primary);
+        background: var(--orca-color-primary);
+        color: var(--orca-color-text-on-primary);
+    }
+
+.orca-wizard-step-done .orca-wizard-step-icon[b-7ijyeie9i7] {
+    border-color: var(--orca-color-success);
+    background: var(--orca-color-success);
+    color: var(--orca-color-text-on-primary);
+}
+
+/* Lines sit level with the middle of the icons */
+.orca-wizard-step-line[b-7ijyeie9i7] {
+    flex: 1;
+    height: 2px;
+    margin-top: 14px;
+    background: var(--orca-color-border);
+}
+
+.orca-wizard-step-line-done[b-7ijyeie9i7] {
+    background: var(--orca-color-success);
+}
+
+/* Same height on every step, so the buttons don't jump */
+.orca-wizard-body[b-7ijyeie9i7] {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: .75rem;
+    min-height: 280px;
+}
+
+.orca-wizard-hint[b-7ijyeie9i7] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-wizard-footer[b-7ijyeie9i7] {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    width: 100%;
+    padding-top: .75rem;
+    border-top: 1px solid var(--orca-color-border);
+}
+
+.orca-wizard-footer-gap[b-7ijyeie9i7] {
+    flex: 1;
+}
+
+.orca-wizard-cancel[b-7ijyeie9i7] {
+    padding-left: 0;
+    color: var(--orca-color-text-muted);
+    text-decoration: none;
+}
+
+    .orca-wizard-cancel:hover[b-7ijyeie9i7] {
+        color: var(--orca-color-text);
+    }
+
+.orca-dbc-export-unconverted[b-7ijyeie9i7] {
+    margin: .25rem 0 0;
+    padding-left: 1.25rem;
+}
+
+/* Unit Conversions grid: 200px at the normal size, then takes the extra height when the dialog is resized or
+   maximized. The absolute inner div has a definite height, so the grid's Height="100%" always resolves. */
+.orca-dbc-export-conversions[b-7ijyeie9i7] {
+    position: relative;
+    flex: 1 1 200px;
+    min-height: 200px;
+}
+
+.orca-dbc-export-conversions-fill[b-7ijyeie9i7] {
+    position: absolute;
+    inset: 0;
+}
+
+/* Unit Conversions row tooltip: Unit, Factor, Offset, Min, Max as Configured and Exported */
+/* Charcoal background with white text; the popup around it is set to match in orca-grid.css */
+.orca-dbc-conversion-tip[b-7ijyeie9i7] {
+    background: #36454f;
+    color: #fff;
+    border-collapse: collapse;
+    font-size: var(--orca-font-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+    .orca-dbc-conversion-tip th[b-7ijyeie9i7],
+    .orca-dbc-conversion-tip td[b-7ijyeie9i7] {
+        padding: .15rem .6rem;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    /* Column and row headers */
+    .orca-dbc-conversion-tip th[b-7ijyeie9i7] {
+        font-weight: 700;
+    }
+
+    .orca-dbc-conversion-tip thead th[b-7ijyeie9i7] {
+        border-bottom: 1px solid currentColor;
+    }
+
+    .orca-dbc-conversion-tip tbody th[b-7ijyeie9i7] {
+        padding-left: 0;
+    }
+
+/* Values the conversion changed */
+.orca-dbc-conversion-tip-changed td[b-7ijyeie9i7] {
+    font-weight: 700;
+}
 /* _content/Orca.UI/CAN/DBC/DbcExportDialog.razor.rz.scp.css */
-/* Title with the help button beside it */
+/* Title with the help and maximize buttons beside it */
 .orca-dbc-export-header[b-5vkrm0qei3] {
     display: inline-flex;
     align-items: center;
     gap: .5rem;
+    user-select: none;
 }
+
+/* Maximize / Restore Down, same as the Export Sensor Calibration dialog. The icons come from orca-floating-window.css. */
+.orca-dbc-export-max-btn[b-5vkrm0qei3] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--orca-border-radius);
+    color: inherit;
+    cursor: pointer;
+}
+
+    .orca-dbc-export-max-btn:hover[b-5vkrm0qei3] {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
 /* _content/Orca.UI/CAN/DBC/DbcImport_MapUnits.razor.rz.scp.css */
 .orca-map-units-progress[b-zqtp5r3hyz] {
     margin: 0 0 .5rem;
@@ -2608,6 +2921,76 @@
 
 .orca-mobile-mode .orca-po-field[b-nl4kol8qjg] {
     padding: .6rem .8rem;
+}
+/* _content/Orca.UI/CAN/SendMultipleCommands.razor.rz.scp.css */
+.orca-send-ok[b-ez5e2q7mvo] {
+    color: var(--orca-color-success);
+    margin: 0 8px;
+}
+
+.orca-send-cyclic[b-ez5e2q7mvo] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 8px;
+}
+
+.orca-send-hz[b-ez5e2q7mvo] {
+    width: 70px;
+}
+
+.orca-send-transmitting[b-ez5e2q7mvo] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--orca-color-success);
+}
+
+/* Blinks while the command is going out */
+.orca-send-dot[b-ez5e2q7mvo] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--orca-color-success);
+    animation: orca-send-blink-b-ez5e2q7mvo 1s infinite;
+}
+
+@keyframes orca-send-blink-b-ez5e2q7mvo {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+/* The editors are borderless for grid cells; in this form they need to look like boxes */
+.orca-node-fields[b-ez5e2q7mvo]  .orca-cell-input,
+.orca-node-fields[b-ez5e2q7mvo]  .orca-cell-select {
+    height: 30px;
+    padding: 2px 10px;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-send-actions[b-ez5e2q7mvo] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1rem;
+}
+
+    .orca-send-actions .orca-node-input[b-ez5e2q7mvo] {
+        width: 240px;
+    }
+
+/* Labels read as headings over their boxes */
+.orca-node-fields .orca-node-field-label[b-ez5e2q7mvo] {
+    font-weight: 600;
+    color: var(--orca-color-text);
+}
+
+/* Wide enough for the HEX/BIN text */
+[b-ez5e2q7mvo] .orca-send-format.e-switch-wrapper {
+    width: 60px;
 }
 /* _content/Orca.UI/Components/HexOrDecEditor.razor.rz.scp.css */
 .orca-hexdec[b-bwvk69ugab] {
@@ -6660,6 +7043,285 @@
     font-size: 11px;
     color: var(--orca-color-text-muted);
 }
+/* _content/Orca.UI/Looms/AddCavity.razor.rz.scp.css */
+.orca-add-cavity[b-hlhi46t7gb] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.orca-add-cavity-footer[b-hlhi46t7gb] {
+    display: flex;
+    justify-content: flex-end;
+    gap: .4rem;
+    width: 100%;
+}
+/* _content/Orca.UI/Looms/CavitySearch.razor.rz.scp.css */
+/* Same frame and header as Power Status */
+.orca-cavity-search[b-iq505rrm4b] {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    overflow: hidden;
+}
+
+.orca-cavity-search-title[b-iq505rrm4b] {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    font-weight: 600;
+    background: linear-gradient(180deg, #eef5fb 0%, #dfebf6 100%);
+    border-bottom: 1px solid var(--orca-color-border);
+}
+
+.orca-cavity-search-toolbar[b-iq505rrm4b] {
+    flex: 0 0 auto;
+    padding: 6px 8px;
+}
+
+    .orca-cavity-search-toolbar input[b-iq505rrm4b] {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+.orca-cavity-search-grid[b-iq505rrm4b] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* _content/Orca.UI/Looms/MapGrounds.razor.rz.scp.css */
+/* The page's filters + grid fill the space down to the bottom of the panel.
+   orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the filters leave */
+.orca-map-fill[b-0q35mjjwtr] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 240px;
+}
+
+.orca-map-fill-toolbar[b-0q35mjjwtr] {
+    flex: 0 0 auto;
+}
+
+.orca-map-fill-grid[b-0q35mjjwtr] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* _content/Orca.UI/Looms/MapOthers.razor.rz.scp.css */
+/* The page's filters + grid fill the space down to the bottom of the panel.
+   orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the filters leave */
+.orca-map-fill[b-6n3be80lhn] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 240px;
+}
+
+.orca-map-fill-toolbar[b-6n3be80lhn] {
+    flex: 0 0 auto;
+}
+
+.orca-map-fill-grid[b-6n3be80lhn] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* _content/Orca.UI/Looms/MapPower.razor.rz.scp.css */
+/* The page's filters + grid fill the space down to the bottom of the panel.
+   orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the filters leave */
+.orca-map-fill[b-yf4xfzrj9t] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 240px;
+}
+
+.orca-map-fill-toolbar[b-yf4xfzrj9t] {
+    flex: 0 0 auto;
+}
+
+.orca-map-fill-grid[b-yf4xfzrj9t] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Grid + side panel side by side; both are the grid's full height */
+.orca-map-split[b-yf4xfzrj9t] {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.orca-map-split-main[b-yf4xfzrj9t] {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.orca-map-side[b-yf4xfzrj9t] {
+    flex: 0 0 360px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Power Status on top; Search Cavities below gets the larger share */
+.orca-map-side-top[b-yf4xfzrj9t] {
+    flex: 2 1 0;
+    min-height: 0;
+}
+
+.orca-map-side-bottom[b-yf4xfzrj9t] {
+    flex: 3 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* _content/Orca.UI/Looms/MapSignalInputs.razor.rz.scp.css */
+/* The page's filters + grid fill the space down to the bottom of the panel.
+   orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the filters leave */
+.orca-map-fill[b-fys3o2q62n] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 240px;
+}
+
+.orca-map-fill-toolbar[b-fys3o2q62n] {
+    flex: 0 0 auto;
+}
+
+.orca-map-fill-grid[b-fys3o2q62n] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* _content/Orca.UI/Looms/PowerStatus.razor.rz.scp.css */
+.orca-power-status[b-6zcqgjvlbr] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    overflow: hidden;
+}
+
+/* Not an Output (or nothing selected): greyed out */
+.orca-power-status-disabled[b-6zcqgjvlbr] {
+    opacity: .55;
+}
+
+.orca-power-status-title[b-6zcqgjvlbr] {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    font-weight: 600;
+    background: linear-gradient(180deg, #eef5fb 0%, #dfebf6 100%);
+    border-bottom: 1px solid var(--orca-color-border);
+}
+
+.orca-power-status-cavity[b-6zcqgjvlbr] {
+    margin-left: 6px;
+    font-weight: normal;
+    color: var(--orca-color-faded);
+}
+
+.orca-power-status-note[b-6zcqgjvlbr] {
+    padding: 8px;
+    color: var(--orca-color-faded);
+}
+
+/* The table scrolls inside the panel; its header stays put */
+.orca-power-status-table-wrap[b-6zcqgjvlbr] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.orca-power-status-table[b-6zcqgjvlbr] {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--orca-font-size-sm);
+}
+
+    .orca-power-status-table th[b-6zcqgjvlbr] {
+        position: sticky;
+        top: 0;
+        background: #f4f8fc;
+        text-align: left;
+        padding: 3px 8px;
+        border-bottom: 1px solid var(--orca-color-border);
+    }
+
+    .orca-power-status-table td[b-6zcqgjvlbr] {
+        padding: 2px 8px;
+        border-bottom: 1px solid #e6e9ec;
+    }
+
+.orca-power-status-num[b-6zcqgjvlbr] {
+    text-align: right !important;
+    width: 60px;
+}
+
+.orca-power-status-btn-col[b-6zcqgjvlbr] {
+    width: 32px;
+    text-align: center;
+}
+
+/* Two stat tiles under the table: label on top, big number below */
+.orca-power-status-tiles[b-6zcqgjvlbr] {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border-top: 1px solid var(--orca-color-border);
+}
+
+.orca-power-status-tile[b-6zcqgjvlbr] {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 6px;
+    background: #ededed;
+    border-radius: 8px;
+}
+
+.orca-power-status-tile-label[b-6zcqgjvlbr] {
+    font-family: var(--orca-font-content);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #444;
+}
+
+.orca-power-status-tile-value[b-6zcqgjvlbr] {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.orca-power-status-ok .orca-power-status-tile-value[b-6zcqgjvlbr] {
+    color: #1a9e55;
+}
+
+.orca-power-status-over .orca-power-status-tile-value[b-6zcqgjvlbr] {
+    color: var(--orca-color-error-text);
+}
 /* _content/Orca.UI/Looms/SearchCavitiess.razor.rz.scp.css */
 /* CSS for SearchConnections component */
 /* _content/Orca.UI/Mobile/MobileHome.razor.rz.scp.css */
@@ -7153,57 +7815,62 @@
 /* CalibrationForm. Layout only: colours, fonts and spacing come from the --orca-* theme variables,
    and the chip / pull-up / table styles match the SensorCalibration page. */
 
+/* One row: the switches on the left, the buttons on the right (never pushed to a second line).
+   A switched-on resistor adds its value box under its switch. */
 .orca-cal-head[b-iqaerqpimp] {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: .75rem 1.5rem;
+    gap: 1.5rem;
     margin-bottom: .75rem;
 }
 
 .orca-cal-options[b-iqaerqpimp] {
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: .75rem 2rem;
+    gap: .5rem 2rem;
 }
 
-.orca-cal-pullup[b-iqaerqpimp] {
+/* Switch on top, value box underneath */
+.orca-cal-resistor[b-iqaerqpimp] {
     display: flex;
     flex-direction: column;
     gap: .4rem;
 }
 
+/* Label + switch. Same height as the buttons, so the top row lines up. */
 .orca-cal-switch[b-iqaerqpimp] {
     display: inline-flex;
     align-items: center;
     gap: .6rem;
+    min-height: 31px;
     margin: 0;
 }
 
     .orca-cal-switch .orca-field-label[b-iqaerqpimp] {
         margin: 0;
+        white-space: nowrap;
     }
 
-/* Keeps its space when hidden so the grid doesn't move */
-.orca-cal-pullup-ohms[b-iqaerqpimp] {
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s;
+/* Value box and the Pull Down group fade in when they appear */
+@keyframes orca-cal-appear-b-iqaerqpimp {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
 }
 
-    .orca-cal-pullup-ohms.orca-cal-open[b-iqaerqpimp] {
-        visibility: visible;
-        opacity: 1;
-        transform: none;
-        transition: opacity .15s ease, transform .15s ease;
-    }
+.orca-cal-ohms[b-iqaerqpimp],
+.orca-cal-appear[b-iqaerqpimp] {
+    animation: orca-cal-appear-b-iqaerqpimp .15s ease-out;
+}
 
 .orca-cal-actions[b-iqaerqpimp] {
+    flex: 0 0 auto;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: .5rem;
     margin-left: auto;
@@ -7233,9 +7900,30 @@
 }
 
 .orca-cal-grid-note[b-iqaerqpimp] {
-    max-width: 240px;
+    max-width: 260px;
+    margin: 0;
+    padding-left: 1rem;
     font-size: var(--orca-font-size-sm);
     color: var(--orca-color-error-text);
+}
+
+    .orca-cal-grid-note li + li[b-iqaerqpimp] {
+        margin-top: .2rem;
+    }
+
+    /* Suspicious points are warnings, not errors */
+    .orca-cal-grid-note .orca-cal-note-warning[b-iqaerqpimp] {
+        color: var(--orca-color-text);
+    }
+
+    .orca-cal-grid-note .orca-cal-note-warning[b-iqaerqpimp]::marker {
+        color: var(--orca-color-warning);
+    }
+
+/* Grid cell holding a suspicious value: orange, like orca-field-error is red (orca-grid.css) */
+[b-iqaerqpimp] .e-rowcell:has(.orca-cal-suspect) .orca-cell-input {
+    border-color: var(--orca-color-warning);
+    background-color: #fff8ec;
 }
 
 .orca-cal-chart[b-iqaerqpimp] {
@@ -7322,9 +8010,9 @@
     }
 
 @media (prefers-reduced-motion: reduce) {
-    .orca-cal-pullup-ohms[b-iqaerqpimp],
-    .orca-cal-pullup-ohms.orca-cal-open[b-iqaerqpimp] {
-        transition: none;
+    .orca-cal-ohms[b-iqaerqpimp],
+    .orca-cal-appear[b-iqaerqpimp] {
+        animation: none;
     }
 }
 /* _content/Orca.UI/Sensor/Calibration/CreateDataPointsDialog.razor.rz.scp.css */
@@ -7384,6 +8072,41 @@
 
 .orca-cex-header[b-dx5jh3do61] {
     display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    user-select: none;
+}
+
+/* Maximize / Restore Down, beside the dialog's close icon. The icons come from orca-floating-window.css. */
+.orca-cex-max-btn[b-dx5jh3do61] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--orca-border-radius);
+    color: inherit;
+    cursor: pointer;
+}
+
+    .orca-cex-max-btn:hover[b-dx5jh3do61] {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
+
+/* Label and switch on one line, above the value box (Pull Down Resistor) */
+.orca-cex-inline[b-dx5jh3do61] {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+/* Export Headers: label and switch on one line */
+.orca-cex-switch[b-dx5jh3do61] {
+    flex-direction: row;
     align-items: center;
     gap: .5rem;
 }
@@ -7474,6 +8197,12 @@
     max-height: 60vh;
 }
 
+/* Maximized: the preview uses the extra height */
+/* (orca-cex-maximized is on the dialog's root; scoping only applies to the last part of the selector) */
+.orca-cex-maximized .orca-cex-view[b-dx5jh3do61] {
+    max-height: calc(100vh - 260px);
+}
+
 .orca-cex-table[b-dx5jh3do61] {
     border-collapse: collapse;
     font-size: var(--orca-font-size-sm);
@@ -7518,15 +8247,18 @@
         margin: 0;
     }
 
+/* Raw text: dark like a terminal, as in the prototype */
 .orca-cex-raw[b-dx5jh3do61] {
     margin: 0;
-    padding: .5rem .75rem;
+    padding: .75rem 1rem;
     font-family: var(--orca-font-content);
     font-size: var(--orca-font-size-sm);
+    line-height: 1.6;
     white-space: pre;
     tab-size: 12;
-    background: var(--orca-color-surface);
-    border: 1px solid var(--orca-color-border);
+    color: #E8E8E8;
+    background: #1F1F1F;
+    border: 1px solid #1F1F1F;
     border-radius: var(--orca-border-radius);
 }
 
@@ -7847,7 +8579,7 @@
     margin-left: .15rem;
     padding: .05rem .35rem;
     border-radius: var(--orca-border-radius);
-    background: var(--orca-color-primary-dark);
+    background: var(--orca-color-text-muted);
     color: var(--orca-color-text-on-primary);
     font-family: Consolas, "Cascadia Mono", monospace;
     font-size: .8125rem;
