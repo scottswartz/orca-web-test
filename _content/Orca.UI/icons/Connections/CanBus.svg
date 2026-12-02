@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- CAN bus: a twisted pair with straight leads; each wire passes behind the other at one crossing -->
+  <defs>
+    <mask id="canbus-under-left"><rect width="24" height="24" fill="white" /><circle cx="9" cy="12" r="2.3" fill="black" /></mask>
+    <mask id="canbus-under-right"><rect width="24" height="24" fill="white" /><circle cx="15" cy="12" r="2.3" fill="black" /></mask>
+  </defs>
+  <path d="M2 9h4c3 0 3 6 6 6s3-6 6-6h4" mask="url(#canbus-under-right)" />
+  <path d="M2 15h4c3 0 3-6 6-6s3 6 6 6h4" mask="url(#canbus-under-left)" />
+</svg>

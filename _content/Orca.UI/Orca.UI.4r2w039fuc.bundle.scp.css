@@ -541,6 +541,14 @@
     background: var(--orca-color-primary);
     vertical-align: middle;
 }
+
+
+
+/* The dot is inside an .orca-cell-link button: a ring on hover/focus shows it opens the CAN node */
+.orca-cell-link:hover .orca-matrix-dot[b-lqrm15wurg],
+.orca-cell-link:focus-visible .orca-matrix-dot[b-lqrm15wurg] {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--orca-color-primary) 30%, transparent);
+}
 /* _content/Orca.UI/CAN/CanBusDiagram.razor.rz.scp.css */
 /* Same height as before when used on its own; the CAN Bus page stretches it to fill instead */
 .orca-canbus-diagram[b-d6k8ny0m9k] {
@@ -843,7 +851,7 @@
 /* Arrow, label, rounded bar, load */
 .orca-bus-health-chart-row[b-r5ibk5qdzf] {
     display: grid;
-    grid-template-columns: 28px minmax(120px, 260px) minmax(80px, 1fr) 60px;
+    grid-template-columns: minmax(120px, 260px) minmax(80px, 1fr) 60px;
     align-items: center;
     gap: .6rem;
     font-size: var(--orca-font-size-sm);
@@ -873,6 +881,19 @@
     text-align: right;
     font-weight: 600;
 }
+
+/* Room for the Chart/Grid switch at the right end of the Syncfusion tab bar */
+.orca-bus-health-tabs[b-r5ibk5qdzf] {
+    position: relative;
+}
+
+    .orca-bus-health-tabs > .orca-bus-health-view[b-r5ibk5qdzf] {
+        position: absolute;
+        top: 6px;
+        right: 0;
+        z-index: 1;
+        margin: 0;
+    }
 /* _content/Orca.UI/CAN/CanBusLoadBar.razor.rz.scp.css */
 .orca-load-bar[b-xvd89p1el5] {
     min-width: 80px;
@@ -937,10 +958,10 @@
     padding-top: .5rem;
 }
 
-/* Arrow, name, bar, load, health, counts; the bar takes the spare width */
+/* Name (opens the bus), bar, load, health, counts; the bar takes the spare width */
 .orca-bus-load-row[b-ya1o6fg7xz] {
     display: grid;
-    grid-template-columns: 28px minmax(90px, 160px) minmax(120px, 1fr) 60px 80px minmax(0, 190px);
+    grid-template-columns: minmax(90px, 160px) minmax(120px, 1fr) 60px 80px minmax(0, 190px);
     align-items: center;
     gap: .75rem;
 }
@@ -964,7 +985,7 @@
 }
 
 .orca-bus-load-error[b-ya1o6fg7xz] {
-    grid-column: 3 / -1;
+    grid-column: 2 / -1;
     color: var(--orca-color-error-text);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1011,6 +1032,27 @@
 .orca-command-transmitting[b-8jsywdmkwu] {
     color: var(--orca-color-success);
 }
+
+.orca-command-send-icon[b-8jsywdmkwu] {
+    width: 14px;
+    height: 14px;
+    fill: var(--orca-color-primary);
+    vertical-align: -2px;
+}
+
+/* A small icon button at the start of the Sending column */
+.orca-command-send-row[b-8jsywdmkwu] {
+    padding: 2px 4px;
+    margin-right: 6px;
+    background: transparent;
+    border: none;
+    border-radius: var(--orca-border-radius);
+    cursor: pointer;
+}
+
+    .orca-command-send-row:hover[b-8jsywdmkwu] {
+        background-color: var(--orca-color-faded-light);
+    }
 /* _content/Orca.UI/CAN/CanConnectBar.razor.rz.scp.css */
 .orca-can-connect-bar[b-qadlxnwg6f] {
     display: flex;
@@ -1076,8 +1118,44 @@
 .orca-can-label[b-qadlxnwg6f] {
     font-weight: 600;
 }
+
+.orca-can-notice[b-qadlxnwg6f] {
+    margin-left: 4px;
+    color: var(--orca-color-text-muted);
+    cursor: help;
+}
 /* _content/Orca.UI/CAN/CanMessageLinkTxDetail.razor.rz.scp.css */
 /* CSS for CanMessageLinkTxDetail component */
+
+/* Two rows of fields; the second sits a little below the first */
+.orca-canid-row[b-426h8ws3eb] {
+    align-items: flex-start;
+}
+
+.orca-canid-row-second[b-426h8ws3eb] {
+    margin-top: 1rem;
+}
+
+/* The HEX/DEC switch has no label, so it drops to sit level with the CAN ID box */
+.orca-canid-format[b-426h8ws3eb] {
+    align-self: flex-end;
+    padding-bottom: 4px;
+}
+
+/* CAN ID Override: label on top; the switch and (when on) the value side by side under it */
+.orca-canid-override .orca-node-input-row[b-426h8ws3eb] {
+    min-height: 30px;
+}
+/* _content/Orca.UI/CAN/CanMessageLinkTxSummary.razor.rz.scp.css */
+/* A Tx link whose message doesn't exist (or is a duplicate): red, with the problem on hover */
+.orca-tx-bad[b-tm47bnnv2u] {
+    color: var(--orca-color-error-text);
+    white-space: nowrap;
+}
+
+    .orca-tx-bad .e-icons[b-tm47bnnv2u] {
+        font-size: 12px;
+    }
 /* _content/Orca.UI/CAN/CanMessageSignalsSummary.razor.rz.scp.css */
 /* Guided Add stands out from the plain toolbar buttons */
 .orca-guided-add-btn[b-9xsk7m9ogw] {
@@ -1165,6 +1243,13 @@
 
 .orca-hierarchy-branch > .orca-hierarchy-level:last-child[b-jftopestqa] {
     margin-bottom: 0;
+}
+/* _content/Orca.UI/CAN/CanNodeForm.razor.rz.scp.css */
+/* Supported Speeds: one checkbox per possible speed, in a row */
+.orca-supported-speeds[b-ijve62bn85] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.2rem;
 }
 /* _content/Orca.UI/CAN/CanSignalScalingCalculator.razor.rz.scp.css */
 /* Two cards side by side, stacked when the window is narrow */
@@ -2037,42 +2122,107 @@
     height: calc(100vh - 220px);
 }
 
+/* Only as wide as the data, so Count and Rate stay next to it */
 .orca-can-trace-table[b-0jqptzsbo9] {
     border-collapse: collapse;
-    width: 100%;
+    width: auto;
 }
 
     .orca-can-trace-table th[b-0jqptzsbo9] {
         position: sticky;
         top: 0;
+        z-index: 1;
         background-color: var(--orca-color-surface);
         border-bottom: 1px solid var(--orca-color-border);
         text-align: left;
-        padding: 4px 8px;
+        white-space: nowrap;
+        padding: 4px 12px;
     }
 
     .orca-can-trace-table td[b-0jqptzsbo9] {
-        padding: 2px 8px;
+        padding: 3px 12px;
+        white-space: nowrap;
     }
 
-.orca-num[b-0jqptzsbo9] {
-    text-align: right;
-}
+    .orca-can-trace-table th.orca-num[b-0jqptzsbo9],
+    .orca-num[b-0jqptzsbo9] {
+        text-align: right;
+    }
 
 .orca-mono[b-0jqptzsbo9] {
     font-family: Consolas, "Courier New", monospace;
 }
 
-.orca-can-trace-signals td[b-0jqptzsbo9] {
-    color: var(--orca-color-text-muted);
-    font-size: 0.9em;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--orca-color-border);
+.orca-can-trace-table th.orca-can-trace-caret[b-0jqptzsbo9],
+.orca-can-trace-caret[b-0jqptzsbo9] {
+    width: 18px;
+    padding: 0 0 0 4px;
 }
+
+.orca-can-trace-row[b-0jqptzsbo9],
+.orca-can-trace-unknown[b-0jqptzsbo9] {
+    border-top: 1px solid var(--orca-color-border);
+}
+
+.orca-can-trace-row[b-0jqptzsbo9] {
+    cursor: pointer;
+}
+
+    .orca-can-trace-row:hover[b-0jqptzsbo9],
+    .orca-can-trace-open[b-0jqptzsbo9] {
+        background-color: var(--orca-color-faded-light);
+    }
 
 .orca-can-trace-unknown td[b-0jqptzsbo9] {
     color: var(--orca-color-warning);
-    border-bottom: 1px solid var(--orca-color-border);
+}
+
+.orca-can-trace-table .orca-can-trace-signal td[b-0jqptzsbo9] {
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+/* Indented under Device so it reads as a child of the message */
+.orca-can-trace-table .orca-can-trace-signal-name[b-0jqptzsbo9] {
+    padding-left: 28px;
+}
+
+.orca-can-trace-enum[b-0jqptzsbo9] {
+    color: var(--orca-color-primary);
+}
+
+.orca-can-trace-unit[b-0jqptzsbo9],
+.orca-can-trace-raw[b-0jqptzsbo9] {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-can-trace-unit[b-0jqptzsbo9] {
+    margin-left: 4px;
+}
+
+/* Wraps onto a second line in a narrow pane (Send and Trace) instead of running off the right edge */
+.orca-can-trace-toolbar[b-0jqptzsbo9] {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    min-width: 0;
+}
+
+    .orca-can-trace-toolbar .orca-can-trace-summary[b-0jqptzsbo9] {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+.orca-can-trace-filter[b-0jqptzsbo9] {
+    max-width: 200px;
+    min-width: 0;
+    border: 1px solid var(--orca-color-border);
+}
+
+.orca-can-trace-label[b-0jqptzsbo9] {
+    font-weight: 600;
+    margin-left: 12px;
 }
 
 .orca-can-trace-summary[b-0jqptzsbo9],
@@ -2922,6 +3072,41 @@
 .orca-mobile-mode .orca-po-field[b-nl4kol8qjg] {
     padding: .6rem .8rem;
 }
+/* _content/Orca.UI/CAN/SendAndTrace.razor.rz.scp.css */
+.orca-send-and-trace[b-nhmbqfxjmi] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+/* Each side scrolls on its own, so sending doesn't scroll the trace away */
+.orca-send-and-trace-send[b-nhmbqfxjmi] {
+    overflow: auto;
+    height: calc(100vh - 160px);
+    min-width: 0;
+}
+
+.orca-send-and-trace-trace[b-nhmbqfxjmi] {
+    border-left: 1px solid var(--orca-color-border);
+    padding-left: 12px;
+    min-width: 0;
+}
+
+/* Narrow window: trace under send */
+@media (max-width: 1100px) {
+    .orca-send-and-trace[b-nhmbqfxjmi] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .orca-send-and-trace-send[b-nhmbqfxjmi] {
+        height: auto;
+    }
+
+    .orca-send-and-trace-trace[b-nhmbqfxjmi] {
+        border-left: none;
+        padding-left: 0;
+    }
+}
 /* _content/Orca.UI/CAN/SendMultipleCommands.razor.rz.scp.css */
 .orca-send-ok[b-ez5e2q7mvo] {
     color: var(--orca-color-success);
@@ -2991,6 +3176,157 @@
 /* Wide enough for the HEX/BIN text */
 [b-ez5e2q7mvo] .orca-send-format.e-switch-wrapper {
     width: 60px;
+}
+
+/* Kept while the adapter reconnects, then it carries on */
+.orca-send-paused[b-ez5e2q7mvo] {
+    margin-left: 6px;
+    color: var(--orca-color-warning);
+}
+/* _content/Orca.UI/CAN/SendRawFrames.razor.rz.scp.css */
+.orca-send-raw-table[b-379if8uqqt] {
+    border-collapse: collapse;
+    margin-bottom: 6px;
+}
+
+    .orca-send-raw-table th[b-379if8uqqt] {
+        text-align: left;
+        font-weight: 600;
+        padding: 2px 6px;
+        white-space: nowrap;
+    }
+
+    .orca-send-raw-table td[b-379if8uqqt] {
+        padding: 3px 6px;
+        white-space: nowrap;
+    }
+
+/* The editors are borderless for grid cells; here they need to look like boxes */
+.orca-send-raw-table .orca-cell-input[b-379if8uqqt] {
+    height: 30px;
+    padding: 2px 8px;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-send-raw-id[b-379if8uqqt] {
+    width: 100px;
+}
+
+.orca-send-raw-data[b-379if8uqqt] {
+    width: 230px;
+}
+
+.orca-send-hz[b-379if8uqqt] {
+    width: 70px;
+}
+
+.orca-mono[b-379if8uqqt] {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.orca-send-ok[b-379if8uqqt] {
+    color: var(--orca-color-success);
+}
+
+.orca-send-transmitting[b-379if8uqqt] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+    color: var(--orca-color-success);
+}
+
+.orca-send-dot[b-379if8uqqt] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--orca-color-success);
+    animation: orca-send-raw-blink-b-379if8uqqt 1s infinite;
+}
+
+@keyframes orca-send-raw-blink-b-379if8uqqt {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+/* Kept while the adapter reconnects, then it carries on */
+.orca-send-paused[b-379if8uqqt] {
+    margin-left: 6px;
+    color: var(--orca-color-warning);
+}
+/* _content/Orca.UI/Components/DesignStatusDot.razor.rz.scp.css */
+.orca-design-status[b-9f9mtvqnye] {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+.orca-design-status-none[b-9f9mtvqnye] {
+    border: 1px solid var(--orca-color-faded);
+}
+
+.orca-design-status-green[b-9f9mtvqnye] {
+    background: #1a9e55;
+}
+
+.orca-design-status-yellow[b-9f9mtvqnye] {
+    background: #f2c200;
+}
+
+.orca-design-status-orange[b-9f9mtvqnye] {
+    background: var(--orca-color-warning);
+}
+
+.orca-design-status-red[b-9f9mtvqnye] {
+    background: var(--orca-color-error-text);
+}
+/* _content/Orca.UI/Components/DesignStatusSection.razor.rz.scp.css */
+/* Dot then text, e.g. in the summary and the dropdown */
+.orca-design-status-item[b-ugl9jiy7is] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.orca-design-status-count[b-ugl9jiy7is],
+.orca-design-status-none-below[b-ugl9jiy7is] {
+    color: var(--orca-color-faded);
+}
+
+/* Two equal columns: status + comment | Needs Attention. One column for a cavity (no list) */
+.orca-design-status-cols[b-ugl9jiy7is] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem 2rem;
+    align-items: start;
+}
+
+.orca-design-status-cols-single[b-ugl9jiy7is] {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Status above Comment */
+.orca-design-status-col[b-ugl9jiy7is] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+/* Each field fills its column instead of the usual 220px */
+.orca-design-status-field[b-ugl9jiy7is] {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+/* A cavity's single column: about as wide as one of the two columns would be, not the whole panel */
+.orca-design-status-cols-single .orca-design-status-col[b-ugl9jiy7is] {
+    max-width: 560px;
 }
 /* _content/Orca.UI/Components/HexOrDecEditor.razor.rz.scp.css */
 .orca-hexdec[b-bwvk69ugab] {
@@ -3277,6 +3613,24 @@
     min-width: 0;
     min-height: 0;
     overflow-y: auto;
+}
+/* _content/Orca.UI/Components/StatusPanelPlaceholder.razor.rz.scp.css */
+.orca-status-placeholder[b-2sl9h4098g] {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    overflow: hidden;
+}
+
+.orca-status-placeholder-title[b-2sl9h4098g] {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    font-weight: 600;
+    background: linear-gradient(180deg, #eef5fb 0%, #dfebf6 100%);
+    border-bottom: 1px solid var(--orca-color-border);
 }
 /* _content/Orca.UI/Components/TreePathBar.razor.rz.scp.css */
 /* Fits the width it's given, measured on the bar itself (container queries), not the window: wherever it sits.
@@ -3577,6 +3931,12 @@
     font-size: 1.1rem;
     font-weight: 600;
     margin-bottom: .4rem;
+}
+
+/* Implementation filter in the toolbar: a little room after the Remove button */
+.orca-device-implementation-filter[b-413y1v6ejz] {
+    flex: 0 0 auto;
+    margin-left: 8px;
 }
 /* _content/Orca.UI/DocumentationLinkDetail.razor.rz.scp.css */
 /* Fills whatever vertical space Explorer's content pane actually has, instead
@@ -7057,6 +7417,132 @@
     gap: .4rem;
     width: 100%;
 }
+/* _content/Orca.UI/Looms/CavityDetail.razor.rz.scp.css */
+/* Links section: Logical on the left, Physical on the right, equal widths, top-aligned */
+.orca-links-cols[b-yl4b4kdx5z] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem 2rem;
+    align-items: start;
+}
+
+.orca-links-col[b-yl4b4kdx5z] {
+    min-width: 0;
+}
+
+.orca-links-placeholder[b-yl4b4kdx5z] {
+    padding: 6px 8px;
+    color: var(--orca-color-faded);
+    font-style: italic;
+}
+
+/* Identity row at the top: the pill, then the design status, with room below before the fields */
+.orca-cavity-identity[b-yl4b4kdx5z] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+}
+
+.orca-cavity-pill[b-yl4b4kdx5z] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--orca-color-primary) 12%, transparent);
+    color: var(--orca-color-primary-dark);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.orca-cavity-pill-muted[b-yl4b4kdx5z] {
+    opacity: .75;
+}
+
+.orca-cavity-status[b-yl4b4kdx5z] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--orca-color-faded);
+    font-size: var(--orca-font-size-sm);
+}
+/* _content/Orca.UI/Looms/CavityLinkStatus.razor.rz.scp.css */
+/* Same frame, header and table as Power Status */
+.orca-link-status[b-lck2htll2o] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    overflow: hidden;
+}
+
+.orca-link-status-title[b-lck2htll2o] {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    font-weight: 600;
+    background: linear-gradient(180deg, #eef5fb 0%, #dfebf6 100%);
+    border-bottom: 1px solid var(--orca-color-border);
+}
+
+.orca-link-status-cavity[b-lck2htll2o] {
+    margin-left: 6px;
+    font-weight: normal;
+    color: var(--orca-color-faded);
+}
+
+.orca-link-status-note[b-lck2htll2o] {
+    padding: 8px;
+    color: var(--orca-color-faded);
+}
+
+.orca-link-status-table-wrap[b-lck2htll2o] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.orca-link-status-table[b-lck2htll2o] {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--orca-font-size-sm);
+}
+
+    .orca-link-status-table th[b-lck2htll2o] {
+        position: sticky;
+        top: 0;
+        background: #f4f8fc;
+        text-align: left;
+        padding: 3px 8px;
+        border-bottom: 1px solid var(--orca-color-border);
+    }
+
+    .orca-link-status-table td[b-lck2htll2o] {
+        padding: 2px 8px;
+        border-bottom: 1px solid #e6e9ec;
+    }
+
+.orca-link-status-btn-col[b-lck2htll2o] {
+    width: 32px;
+    text-align: center;
+}
+
+.orca-link-status-bad[b-lck2htll2o] {
+    color: var(--orca-color-error-text);
+    white-space: nowrap;
+}
+
+    .orca-link-status-bad .e-icons[b-lck2htll2o] {
+        font-size: 12px;
+    }
+
+/* Frameless: the table only, a little taller than its rows before it scrolls */
+.orca-link-status-plain .orca-link-status-table-wrap[b-lck2htll2o] {
+    max-height: 260px;
+    overflow-y: auto;
+}
 /* _content/Orca.UI/Looms/CavitySearch.razor.rz.scp.css */
 /* Same frame and header as Power Status */
 .orca-cavity-search[b-iq505rrm4b] {
@@ -7094,6 +7580,41 @@
     display: flex;
     flex-direction: column;
 }
+/* _content/Orca.UI/Looms/ConnectorSummary.razor.rz.scp.css */
+/* orcaLayout.fillHeight sets this box's height; the grid (Height="100%") fills it */
+.orca-connector-summary-fill[b-81zskb1ven] {
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+}
+/* _content/Orca.UI/Looms/ConnectorSummaryGlobal.razor.rz.scp.css */
+/* orcaLayout.fillHeight sets this box's height: the search bar keeps its height, the grid takes the rest */
+.orca-connectors-fill[b-7joxb0cxkw] {
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+}
+
+.orca-connectors-toolbar[b-7joxb0cxkw] {
+    flex: 0 0 auto;
+}
+
+.orca-connectors-grid[b-7joxb0cxkw] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* _content/Orca.UI/Looms/HBridgeDetail.razor.rz.scp.css */
+.orca-hbridge-note[b-1edrpe2tdq] {
+    margin: .75rem 0 0;
+    color: var(--orca-color-faded);
+}
+/* _content/Orca.UI/Looms/HBridgeSummary.razor.rz.scp.css */
+.orca-hbridge-note[b-vv1m0y5a15] {
+    margin: .5rem 0;
+    color: var(--orca-color-faded);
+}
 /* _content/Orca.UI/Looms/MapGrounds.razor.rz.scp.css */
 /* The page's filters + grid fill the space down to the bottom of the panel.
    orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the filters leave */
@@ -7114,6 +7635,40 @@
     display: flex;
     flex-direction: column;
 }
+
+/* Grid + side panel side by side; both are the grid's full height */
+.orca-map-split[b-0q35mjjwtr] {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.orca-map-split-main[b-0q35mjjwtr] {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.orca-map-side[b-0q35mjjwtr] {
+    flex: 0 0 360px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Ground Status on top; Search Cavities below gets the larger share */
+.orca-map-side-top[b-0q35mjjwtr] {
+    flex: 2 1 0;
+    min-height: 0;
+}
+
+.orca-map-side-bottom[b-0q35mjjwtr] {
+    flex: 3 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
 /* _content/Orca.UI/Looms/MapOthers.razor.rz.scp.css */
 /* The page's filters + grid fill the space down to the bottom of the panel.
    orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the filters leave */
@@ -7130,6 +7685,40 @@
 
 .orca-map-fill-grid[b-6n3be80lhn] {
     flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Grid + side panel side by side; both are the grid's full height */
+.orca-map-split[b-6n3be80lhn] {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.orca-map-split-main[b-6n3be80lhn] {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.orca-map-side[b-6n3be80lhn] {
+    flex: 0 0 360px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Status on top (empty for now); Search Cavities below gets the larger share */
+.orca-map-side-top[b-6n3be80lhn] {
+    flex: 2 1 0;
+    min-height: 0;
+}
+
+.orca-map-side-bottom[b-6n3be80lhn] {
+    flex: 3 1 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -7188,6 +7777,20 @@
     display: flex;
     flex-direction: column;
 }
+
+/* "Gang x2" after a ganged output's name: this row stands for the whole power gang (pins on hover) */
+.orca-gang-badge[b-yf4xfzrj9t] {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 5px;
+    border: 1px solid var(--orca-color-primary);
+    border-radius: 3px;
+    font-size: .75em;
+    line-height: 1.5;
+    color: var(--orca-color-primary);
+    white-space: nowrap;
+    cursor: help;
+}
 /* _content/Orca.UI/Looms/MapSignalInputs.razor.rz.scp.css */
 /* The page's filters + grid fill the space down to the bottom of the panel.
    orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the filters leave */
@@ -7207,6 +7810,177 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
+}
+
+/* Grid + side panel side by side; both are the grid's full height */
+.orca-map-split[b-fys3o2q62n] {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.orca-map-split-main[b-fys3o2q62n] {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.orca-map-side[b-fys3o2q62n] {
+    flex: 0 0 360px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Status on top (empty for now); Search Cavities below gets the larger share */
+.orca-map-side-top[b-fys3o2q62n] {
+    flex: 2 1 0;
+    min-height: 0;
+}
+
+.orca-map-side-bottom[b-fys3o2q62n] {
+    flex: 3 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* _content/Orca.UI/Looms/PowerDetail.razor.rz.scp.css */
+/* One row of five: narrower than the usual 220px field so they fit side by side, and they shrink rather than wrap */
+.orca-power-row[b-5nwq28glpg] {
+    flex-wrap: nowrap;
+}
+
+    .orca-power-row > .orca-node-field[b-5nwq28glpg] {
+        flex: 0 1 160px;
+        min-width: 0;
+    }
+
+/* Switches: just as wide as their labels */
+.orca-power-switches > .orca-node-field[b-5nwq28glpg] {
+    flex: 0 0 auto;
+}
+
+.orca-node-panel > .orca-node-fields + .orca-node-fields[b-5nwq28glpg] {
+    margin-top: 1rem;
+}
+
+/* A ganged output: what it's ganged with and the way to its gang(s) */
+.orca-gang-banner[b-5nwq28glpg] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-bottom: .75rem;
+    padding: .4rem .6rem;
+    border-left: 3px solid var(--orca-color-primary);
+    background: var(--orca-color-surface-alt, rgba(0, 0, 0, .03));
+}
+
+.orca-gang-banner-link[b-5nwq28glpg] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+/* _content/Orca.UI/Looms/PowerGangDetail.razor.rz.scp.css */
+.orca-gang-note[b-ivdrqgj76k] {
+    margin: .25rem 0 .5rem;
+    color: var(--orca-color-faded);
+}
+
+.orca-gang-value[b-ivdrqgj76k] {
+    display: inline-block;
+    padding: .25rem 0;
+    font-weight: 600;
+}
+
+.orca-gang-toolbar[b-ivdrqgj76k] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+.orca-gang-leader[b-ivdrqgj76k] {
+    display: inline-block;
+    padding: 0 .4rem;
+    border-radius: 3px;
+    font-size: .8em;
+    border: 1px solid var(--orca-color-primary);
+    color: var(--orca-color-primary);
+}
+
+/* The grid at its natural width with the Total Amps tile beside it, stretched to the grid's height
+   (below the grid when the panel is too narrow) */
+.orca-gang-body[b-ivdrqgj76k] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 16px;
+}
+
+/* The picker takes what's left of the toolbar after the buttons */
+.orca-gang-toolbar[b-ivdrqgj76k] {
+    max-width: 100%;
+}
+
+    .orca-gang-toolbar[b-ivdrqgj76k]  .orca-gang-picker {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .orca-gang-toolbar .orca-toolbar-btn[b-ivdrqgj76k] {
+        flex: 0 0 auto;
+    }
+
+    /* Icon-only buttons (the tooltip says what they do) */
+    .orca-gang-toolbar .orca-toolbar-btn-icon[b-ivdrqgj76k] {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+/* Same look as the Power Status tiles: label on top, big number below */
+.orca-gang-tile[b-ivdrqgj76k] {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    padding: 10px 16px;
+    background: #ededed;
+    border-radius: 8px;
+}
+
+.orca-gang-tile-label[b-ivdrqgj76k] {
+    font-family: var(--orca-font-content);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #444;
+}
+
+.orca-gang-tile-value[b-ivdrqgj76k] {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.orca-gang-tile-detail[b-ivdrqgj76k] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-faded);
+}
+/* _content/Orca.UI/Looms/PowerGangSummary.razor.rz.scp.css */
+.orca-gang-note[b-c5ancp7uia] {
+    margin: .25rem 0 .5rem;
+    color: var(--orca-color-faded);
+}
+
+/* A little room between the tab bar and each tab's note */
+.orca-gang-note:first-child[b-c5ancp7uia] {
+    margin-top: .5rem;
 }
 /* _content/Orca.UI/Looms/PowerStatus.razor.rz.scp.css */
 .orca-power-status[b-6zcqgjvlbr] {
@@ -7322,8 +8096,29 @@
 .orca-power-status-over .orca-power-status-tile-value[b-6zcqgjvlbr] {
     color: var(--orca-color-error-text);
 }
+
+/* A bad link (validation issue): warning colour, the problem on hover */
+.orca-power-status-bad[b-6zcqgjvlbr] {
+    color: var(--orca-color-error-text);
+    white-space: nowrap;
+}
+
+    .orca-power-status-bad .e-icons[b-6zcqgjvlbr] {
+        font-size: 12px;
+    }
 /* _content/Orca.UI/Looms/SearchCavitiess.razor.rz.scp.css */
 /* CSS for SearchConnections component */
+/* _content/Orca.UI/Looms/SignalDetail.razor.rz.scp.css */
+/* Pull-up / pull-down row (each one is a SignalResistorEditor) */
+.orca-signal-resistors[b-it7hcmy44f] {
+    margin-top: 1rem;
+}
+/* _content/Orca.UI/Looms/SignalResistorEditor.razor.rz.scp.css */
+/* Metadata: label, then capability, value mode and (when Fixed) ohms stacked underneath, on the left */
+.orca-signal-resistor[b-wdzzj577zt] {
+    flex: 0 0 auto;
+    align-items: flex-start;
+}
 /* _content/Orca.UI/Mobile/MobileHome.razor.rz.scp.css */
 .orca-mobile-home-header[b-mqfyn4xnt5] {
     display: flex;
@@ -8282,9 +9077,9 @@
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 220px);
+    /* Height set by orcaLayout.fillHeight (desktop) to the space left in the panel; this is the floor */
+    min-height: 240px;
     flex: 1 1 auto;
-    min-height: 0;
     min-width: 0;
 }
 
@@ -8546,6 +9341,25 @@
 
 .orca-mobile-mode .orca-ascii-value[b-yyaqjm2jem] {
     padding-right: 3.25rem;
+}
+
+/* Syncfusion tabs fill the page; the Table tab is the toolbar plus a grid that fills the rest */
+.orca-ascii[b-yyaqjm2jem]  .orca-ascii-tabs {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.orca-ascii-table-tab[b-yyaqjm2jem] {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    height: 100%;
+    min-height: 0;
+    padding-top: .5rem;
+}
+
+.orca-ascii-convert[b-yyaqjm2jem] {
+    padding-top: .5rem;
 }
 /* _content/Orca.UI/Utilities/NegativeUnsignedConverter.razor.rz.scp.css */
 /* same rows as the Calculator */

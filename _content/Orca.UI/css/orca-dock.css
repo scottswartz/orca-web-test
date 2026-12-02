@@ -163,6 +163,42 @@
     font-family: var(--orca-font-nav);
 }
 
+/* Room for a collapsed tool window's bar beside the dock */
+.orca-main-row {
+    display: flex;
+}
+
+.orca-main-row > .orca-dock {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* A collapsed tool window (Explorer): a thin bar with its name down the side; click to open */
+.orca-dock-collapsed-bar {
+    flex: 0 0 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    border: none;
+    border-right: 1px solid var(--orca-color-border);
+    background: var(--orca-color-surface);
+    color: var(--orca-color-text-muted);
+    font-family: var(--orca-font-nav);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.orca-dock-collapsed-bar:hover {
+    background: var(--orca-color-faded-light);
+    color: var(--orca-color-text);
+}
+
+.orca-dock-collapsed-title {
+    writing-mode: vertical-rl;
+}
+
 /* A tool window's title bar (OrcaDockTabGroup), like Visual Studio's: name, then v and x */
 .orca-dock-caption {
     flex: 0 0 auto;

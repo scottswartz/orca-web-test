@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- CAN signal: the message's frame with the bits it takes (the second byte) filled in -->
+  <rect x="7" y="8" width="5" height="8" fill="currentColor" />
+  <rect x="2" y="8" width="20" height="8" rx="1.5" />
+  <path d="M7 8v8M12 8v8M17 8v8" />
+</svg>

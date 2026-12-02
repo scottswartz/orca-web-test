@@ -242,6 +242,19 @@
     background: var(--orca-color-bg);
 }
 
+/* A collapsible section (Metadata, Design Status, Cavities, Message Receivers...) that follows other content in a
+   detail panel gets some room above it, so it doesn't butt up against the fields. Covers a section that's a direct
+   child of the panel, and a wrapper div that starts with one (e.g. Cavity Detail's Metadata) */
+.orca-node-panel > .orca-collapsible:not(:first-child),
+.orca-node-panel > :not(:first-child):has(> .orca-collapsible:first-child) {
+    margin-top: 1.25rem;
+}
+
+    /* One section straight after another (e.g. Send Multiple Commands' list) needs less */
+    .orca-node-panel > .orca-collapsible + .orca-collapsible {
+        margin-top: .75rem;
+    }
+
 /* Heading on the left, optional buttons (e.g. Validate) in the top right of the box */
 .orca-node-panel-header {
     display: flex;
@@ -271,6 +284,12 @@
     flex-direction: column;
     gap: .3rem;
     flex: 0 1 220px;
+}
+
+/* A field holding a switch: label on top, switch under it on the left, only as wide as it needs */
+.orca-node-field.orca-node-field-switch {
+    flex: 0 0 auto;
+    align-items: flex-start;
 }
 
 .orca-node-field-label {
@@ -308,6 +327,12 @@
     .orca-node-input-row > .orca-node-input {
         flex: 1;
         width: 0;
+        min-width: 0;
+    }
+
+    /* Same for a Syncfusion dropdown/combo box, which can't take the class itself: wrap it in this */
+    .orca-node-input-row > .orca-node-input-row-grow {
+        flex: 1;
         min-width: 0;
     }
 
@@ -709,6 +734,74 @@ textarea.orca-node-input {
         .orca-toolbar-btn:disabled:hover {
             background: transparent;
         }
+
+/* A Syncfusion combo box/dropdown in a grid cell (CssClass="orca-cell-combo"): reads as plain text until the
+   row is hovered or the box has focus, then shows its border and arrow - like .orca-cell-input */
+/* !important: Fluent 2's input-group rules (border, bottom accent line) are more specific than these */
+.e-input-group.orca-cell-combo:not(.e-input-focus) {
+    background: transparent !important;
+    border-color: transparent !important;
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+}
+
+    .e-input-group.orca-cell-combo:not(.e-input-focus)::before,
+    .e-input-group.orca-cell-combo:not(.e-input-focus)::after {
+        display: none !important;
+    }
+
+    .e-input-group.orca-cell-combo:not(.e-input-focus) input.e-input {
+        background: transparent;
+    }
+
+    .e-input-group.orca-cell-combo:not(.e-input-focus) .e-input-group-icon,
+    .e-input-group.orca-cell-combo:not(.e-input-focus) .e-clear-icon {
+        visibility: hidden;
+    }
+
+.e-row:hover .e-input-group.orca-cell-combo:not(.e-input-focus) {
+    border-color: var(--orca-color-faded-medium) !important;
+}
+
+    .e-row:hover .e-input-group.orca-cell-combo:not(.e-input-focus) .e-input-group-icon {
+        visibility: visible;
+    }
+
+/* A grid cell's own text (or dot) that opens the item it shows - for grids where the item itself
+   is the link instead of an OrcaNavigateButton. Looks like plain text until hovered. */
+.orca-cell-link {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+    .orca-cell-link:hover {
+        color: var(--orca-color-primary-dark);
+        text-decoration: underline;
+    }
+
+    .orca-cell-link:focus-visible {
+        outline: 2px solid var(--orca-color-primary-light);
+        outline-offset: 1px;
+        border-radius: 2px;
+    }
+
+    /* Holding an icon: the text clipping (overflow, line height) would cut the icon's edges off */
+    .orca-cell-link.orca-cell-link-icon {
+        overflow: visible;
+        line-height: 0;
+        vertical-align: middle;
+    }
 
 /* OrcaNavigateButton - "navigate to" button for grid rows and next to fields.
    Round with no border: the icon's own ring is the button's edge; a soft round tint on hover. */

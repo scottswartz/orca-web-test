@@ -1,6 +1,7 @@
 (function () {
-    // Plain tables marked orca-tab-adds-row (e.g. dialog value tables) work like the grids
-    var CELL_SELECTOR = '.orca-cell-input:not([disabled]), .orca-cell-select:not([disabled]), table.orca-tab-adds-row input:not([disabled])';
+    // Plain tables marked orca-tab-adds-row (e.g. dialog value tables) work like the grids.
+    // Syncfusion combo boxes in a cell (CssClass="orca-cell-combo") take part through their inner input.
+    var CELL_SELECTOR = '.orca-cell-input:not([disabled]), .orca-cell-select:not([disabled]), .orca-cell-combo input.e-input:not([disabled]), table.orca-tab-adds-row input:not([disabled])';
 
     document.addEventListener('keydown', function (e) {
         var isEnter = e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.altKey;
