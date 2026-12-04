@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- CAN message Tx: the message's frame of bytes (as CanMessage.svg) with an arrow leaving it, upward -->
+  <rect x="2" y="13" width="20" height="7" rx="1.5" />
+  <path d="M7 13v7M12 13v7M17 13v7" />
+  <path d="M12 10V3M9 6l3-3 3 3" />
+</svg>

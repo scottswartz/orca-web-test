@@ -10,10 +10,10 @@
     color: var(--orca-color-text-muted);
 }
 
-/* Blank / Template as two cards side by side; stacked on narrow screens */
+/* Blank / Generic / Template as three cards side by side; stacked on narrow screens */
 .orca-add-device-modes[b-5qwb67n8es] {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: .75rem;
 }
 
@@ -62,14 +62,31 @@
 .orca-add-device-footer[b-5qwb67n8es] {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
     gap: .4rem;
     width: 100%;
+}
+
+/* Help in the lower left; it pushes Cancel and OK to the right */
+.orca-add-device-help[b-5qwb67n8es] {
+    margin-right: auto;
 }
 
 @media (max-width: 600px) {
     .orca-add-device-modes[b-5qwb67n8es] {
         grid-template-columns: 1fr;
     }
+}
+
+/* Blank device: Type, then the settings for that type, on one row */
+.orca-add-device-type-row[b-5qwb67n8es] {
+    align-items: flex-start;
+}
+
+/* "Adds Inj1 to Inj8": what Fuel Injector will add, level with the Num. Cylinders box */
+.orca-add-device-names[b-5qwb67n8es] {
+    align-self: flex-end;
+    padding-bottom: 6px;
 }
 /* _content/Orca.UI/Calculator.razor.rz.scp.css */
 /* CSS for Calculator component */
@@ -532,7 +549,7 @@
     min-height: 320px;
 }
 /* _content/Orca.UI/CAN/CanBusDeviceMatrix.razor.rz.scp.css */
-/* Solid blue dot for a device's only CAN Node (the name, usually "CAN1", would just crowd the grid) */
+/* Solid blue dot for a device's only CAN Port (the name, usually "CAN1", would just crowd the grid) */
 .orca-matrix-dot[b-lqrm15wurg] {
     display: inline-block;
     width: 10px;
@@ -544,7 +561,7 @@
 
 
 
-/* The dot is inside an .orca-cell-link button: a ring on hover/focus shows it opens the CAN node */
+/* The dot is inside an .orca-cell-link button: a ring on hover/focus shows it opens the CAN port */
 .orca-cell-link:hover .orca-matrix-dot[b-lqrm15wurg],
 .orca-cell-link:focus-visible .orca-matrix-dot[b-lqrm15wurg] {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--orca-color-primary) 30%, transparent);
@@ -1124,6 +1141,108 @@
     color: var(--orca-color-text-muted);
     cursor: help;
 }
+
+.orca-can-fix[b-qadlxnwg6f] {
+    text-decoration: none;
+    margin-left: 4px;
+}
+/* _content/Orca.UI/CAN/CanMessageLinkRxDetail.razor.rz.scp.css */
+/* Row 1: Message, CAN ID, HEX/DEC, Sent By - lined up along their tops */
+.orca-rx-detail-row[b-gs405a369p] {
+    align-items: flex-start;
+}
+
+/* A read-only value under its label, the same height as an input */
+.orca-rx-detail-value[b-gs405a369p] {
+    display: inline-block;
+    padding: .25rem 0;
+}
+
+.orca-rx-detail-canid[b-gs405a369p] {
+    width: 110px;
+}
+
+/* The HEX/DEC switch has no label, so it drops to sit level with the CAN ID box */
+.orca-rx-detail-format[b-gs405a369p] {
+    align-self: flex-end;
+    padding-bottom: 4px;
+}
+/* _content/Orca.UI/CAN/CanMessageLinkRxSummary.razor.rz.scp.css */
+/* Toolbar: Messages / Signals filters and the search on the left, HEX/DEC centred, the count on the right */
+.orca-rx-toolbar[b-uoevchmwyf] {
+    gap: 8px;
+}
+
+.orca-rx-filter-label[b-uoevchmwyf] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-faded);
+}
+
+    .orca-rx-filter-label:not(:first-child)[b-uoevchmwyf] {
+        margin-left: 8px;
+    }
+
+/* The Device filter, after the Messages / Signals switches */
+.orca-rx-device-filter[b-uoevchmwyf] {
+    flex: 0 0 auto;
+    margin-left: 8px;
+}
+
+/* The search sits after the filters, not pushed to the far right */
+.orca-rx-search[b-uoevchmwyf] {
+    margin-left: 12px;
+}
+
+.orca-rx-count[b-uoevchmwyf] {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--orca-color-faded);
+}
+
+/* e.g. "3 of 8": how many of a received message's signals this node uses */
+.orca-rx-signals-count[b-uoevchmwyf] {
+    margin-left: 8px;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-faded);
+}
+
+.orca-rx-note[b-uoevchmwyf] {
+    padding: 8px;
+    color: var(--orca-color-faded);
+}
+
+/* The grid's wrapper: sized by orcaLayout.fillHeight; the tree grid fills it */
+.orca-rx-grid[b-uoevchmwyf] {
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+}
+
+/* Message names read as headings */
+.orca-rx-grid[b-uoevchmwyf]  .orca-rx-message-name {
+    font-weight: 600;
+}
+
+/* Signal rows: grey from the Name column on, and the Rx (switch) cell always white. In the Name column the grey
+   starts at the indent, so the band sits under the message rather than running to the cell's left edge.
+   The selected row keeps its own highlight */
+.orca-rx-grid[b-uoevchmwyf]  tr.orca-rx-signal-row > td:not(.orca-rx-switch-cell):not(.e-active) {
+    background-color: #dde2e7;
+}
+
+.orca-rx-grid[b-uoevchmwyf]  tr.orca-rx-signal-row > td.orca-rx-name-cell:not(.e-active) {
+    background: linear-gradient(to right, transparent 34px, #dde2e7 34px);
+}
+
+.orca-rx-grid[b-uoevchmwyf]  tr.orca-rx-signal-row > td.orca-rx-switch-cell {
+    background-color: #fff !important;
+}
+
+/* Rx column: message switches on the left; a signal's indented under its message's */
+.orca-rx-grid[b-uoevchmwyf]  .orca-rx-signal-switch {
+    display: inline-block;
+    margin-left: 32px;
+}
 /* _content/Orca.UI/CAN/CanMessageLinkTxDetail.razor.rz.scp.css */
 /* CSS for CanMessageLinkTxDetail component */
 
@@ -1180,10 +1299,10 @@
     width: 14px;
     height: 14px;
 }
-/* _content/Orca.UI/CAN/CanNodeDetail.razor.rz.scp.css */
+/* _content/Orca.UI/CAN/CanPortDetail.razor.rz.scp.css */
 /* Scoped CSS (CSS isolation): page-specific tweaks go here. */
 
-.orca-page-header[b-jftopestqa] {
+.orca-page-header[b-cm1u4wcvwp] {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1191,12 +1310,12 @@
     margin-bottom: .5rem;
 }
 
-.orca-page-title[b-jftopestqa] {
+.orca-page-title[b-cm1u4wcvwp] {
     text-align: center;
     margin: 0 0 .5rem;
 }
 
-.orca-status-bar[b-jftopestqa] {
+.orca-status-bar[b-cm1u4wcvwp] {
     text-align: center;
     color: #6c757d;
     font-size: .85rem;
@@ -1205,13 +1324,13 @@
 
 /* Tree/org-chart style connector lines running Node -> Message -> Signal ->
    8x8 layout. */
-.orca-hierarchy-branch[b-jftopestqa] {
+.orca-hierarchy-branch[b-cm1u4wcvwp] {
     position: relative;
     margin-left: 1rem;
     padding-left: 1.25rem;
 }
 
-.orca-hierarchy-branch[b-jftopestqa]::before {
+.orca-hierarchy-branch[b-cm1u4wcvwp]::before {
     content: "";
     position: absolute;
     left: 0;
@@ -1221,17 +1340,17 @@
     background: var(--orca-color-border);
 }
 
-.orca-hierarchy-branch:has(> .orca-hierarchy-level:only-child)[b-jftopestqa]::before {
+.orca-hierarchy-branch:has(> .orca-hierarchy-level:only-child)[b-cm1u4wcvwp]::before {
     bottom: auto;
     height: calc(.9rem + 1px);
 }
 
-.orca-hierarchy-branch > .orca-hierarchy-level[b-jftopestqa] {
+.orca-hierarchy-branch > .orca-hierarchy-level[b-cm1u4wcvwp] {
     position: relative;
     margin-bottom: .6rem;
 }
 
-.orca-hierarchy-branch > .orca-hierarchy-level[b-jftopestqa]::before {
+.orca-hierarchy-branch > .orca-hierarchy-level[b-cm1u4wcvwp]::before {
     content: "";
     position: absolute;
     left: -1.25rem;
@@ -1241,12 +1360,12 @@
     background: var(--orca-color-border);
 }
 
-.orca-hierarchy-branch > .orca-hierarchy-level:last-child[b-jftopestqa] {
+.orca-hierarchy-branch > .orca-hierarchy-level:last-child[b-cm1u4wcvwp] {
     margin-bottom: 0;
 }
-/* _content/Orca.UI/CAN/CanNodeForm.razor.rz.scp.css */
+/* _content/Orca.UI/CAN/CanPortForm.razor.rz.scp.css */
 /* Supported Speeds: one checkbox per possible speed, in a row */
-.orca-supported-speeds[b-ijve62bn85] {
+.orca-supported-speeds[b-csugsz4s5m] {
     display: flex;
     flex-wrap: wrap;
     gap: .4rem 1.2rem;
@@ -2136,12 +2255,18 @@
         border-bottom: 1px solid var(--orca-color-border);
         text-align: left;
         white-space: nowrap;
-        padding: 4px 12px;
+        padding: 4px 8px;
     }
 
     .orca-can-trace-table td[b-0jqptzsbo9] {
-        padding: 3px 12px;
+        padding: 3px 8px;
         white-space: nowrap;
+    }
+
+    /* Data wraps in a narrow pane (Send and Trace), so Count and Hz stay in view */
+    .orca-can-trace-table td.orca-can-trace-data[b-0jqptzsbo9] {
+        white-space: normal;
+        min-width: 7ch;
     }
 
     .orca-can-trace-table th.orca-num[b-0jqptzsbo9],
@@ -3163,9 +3288,15 @@
     margin-top: 1rem;
 }
 
+    /* Sized to the bytes (size attribute), so Send, payload and HEX fit on one line */
     .orca-send-actions .orca-node-input[b-ez5e2q7mvo] {
-        width: 240px;
+        width: auto;
+        max-width: 100%;
     }
+
+.orca-mono[b-ez5e2q7mvo] {
+    font-family: Consolas, "Courier New", monospace;
+}
 
 /* Labels read as headings over their boxes */
 .orca-node-fields .orca-node-field-label[b-ez5e2q7mvo] {
@@ -3486,6 +3617,12 @@
 .orca-icon-inner[b-qr57j9eseo] {
     inset: 22.9%;
 }
+/* _content/Orca.UI/Components/ResistorEditor.razor.rz.scp.css */
+/* Metadata: label, then capability, value mode and (when Fixed) ohms stacked underneath, on the left */
+.orca-resistor[b-pbk7jzx1su] {
+    flex: 0 0 auto;
+    align-items: flex-start;
+}
 /* _content/Orca.UI/Components/ResizableContainer.razor.rz.scp.css */
 .orca-resizable[b-qeqen20zii] {
     position: relative;
@@ -3613,6 +3750,12 @@
     min-width: 0;
     min-height: 0;
     overflow-y: auto;
+}
+/* _content/Orca.UI/Components/StartBitToggle.razor.rz.scp.css */
+.orca-startbit-toggle[b-zv2yhl9q9t] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 /* _content/Orca.UI/Components/StatusPanelPlaceholder.razor.rz.scp.css */
 .orca-status-placeholder[b-2sl9h4098g] {
@@ -3907,6 +4050,34 @@
         width: auto;
     }
 }
+/* _content/Orca.UI/DeviceDetail.razor.rz.scp.css */
+/* The top panel: the fields on the left, Save as Template in the upper right */
+.orca-device-top[b-3cykr9clsv] {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.orca-device-top-fields[b-3cykr9clsv] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.orca-device-top-actions[b-3cykr9clsv] {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.orca-device-save-template-message[b-3cykr9clsv] {
+    max-width: 240px;
+    text-align: right;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-faded);
+}
 /* _content/Orca.UI/DeviceSummary.razor.rz.scp.css */
 /* Shown in place of the grid while the project has no devices */
 .orca-devices-empty[b-413y1v6ejz] {
@@ -3937,6 +4108,14 @@
 .orca-device-implementation-filter[b-413y1v6ejz] {
     flex: 0 0 auto;
     margin-left: 8px;
+}
+
+/* "Showing x of y" at the right end of the toolbar, after the search box */
+.orca-device-count[b-413y1v6ejz] {
+    flex: 0 0 auto;
+    margin-left: 12px;
+    white-space: nowrap;
+    color: var(--orca-color-faded);
 }
 /* _content/Orca.UI/DocumentationLinkDetail.razor.rz.scp.css */
 /* Fills whatever vertical space Explorer's content pane actually has, instead
@@ -7417,6 +7596,18 @@
     gap: .4rem;
     width: 100%;
 }
+
+/* Power / Ground: Number of Cavities and Amps per Cavity, side by side under the type */
+.orca-add-cavity-count[b-hlhi46t7gb] {
+    margin-top: .75rem;
+}
+
+.orca-add-cavity-hint[b-hlhi46t7gb] {
+    display: block;
+    margin-top: .4rem;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
 /* _content/Orca.UI/Looms/CavityDetail.razor.rz.scp.css */
 /* Links section: Logical on the left, Physical on the right, equal widths, top-aligned */
 .orca-links-cols[b-yl4b4kdx5z] {
@@ -7466,6 +7657,118 @@
     gap: 6px;
     color: var(--orca-color-faded);
     font-size: var(--orca-font-size-sm);
+}
+
+
+/* The Calibration button at the bottom of an analog output signal's page, its summary beside it */
+.orca-cavity-calibration[b-yl4b4kdx5z] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+.orca-cavity-calibration-summary[b-yl4b4kdx5z] {
+    color: var(--orca-color-faded);
+}
+/* _content/Orca.UI/Looms/CavityGangDetail.razor.rz.scp.css */
+.orca-gang-note[b-sa6wbweyu6] {
+    margin: .25rem 0 .5rem;
+    color: var(--orca-color-faded);
+}
+
+.orca-gang-value[b-sa6wbweyu6] {
+    display: inline-block;
+    padding: .25rem 0;
+    font-weight: 600;
+}
+
+.orca-gang-toolbar[b-sa6wbweyu6] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+.orca-gang-leader[b-sa6wbweyu6] {
+    display: inline-block;
+    padding: 0 .4rem;
+    border-radius: 3px;
+    font-size: .8em;
+    border: 1px solid var(--orca-color-primary);
+    color: var(--orca-color-primary);
+}
+
+/* The grid at its natural width with the Total Amps tile beside it, stretched to the grid's height
+   (below the grid when the panel is too narrow) */
+.orca-gang-body[b-sa6wbweyu6] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 16px;
+}
+
+/* The picker takes what's left of the toolbar after the buttons */
+.orca-gang-toolbar[b-sa6wbweyu6] {
+    max-width: 100%;
+}
+
+    .orca-gang-toolbar[b-sa6wbweyu6]  .orca-gang-picker {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .orca-gang-toolbar .orca-toolbar-btn[b-sa6wbweyu6] {
+        flex: 0 0 auto;
+    }
+
+    /* Icon-only buttons (the tooltip says what they do) */
+    .orca-gang-toolbar .orca-toolbar-btn-icon[b-sa6wbweyu6] {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+/* Same look as the Power Status tiles: label on top, big number below */
+.orca-gang-tile[b-sa6wbweyu6] {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    padding: 10px 16px;
+    background: #ededed;
+    border-radius: 8px;
+}
+
+.orca-gang-tile-label[b-sa6wbweyu6] {
+    font-family: var(--orca-font-content);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #444;
+}
+
+.orca-gang-tile-value[b-sa6wbweyu6] {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.orca-gang-tile-detail[b-sa6wbweyu6] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-faded);
+}
+/* _content/Orca.UI/Looms/CavityGangSummary.razor.rz.scp.css */
+.orca-gang-note[b-xot3hzhybx] {
+    margin: .25rem 0 .5rem;
+    color: var(--orca-color-faded);
+}
+
+/* A little room between the tab bar and each tab's note */
+.orca-gang-note:first-child[b-xot3hzhybx] {
+    margin-top: .5rem;
 }
 /* _content/Orca.UI/Looms/CavityLinkStatus.razor.rz.scp.css */
 /* Same frame, header and table as Power Status */
@@ -7566,13 +7869,47 @@
 
 .orca-cavity-search-toolbar[b-iq505rrm4b] {
     flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     padding: 6px 8px;
 }
 
     .orca-cavity-search-toolbar input[b-iq505rrm4b] {
-        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
         box-sizing: border-box;
     }
+
+/* The Compatible Only switch, after the search box */
+.orca-cavity-search-compatible[b-iq505rrm4b] {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+    .orca-cavity-search-compatible label[b-iq505rrm4b] {
+        margin: 0;
+        cursor: pointer;
+    }
+
+/* Under the toolbar while Compatible Only is off */
+.orca-cavity-search-warning[b-iq505rrm4b] {
+    flex: 0 0 auto;
+    padding: 2px 8px 6px;
+    font-size: .85em;
+    color: var(--orca-color-warning, #b26a00);
+}
+
+/* Before the name of a cavity that can't link (Compatible Only off) */
+.orca-cavity-search-incompatible[b-iq505rrm4b] {
+    margin-right: 4px;
+    color: var(--orca-color-warning, #b26a00);
+    cursor: help;
+}
 
 .orca-cavity-search-grid[b-iq505rrm4b] {
     flex: 1 1 auto;
@@ -7605,6 +7942,25 @@
     display: flex;
     flex-direction: column;
 }
+/* _content/Orca.UI/Looms/GroundDetail.razor.rz.scp.css */
+/* A ganged ground's banner (what it's ganged with, links to its gangs); as on Power Detail */
+.orca-gang-banner[b-f5sk38c1hp] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-bottom: .75rem;
+    padding: .4rem .6rem;
+    border-left: 3px solid var(--orca-color-primary);
+    background: var(--orca-color-surface-alt, rgba(0, 0, 0, .03));
+}
+
+.orca-gang-banner-link[b-f5sk38c1hp] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
 /* _content/Orca.UI/Looms/HBridgeDetail.razor.rz.scp.css */
 .orca-hbridge-note[b-1edrpe2tdq] {
     margin: .75rem 0 0;
@@ -7614,6 +7970,32 @@
 .orca-hbridge-note[b-vv1m0y5a15] {
     margin: .5rem 0;
     color: var(--orca-color-faded);
+}
+/* _content/Orca.UI/Looms/MapAll.razor.rz.scp.css */
+/* The search + grid fill the space down to the bottom of the panel, like the other Map tabs.
+   orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the search row leaves */
+.orca-map-fill[b-bi3gzs1jj6] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 240px;
+}
+
+.orca-map-fill-toolbar[b-bi3gzs1jj6] {
+    flex: 0 0 auto;
+}
+
+.orca-map-fill-grid[b-bi3gzs1jj6] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* An end point that doesn't find a cavity */
+.orca-map-all-missing[b-bi3gzs1jj6] {
+    color: var(--orca-color-warning, #b26a00);
+    cursor: help;
 }
 /* _content/Orca.UI/Looms/MapGrounds.razor.rz.scp.css */
 /* The page's filters + grid fill the space down to the bottom of the panel.
@@ -7668,6 +8050,20 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
+}
+
+/* "Gang x3" after a ganged ground's name: this row stands for the whole ground gang (pins on hover); as on Map Power */
+.orca-gang-badge[b-0q35mjjwtr] {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 5px;
+    border: 1px solid var(--orca-color-primary);
+    border-radius: 3px;
+    font-size: .75em;
+    line-height: 1.5;
+    color: var(--orca-color-primary);
+    white-space: nowrap;
+    cursor: help;
 }
 /* _content/Orca.UI/Looms/MapOthers.razor.rz.scp.css */
 /* The page's filters + grid fill the space down to the bottom of the panel.
@@ -7883,105 +8279,6 @@
     gap: 4px;
     white-space: nowrap;
 }
-/* _content/Orca.UI/Looms/PowerGangDetail.razor.rz.scp.css */
-.orca-gang-note[b-ivdrqgj76k] {
-    margin: .25rem 0 .5rem;
-    color: var(--orca-color-faded);
-}
-
-.orca-gang-value[b-ivdrqgj76k] {
-    display: inline-block;
-    padding: .25rem 0;
-    font-weight: 600;
-}
-
-.orca-gang-toolbar[b-ivdrqgj76k] {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    box-sizing: border-box;
-}
-
-.orca-gang-leader[b-ivdrqgj76k] {
-    display: inline-block;
-    padding: 0 .4rem;
-    border-radius: 3px;
-    font-size: .8em;
-    border: 1px solid var(--orca-color-primary);
-    color: var(--orca-color-primary);
-}
-
-/* The grid at its natural width with the Total Amps tile beside it, stretched to the grid's height
-   (below the grid when the panel is too narrow) */
-.orca-gang-body[b-ivdrqgj76k] {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 16px;
-}
-
-/* The picker takes what's left of the toolbar after the buttons */
-.orca-gang-toolbar[b-ivdrqgj76k] {
-    max-width: 100%;
-}
-
-    .orca-gang-toolbar[b-ivdrqgj76k]  .orca-gang-picker {
-        flex: 1 1 0;
-        min-width: 0;
-    }
-
-    .orca-gang-toolbar .orca-toolbar-btn[b-ivdrqgj76k] {
-        flex: 0 0 auto;
-    }
-
-    /* Icon-only buttons (the tooltip says what they do) */
-    .orca-gang-toolbar .orca-toolbar-btn-icon[b-ivdrqgj76k] {
-        padding-left: 6px;
-        padding-right: 6px;
-    }
-
-/* Same look as the Power Status tiles: label on top, big number below */
-.orca-gang-tile[b-ivdrqgj76k] {
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-width: 140px;
-    padding: 10px 16px;
-    background: #ededed;
-    border-radius: 8px;
-}
-
-.orca-gang-tile-label[b-ivdrqgj76k] {
-    font-family: var(--orca-font-content);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #444;
-}
-
-.orca-gang-tile-value[b-ivdrqgj76k] {
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.orca-gang-tile-detail[b-ivdrqgj76k] {
-    font-size: var(--orca-font-size-sm);
-    color: var(--orca-color-faded);
-}
-/* _content/Orca.UI/Looms/PowerGangSummary.razor.rz.scp.css */
-.orca-gang-note[b-c5ancp7uia] {
-    margin: .25rem 0 .5rem;
-    color: var(--orca-color-faded);
-}
-
-/* A little room between the tab bar and each tab's note */
-.orca-gang-note:first-child[b-c5ancp7uia] {
-    margin-top: .5rem;
-}
 /* _content/Orca.UI/Looms/PowerStatus.razor.rz.scp.css */
 .orca-power-status[b-6zcqgjvlbr] {
     display: flex;
@@ -8109,15 +8406,9 @@
 /* _content/Orca.UI/Looms/SearchCavitiess.razor.rz.scp.css */
 /* CSS for SearchConnections component */
 /* _content/Orca.UI/Looms/SignalDetail.razor.rz.scp.css */
-/* Pull-up / pull-down row (each one is a SignalResistorEditor) */
+/* Pull-up / pull-down row (each one is a ResistorEditor) */
 .orca-signal-resistors[b-it7hcmy44f] {
     margin-top: 1rem;
-}
-/* _content/Orca.UI/Looms/SignalResistorEditor.razor.rz.scp.css */
-/* Metadata: label, then capability, value mode and (when Fixed) ohms stacked underneath, on the left */
-.orca-signal-resistor[b-wdzzj577zt] {
-    flex: 0 0 auto;
-    align-items: flex-start;
 }
 /* _content/Orca.UI/Mobile/MobileHome.razor.rz.scp.css */
 .orca-mobile-home-header[b-mqfyn4xnt5] {
@@ -8809,6 +9100,15 @@
     .orca-cal-appear[b-iqaerqpimp] {
         animation: none;
     }
+}
+
+/* Unit: the first field, above the switches */
+.orca-cal-unit[b-iqaerqpimp] {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: .75rem;
+    max-width: 260px;
 }
 /* _content/Orca.UI/Sensor/Calibration/CreateDataPointsDialog.razor.rz.scp.css */
 /* Create Data Points dialog. Colours and fonts from the --orca-* theme variables;
