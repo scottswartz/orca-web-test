@@ -2880,6 +2880,54 @@
     font-size: .85rem;
     margin: 0 0 1rem;
 }
+/* _content/Orca.UI/CAN/DBC/DbcStatistics.razor.rz.scp.css */
+.orca-dbc-stats[b-emzfmmieep] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+}
+
+/* Messages and Signals, side by side */
+.orca-dbc-stats-chips[b-emzfmmieep] {
+    display: flex;
+    gap: 12px;
+}
+
+.orca-dbc-stats-chip[b-emzfmmieep] {
+    min-width: 120px;
+    padding: 6px 14px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-surface);
+}
+
+.orca-dbc-stats-chip-label[b-emzfmmieep] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-dbc-stats-chip-value[b-emzfmmieep] {
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.orca-dbc-stats-heading[b-emzfmmieep] {
+    margin: 4px 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.orca-dbc-stats-note[b-emzfmmieep] {
+    margin: 0;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-dbc-stats-actions[b-emzfmmieep] {
+    padding-top: 4px;
+}
 /* _content/Orca.UI/CAN/PayloadOptimizerDialog.razor.rz.scp.css */
 .payload-optimizer-header[b-qbmntcvzqe] {
     display: inline-flex;
@@ -3197,6 +3245,175 @@
 .orca-mobile-mode .orca-po-field[b-nl4kol8qjg] {
     padding: .6rem .8rem;
 }
+/* _content/Orca.UI/CAN/Runtime/CanExpectedVsObserved.razor.rz.scp.css */
+.orca-evo-toolbar[b-t7jd9miaqj] {
+    flex-wrap: wrap;
+}
+
+.orca-evo-summary[b-t7jd9miaqj] {
+    margin-left: auto;
+    opacity: .75;
+}
+
+.orca-evo-muted[b-t7jd9miaqj] {
+    opacity: .6;
+    font-style: italic;
+}
+
+/* Expected but nothing seen */
+.orca-evo-grid[b-t7jd9miaqj]  .e-row.orca-evo-missing td {
+    color: var(--bs-danger, #c62828);
+}
+
+/* Seen, but the rate is off by more than the tolerance */
+.orca-evo-grid[b-t7jd9miaqj]  .e-row.orca-evo-off-rate td {
+    background-color: rgba(255, 193, 7, .18);
+}
+
+/* On the bus, but no device transmits it */
+.orca-evo-grid[b-t7jd9miaqj]  .e-row.orca-evo-unexpected td {
+    color: var(--bs-secondary-color, #6c757d);
+    font-style: italic;
+}
+
+/* Top header row: Expected and Observed each get their own colour */
+.orca-evo-grid[b-t7jd9miaqj] {
+    --orca-evo-expected-bg: var(--orca-color-primary-dark, #2f6ba1);
+    --orca-evo-observed-bg: #8c939b;
+}
+
+.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th.e-stackedheadercell:nth-child(1) {
+    background: var(--orca-evo-expected-bg);
+}
+
+.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th.e-stackedheadercell:nth-child(2) {
+    background: var(--orca-evo-observed-bg);
+}
+
+/* Stacked header text sits in .e-stackedheadercelldiv, not .e-headertext */
+.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th.e-stackedheadercell,
+.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th.e-stackedheadercell .e-stackedheadercelldiv,
+.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th.e-stackedheadercell .e-headertext {
+    color: #ffffff;
+}
+
+/* CAN Bus picker above the tabs */
+.orca-evo-bus[b-t7jd9miaqj] {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .5rem;
+}
+
+.orca-evo-bus-label[b-t7jd9miaqj] {
+    font-weight: 700;
+    font-size: var(--orca-font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--orca-color-primary-dark);
+}
+
+.orca-evo-note[b-t7jd9miaqj] {
+    color: var(--orca-color-text-muted);
+    margin: .5rem 0;
+}
+
+.orca-evo-messages[b-t7jd9miaqj] {
+    padding-top: .5rem;
+}
+
+/* Health tab */
+.orca-evo-health[b-t7jd9miaqj] {
+    padding-top: .75rem;
+}
+
+.orca-evo-tiles[b-t7jd9miaqj] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: .75rem;
+}
+
+.orca-evo-tile[b-t7jd9miaqj] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: .6rem .5rem;
+    border-radius: 6px;
+    background: var(--orca-color-faded-light);
+}
+
+.orca-evo-tile-wide[b-t7jd9miaqj] {
+    grid-column: span 2;
+}
+
+    .orca-evo-tile span[b-t7jd9miaqj] {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: var(--orca-color-text-muted);
+        text-align: center;
+    }
+
+    .orca-evo-tile b[b-t7jd9miaqj] {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+    }
+
+        .orca-evo-tile b.orca-evo-status[b-t7jd9miaqj] {
+            color: var(--orca-health-color, var(--orca-color-text-muted));
+        }
+
+.orca-evo-tile-bad b[b-t7jd9miaqj] {
+    color: var(--orca-color-error-text);
+}
+
+.orca-evo-tile-warn b[b-t7jd9miaqj] {
+    color: var(--orca-health-warning);
+}
+
+.orca-evo-heading[b-t7jd9miaqj] {
+    font-size: 1rem;
+    margin: 1.25rem 0 .5rem;
+}
+
+.orca-evo-attention[b-t7jd9miaqj] {
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+    .orca-evo-attention th[b-t7jd9miaqj],
+    .orca-evo-attention td[b-t7jd9miaqj] {
+        padding: .25rem .75rem;
+        border-bottom: 1px solid var(--orca-color-border);
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .orca-evo-attention th[b-t7jd9miaqj] {
+        font-size: var(--orca-font-size-sm);
+        text-transform: uppercase;
+        color: var(--orca-color-primary-dark);
+    }
+
+    .orca-evo-attention .orca-num[b-t7jd9miaqj] {
+        text-align: right;
+    }
+
+    .orca-evo-attention tr.orca-evo-missing td[b-t7jd9miaqj] {
+        color: var(--orca-color-error-text);
+    }
+
+    .orca-evo-attention tr.orca-evo-off-rate td[b-t7jd9miaqj] {
+        background-color: rgba(255, 193, 7, .18);
+    }
 /* _content/Orca.UI/CAN/SendAndTrace.razor.rz.scp.css */
 .orca-send-and-trace[b-nhmbqfxjmi] {
     display: grid;
@@ -3757,24 +3974,6 @@
     align-items: center;
     gap: 6px;
 }
-/* _content/Orca.UI/Components/StatusPanelPlaceholder.razor.rz.scp.css */
-.orca-status-placeholder[b-2sl9h4098g] {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-    border: 1px solid var(--orca-color-border);
-    border-radius: var(--orca-border-radius);
-    overflow: hidden;
-}
-
-.orca-status-placeholder-title[b-2sl9h4098g] {
-    flex: 0 0 auto;
-    padding: 4px 8px;
-    font-weight: 600;
-    background: linear-gradient(180deg, #eef5fb 0%, #dfebf6 100%);
-    border-bottom: 1px solid var(--orca-color-border);
-}
 /* _content/Orca.UI/Components/TreePathBar.razor.rz.scp.css */
 /* Fits the width it's given, measured on the bar itself (container queries), not the window: wherever it sits.
    Narrower: smaller text, then the middle folds into "...", then only "... > open item". Names end in "..." with
@@ -4105,6 +4304,11 @@
 }
 
 /* Implementation filter in the toolbar: a little room after the Remove button */
+.orca-device-loom-filter[b-413y1v6ejz] {
+    flex: 0 0 auto;
+    margin-left: 8px;
+}
+
 .orca-device-implementation-filter[b-413y1v6ejz] {
     flex: 0 0 auto;
     margin-left: 8px;
@@ -7881,8 +8085,8 @@
         box-sizing: border-box;
     }
 
-/* The Compatible Only switch, after the search box */
-.orca-cavity-search-compatible[b-iq505rrm4b] {
+/* The Available Only switch, after the search box */
+.orca-cavity-search-available[b-iq505rrm4b] {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
@@ -7891,12 +8095,12 @@
     white-space: nowrap;
 }
 
-    .orca-cavity-search-compatible label[b-iq505rrm4b] {
+    .orca-cavity-search-available label[b-iq505rrm4b] {
         margin: 0;
         cursor: pointer;
     }
 
-/* Under the toolbar while Compatible Only is off */
+/* Under the toolbar while Available Only is off */
 .orca-cavity-search-warning[b-iq505rrm4b] {
     flex: 0 0 auto;
     padding: 2px 8px 6px;
@@ -7904,9 +8108,18 @@
     color: var(--orca-color-warning, #b26a00);
 }
 
-/* Before the name of a cavity that can't link (Compatible Only off) */
+/* Before the name of a cavity that can't link (Available Only off) */
 .orca-cavity-search-incompatible[b-iq505rrm4b] {
     margin-right: 4px;
+    color: var(--orca-color-warning, #b26a00);
+    cursor: help;
+}
+
+/* A single-link cavity that's already linked (Available Only off) */
+.orca-cavity-search-linked[b-iq505rrm4b] {
+    display: inline-flex;
+    margin-right: 4px;
+    vertical-align: -2px;
     color: var(--orca-color-warning, #b26a00);
     cursor: help;
 }
@@ -7916,6 +8129,30 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
+}
+
+/* In place of the grid when the selected cavity takes one link and already has it */
+.orca-cavity-search-full[b-iq505rrm4b] {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px;
+    text-align: center;
+    color: var(--orca-color-text-muted);
+}
+
+    /* ::deep: the svg is rendered by OrcaLinkIcon, so it doesn't carry this file's scope */
+    .orca-cavity-search-full[b-iq505rrm4b]  .orca-link-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+.orca-cavity-search-full-hint[b-iq505rrm4b] {
+    font-size: .85em;
 }
 /* _content/Orca.UI/Looms/ConnectorSummary.razor.rz.scp.css */
 /* orcaLayout.fillHeight sets this box's height; the grid (Height="100%") fills it */
@@ -7941,6 +8178,156 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
+}
+/* _content/Orca.UI/Looms/ExportPlannerDialog.razor.rz.scp.css */
+.orca-export-planner[b-ztvgduyimm] {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.orca-export-planner-bar[b-ztvgduyimm] {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.orca-export-planner-count[b-ztvgduyimm] {
+    margin-right: auto;
+    color: var(--orca-color-text-muted);
+    font-size: var(--orca-font-size-sm);
+}
+
+/* All / None */
+.orca-export-planner-link[b-ztvgduyimm] {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--orca-color-primary);
+    font-size: var(--orca-font-size-sm);
+    cursor: pointer;
+}
+
+    .orca-export-planner-link:hover[b-ztvgduyimm] {
+        text-decoration: underline;
+    }
+
+.orca-export-planner-empty[b-ztvgduyimm] {
+    color: var(--orca-color-text-muted);
+    padding: .5rem 0;
+}
+
+.orca-export-planner-list[b-ztvgduyimm] {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 360px;
+    overflow-y: auto;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-export-planner-row[b-ztvgduyimm] {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .4rem;
+    border-bottom: 1px solid var(--orca-color-border);
+    background: var(--orca-color-bg);
+}
+
+    .orca-export-planner-row:last-child[b-ztvgduyimm] {
+        border-bottom: none;
+    }
+
+/* Unticked devices read as quieter */
+.orca-export-planner-row:not(.orca-export-planner-on) .orca-export-planner-name[b-ztvgduyimm] {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-export-planner-dragging[b-ztvgduyimm] {
+    opacity: .4;
+}
+
+/* Where the dragged row will land */
+.orca-export-planner-drop[b-ztvgduyimm] {
+    box-shadow: inset 0 2px 0 var(--orca-color-primary);
+}
+
+.orca-export-planner-grip[b-ztvgduyimm] {
+    cursor: grab;
+    opacity: .45;
+}
+
+.orca-export-planner-label[b-ztvgduyimm] {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+    .orca-export-planner-label input[b-ztvgduyimm] {
+        align-self: center;
+    }
+
+.orca-export-planner-name[b-ztvgduyimm] {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.orca-export-planner-detail[b-ztvgduyimm] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+/* Its tab number in the export */
+.orca-export-planner-order[b-ztvgduyimm] {
+    min-width: 1.5rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-primary-dark);
+}
+
+.orca-export-planner-move[b-ztvgduyimm] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--orca-border-radius);
+    cursor: pointer;
+}
+
+    .orca-export-planner-move:hover:not(:disabled)[b-ztvgduyimm] {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .orca-export-planner-move:disabled[b-ztvgduyimm] {
+        opacity: .3;
+        cursor: default;
+    }
+
+.orca-export-planner-footer[b-ztvgduyimm] {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .4rem;
+    width: 100%;
+}
+
+/* Export / save problem, left of the buttons */
+.orca-export-planner-error[b-ztvgduyimm] {
+    margin-right: auto;
 }
 /* _content/Orca.UI/Looms/GroundDetail.razor.rz.scp.css */
 /* A ganged ground's banner (what it's ganged with, links to its gangs); as on Power Detail */
@@ -7996,6 +8383,11 @@
 .orca-map-all-missing[b-bi3gzs1jj6] {
     color: var(--orca-color-warning, #b26a00);
     cursor: help;
+}
+
+/* Compact so the Unlink column stays narrow */
+.orca-map-all-unlink[b-bi3gzs1jj6] {
+    padding: 2px 6px;
 }
 /* _content/Orca.UI/Looms/MapGrounds.razor.rz.scp.css */
 /* The page's filters + grid fill the space down to the bottom of the panel.
