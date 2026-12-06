@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- CAN port: the device's CAN High / CAN Low pair, twisted as in CanBus.svg, leaving the device -->
+  <defs>
+    <mask id="canport-under"><rect width="24" height="24" fill="white" /><circle cx="15" cy="12" r="2.3" fill="black" /></mask>
+  </defs>
+  <rect x="2" y="5" width="6" height="14" rx="1.5" />
+  <path d="M8 9h4c3 0 3 6 6 6h4" mask="url(#canport-under)" />
+  <path d="M8 15h4c3 0 3-6 6-6h4" />
+</svg>

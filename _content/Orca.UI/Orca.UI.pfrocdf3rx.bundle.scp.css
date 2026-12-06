@@ -215,7 +215,7 @@
     white-space: nowrap;
 }
 
-/* dark gray chip, quieter than DEC/HEX, same corner for both byte orders, under the digits so it never covers them */
+/* dark gray chip, quieter than DEC/HEX, under the digits so it never covers them */
 .orca-base-lsb[b-yjyt9w0j3g] {
     position: absolute;
     right: .55rem;
@@ -339,6 +339,13 @@
 .orca-mobile-mode .orca-base-value[b-yjyt9w0j3g] {
     padding-right: 3.25rem;
     padding-left: 3.25rem;
+}
+
+/* little endian puts the low byte first, so the chip moves to the left */
+.orca-base-lsb.orca-base-lsb-left[b-yjyt9w0j3g],
+.orca-mobile-mode .orca-base-lsb.orca-base-lsb-left[b-yjyt9w0j3g] {
+    left: .55rem;
+    right: auto;
 }
 /* _content/Orca.UI/CAN/CanBitFieldDialog.razor.rz.scp.css */
 /* Title with the help button beside it */
@@ -1072,6 +1079,18 @@
     border-radius: var(--orca-border-radius);
     cursor: pointer;
 }
+
+/* As wide as its byte boxes (one line), not the usual 220px field */
+.orca-command-mask[b-8vuls4r4j3] {
+    flex: 0 0 auto;
+}
+
+/* Message Name: a link (or plain text) at the height of the other fields' inputs */
+.orca-command-message[b-8vuls4r4j3] {
+    display: flex;
+    align-items: center;
+    min-height: 30px;
+}
 /* _content/Orca.UI/CAN/CanCommandSummary.razor.rz.scp.css */
 .orca-command-transmitting[b-8jsywdmkwu] {
     color: var(--orca-color-success);
@@ -1189,6 +1208,165 @@
     text-decoration: none;
     margin-left: 4px;
 }
+
+/* Send & Trace start screen: three steps that read as one sentence, then Connect */
+.orca-can-start[b-qadlxnwg6f] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.orca-can-start-icon[b-qadlxnwg6f] {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    color: var(--orca-color-primary);
+    background-color: color-mix(in srgb, var(--orca-color-primary) 12%, transparent);
+}
+
+.orca-can-steps[b-qadlxnwg6f] {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.orca-can-step[b-qadlxnwg6f] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    /* same width for all three, so the middle step sits under the icon */
+    width: 240px;
+}
+
+.orca-can-step-num[b-qadlxnwg6f] {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--orca-color-faded-medium);
+    color: var(--orca-color-text-muted);
+    font-weight: 700;
+    font-size: .8rem;
+}
+
+    .orca-can-step-num.current[b-qadlxnwg6f] {
+        border-color: var(--orca-color-primary);
+        color: var(--orca-color-primary);
+    }
+
+    .orca-can-step-num.done[b-qadlxnwg6f] {
+        border-color: var(--orca-color-success);
+        background-color: var(--orca-color-success);
+        color: #fff;
+    }
+
+/* lines up with the middle of the circles */
+.orca-can-step-line[b-qadlxnwg6f] {
+    /* reaches into the steps' empty space so it nearly joins the circles */
+    width: 150px;
+    height: 2px;
+    margin: 13px -60px 0;
+    background-color: var(--orca-color-faded-medium);
+}
+
+    .orca-can-step-line.done[b-qadlxnwg6f] {
+        background-color: var(--orca-color-success);
+    }
+
+.orca-can-step-input[b-qadlxnwg6f] {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.orca-can-start .orca-cell-select[b-qadlxnwg6f] {
+    width: auto;
+    min-width: 110px;
+    height: 28px;
+    padding: 2px 6px;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-can-start .orca-can-device[b-qadlxnwg6f] {
+    max-width: 220px;
+}
+
+.orca-can-refresh[b-qadlxnwg6f] {
+    /* beside the dropdown without pushing it off centre */
+    position: absolute;
+    left: calc(100% + 4px);
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: var(--orca-border-radius);
+    background: none;
+    color: var(--orca-color-primary);
+    cursor: pointer;
+}
+
+.orca-can-start-connect[b-qadlxnwg6f] {
+    padding: 6px 28px;
+    border: none;
+    border-radius: var(--orca-border-radius);
+    color: #fff;
+    background-color: var(--orca-color-primary);
+    cursor: pointer;
+}
+
+    .orca-can-start-connect:disabled[b-qadlxnwg6f] {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+.orca-can-start-help[b-qadlxnwg6f] {
+    margin: 0;
+    font-size: .8rem;
+    color: var(--orca-color-text-muted);
+}
+
+    .orca-can-start-help .e-icons[b-qadlxnwg6f] {
+        font-size: .75rem;
+    }
+
+/* Connected, in Send & Trace: one pill instead of the locked dropdowns */
+.orca-can-pill[b-qadlxnwg6f] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 2px 2px 10px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 14px;
+    white-space: nowrap;
+}
+
+    .orca-can-pill .orca-can-light[b-qadlxnwg6f] {
+        margin-left: 0;
+    }
+
+.orca-can-pill-btn[b-qadlxnwg6f] {
+    padding: 2px 10px;
+    border: none;
+    border-left: 1px solid var(--orca-color-border);
+    background: none;
+    color: var(--orca-color-primary);
+    cursor: pointer;
+}
+
+    .orca-can-pill-btn:disabled[b-qadlxnwg6f] {
+        opacity: 0.5;
+        cursor: default;
+    }
 /* _content/Orca.UI/CAN/CanMessageLinkRxDetail.razor.rz.scp.css */
 /* Row 1: Message, CAN ID, HEX/DEC, Sent By - lined up along their tops */
 .orca-rx-detail-row[b-gs405a369p] {
@@ -2341,10 +2519,6 @@
         background-color: var(--orca-color-faded-light);
     }
 
-.orca-can-trace-unknown td[b-0jqptzsbo9] {
-    color: var(--orca-color-warning);
-}
-
 .orca-can-trace-table .orca-can-trace-signal td[b-0jqptzsbo9] {
     padding-top: 1px;
     padding-bottom: 1px;
@@ -3325,11 +3499,12 @@
     --orca-evo-observed-bg: #8c939b;
 }
 
-.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th.e-stackedheadercell:nth-child(1) {
+/* Counted among the stacked cells only, the Add column's header is a th too */
+.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th:nth-child(1 of .e-stackedheadercell) {
     background: var(--orca-evo-expected-bg);
 }
 
-.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th.e-stackedheadercell:nth-child(2) {
+.orca-evo-grid[b-t7jd9miaqj]  .e-columnheader:first-child th:nth-child(2 of .e-stackedheadercell) {
     background: var(--orca-evo-observed-bg);
 }
 
@@ -3457,7 +3632,94 @@
     .orca-evo-attention tr.orca-evo-off-rate td[b-t7jd9miaqj] {
         background-color: rgba(255, 193, 7, .18);
     }
+
+/* The CAN ID toggle sits in the row instead of centred over the search box */
+.orca-evo-toolbar[b-t7jd9miaqj]  .orca-grid-toolbar-format,
+.orca-evo-toolbar .orca-grid-toolbar-format[b-t7jd9miaqj] {
+    position: static;
+    transform: none;
+    margin-left: 8px;
+}
+
+.orca-evo-toolbar .orca-evo-summary[b-t7jd9miaqj] {
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+.orca-evo-toolbar .orca-grid-toolbar-search-input[b-t7jd9miaqj] {
+    width: 240px;
+}
+
+.orca-evo-add[b-t7jd9miaqj] {
+    padding: 1px 8px;
+    border: 1px solid var(--orca-color-primary);
+    border-radius: var(--orca-border-radius);
+    background: none;
+    color: var(--orca-color-primary);
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+    .orca-evo-add:disabled[b-t7jd9miaqj] {
+        opacity: .45;
+        cursor: default;
+    }
+
+.orca-evo-hz[b-t7jd9miaqj] {
+    width: 80px;
+    padding: 1px 4px;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: var(--orca-border-radius);
+    text-align: right;
+}
 /* _content/Orca.UI/CAN/SendAndTrace.razor.rz.scp.css */
+/* Not connected yet, only the connect controls in the middle of the page */
+.orca-send-and-trace-start[b-nhmbqfxjmi] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 220px);
+}
+
+.orca-send-and-trace-header[b-nhmbqfxjmi] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--orca-color-border);
+    margin-bottom: 8px;
+}
+
+.orca-send-and-trace-tabs[b-nhmbqfxjmi] {
+    display: flex;
+    gap: 2px;
+    align-self: flex-end;
+}
+
+.orca-send-and-trace-tab[b-nhmbqfxjmi] {
+    padding: 6px 14px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--orca-color-text-muted);
+    cursor: pointer;
+}
+
+    .orca-send-and-trace-tab:hover[b-nhmbqfxjmi] {
+        color: var(--orca-color-primary);
+    }
+
+    .orca-send-and-trace-tab.active[b-nhmbqfxjmi] {
+        color: var(--orca-color-primary);
+        border-bottom-color: var(--orca-color-primary);
+        font-weight: 600;
+    }
+
+.orca-send-and-trace-bar[b-nhmbqfxjmi]  .orca-can-connect-bar {
+    justify-content: flex-end;
+}
+
 .orca-send-and-trace[b-nhmbqfxjmi] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -3492,6 +3754,41 @@
         padding-left: 0;
     }
 }
+
+.orca-send-and-trace-buses[b-nhmbqfxjmi] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 0 0 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--orca-color-border);
+}
+
+.orca-send-and-trace-buses-label[b-nhmbqfxjmi] {
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.orca-send-and-trace-chip[b-nhmbqfxjmi] {
+    padding: 1px 12px;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: 12px;
+    background: none;
+    color: var(--orca-color-text-muted);
+    cursor: pointer;
+}
+
+    .orca-send-and-trace-chip:hover[b-nhmbqfxjmi] {
+        border-color: var(--orca-color-primary);
+        color: var(--orca-color-primary);
+    }
+
+    .orca-send-and-trace-chip.active[b-nhmbqfxjmi] {
+        border-color: var(--orca-color-primary);
+        background-color: var(--orca-color-primary);
+        color: #fff;
+    }
 /* _content/Orca.UI/CAN/SendMultipleCommands.razor.rz.scp.css */
 .orca-send-ok[b-ez5e2q7mvo] {
     color: var(--orca-color-success);
@@ -3718,6 +4015,92 @@
 /* A cavity's single column: about as wide as one of the two columns would be, not the whole panel */
 .orca-design-status-cols-single .orca-design-status-col[b-ugl9jiy7is] {
     max-width: 560px;
+}
+/* _content/Orca.UI/Components/HexMaskEditor.razor.rz.scp.css */
+/* Byte boxes on one line, never wrapped */
+.orca-hexmask[b-318kjs4pfi] {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: max-content;
+}
+
+.orca-hexmask-bytes[b-318kjs4pfi] {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+}
+
+/* Byte number above its box */
+.orca-hexmask-byte[b-318kjs4pfi] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+}
+
+.orca-hexmask-index[b-318kjs4pfi] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+    line-height: 1;
+}
+
+/* Two monospace hex digits, centred */
+.orca-hexmask-input[b-318kjs4pfi] {
+    width: 34px;
+    height: 26px;
+    padding: 0;
+    text-align: center;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    text-transform: uppercase;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 4px;
+    background-color: var(--orca-color-surface);
+    color: var(--orca-color-text);
+}
+
+.orca-hexmask-input:focus[b-318kjs4pfi] {
+    outline: none;
+    border-color: var(--orca-color-primary);
+    box-shadow: 0 0 0 2px var(--orca-color-primary-light);
+}
+
+/* Occupied by a signal: dark gray, read only */
+.orca-hexmask-input.orca-hexmask-occupied[b-318kjs4pfi] {
+    background-color: #b8b8b8;
+    border-color: #a0a0a0;
+    color: #333;
+    cursor: not-allowed;
+}
+
+.orca-hexmask-input.orca-hexmask-occupied:focus[b-318kjs4pfi] {
+    border-color: #a0a0a0;
+    box-shadow: none;
+}
+
+/* The whole editor switched off */
+.orca-hexmask-input:disabled[b-318kjs4pfi] {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Same red as other field errors: a byte signals only partly use, or text that isn't a byte */
+.orca-hexmask-input.orca-hexmask-misaligned[b-318kjs4pfi],
+.orca-hexmask-input.orca-hexmask-invalid[b-318kjs4pfi],
+.orca-hexmask-input.orca-hexmask-invalid:focus[b-318kjs4pfi] {
+    border-color: var(--orca-color-error);
+    background-color: #fff5f5;
+    box-shadow: 0 0 0 2px rgba(255, 102, 102, .2);
+}
+
+.orca-hexmask-error[b-318kjs4pfi] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-error-text);
+}
+
+.orca-hexmask-note[b-318kjs4pfi] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
 }
 /* _content/Orca.UI/Components/HexOrDecEditor.razor.rz.scp.css */
 .orca-hexdec[b-bwvk69ugab] {
@@ -10852,6 +11235,13 @@
 
 .orca-mobile-mode .orca-base-lsb[b-gynk9y7sea] {
     right: 3.4rem;
+}
+
+/* little endian puts the low byte first, so the chip moves to the left */
+.orca-base-lsb.orca-base-lsb-left[b-gynk9y7sea],
+.orca-mobile-mode .orca-base-lsb.orca-base-lsb-left[b-gynk9y7sea] {
+    left: .55rem;
+    right: auto;
 }
 /* _content/Orca.UI/ValidationMessagesView.razor.rz.scp.css */
 /* Fills whatever holds it, so Height="100%" fills the dock window */
