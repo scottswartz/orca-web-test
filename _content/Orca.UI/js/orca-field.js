@@ -14,5 +14,12 @@ window.orcaField = {
         void input.offsetWidth;
         input.classList.add('orca-field-flash');
         input.addEventListener('animationend', function () { input.classList.remove('orca-field-flash'); }, { once: true });
+    },
+
+    // Puts the cursor in an input and selects its text, so typing replaces it (e.g. a new item's default name)
+    focusAndSelect: function (input) {
+        if (!input) { return; }
+        input.focus();
+        input.select();
     }
 };

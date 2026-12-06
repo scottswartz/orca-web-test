@@ -437,6 +437,154 @@ body:has(.orca-modal-backdrop) [data-dock-window]:has(.orca-help-window, .orca-w
     line-height: 1.4;
 }
 
+/* CloudProgressDialog - small, centered card like ConfirmDialog. reaches into the Syncfusion dialog */
+
+.orca-cloud-dialog .e-dlg-header-content {
+    display: none;
+}
+
+.orca-cloud-dialog .e-dlg-content {
+    padding: 22px 22px 6px;
+}
+
+.orca-cloud-dialog .e-footer-content {
+    display: flex !important;
+    justify-content: center !important;
+    border-top: none;
+    background: transparent;
+    padding: 6px 22px 20px;
+}
+
+    .orca-cloud-dialog .e-footer-content .e-btn {
+        min-width: 84px;
+        border-radius: var(--orca-border-radius);
+    }
+
+.orca-cloud-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+/* The cloud breathes; the arrow drops into it, fades, and starts again */
+.orca-cloud-anim {
+    width: 64px;
+    height: 48px;
+    overflow: visible;
+}
+
+.orca-cloud-shape {
+    fill: var(--orca-color-faded-light, #eef4fa);
+    stroke: var(--orca-color-primary, #3d85c6);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    animation: orca-cloud-breathe 2.4s ease-in-out infinite;
+    transform-origin: 50% 60%;
+}
+
+.orca-cloud-arrow {
+    fill: none;
+    stroke: var(--orca-color-primary-dark, #2f6ba1);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: orca-cloud-drop 1.2s ease-in infinite;
+}
+
+@keyframes orca-cloud-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes orca-cloud-drop {
+    0% { transform: translateY(-10px); opacity: 0; }
+    30% { opacity: 1; }
+    80% { transform: translateY(4px); opacity: 1; }
+    100% { transform: translateY(6px); opacity: 0; }
+}
+
+.orca-cloud-message {
+    font-family: var(--orca-font-content);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--orca-color-text);
+}
+
+/* Indeterminate bar: a short stripe sweeps across, so it's clearly busy without pretending to know how far along */
+.orca-cloud-bar {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--orca-color-faded-light, #eef4fa);
+}
+
+    .orca-cloud-bar span {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 35%;
+        border-radius: 2px;
+        background: var(--orca-color-primary, #3d85c6);
+        animation: orca-cloud-sweep 1.4s ease-in-out infinite;
+    }
+
+@keyframes orca-cloud-sweep {
+    0% { left: -35%; }
+    100% { left: 100%; }
+}
+
+.orca-cloud-offline {
+    font-family: var(--orca-font-content);
+    font-size: var(--orca-font-size-sm);
+    color: #b45309;
+}
+
+/* After a network failure: the same "!" badge as ConfirmDialog, and the reason */
+.orca-cloud-failed-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--orca-color-error-bg);
+    color: #b91c1c;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.orca-cloud-failure {
+    font-family: var(--orca-font-content);
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+    line-height: 1.4;
+}
+
+/* Reduced motion: no breathing or dropping; the bar just pulses */
+@media (prefers-reduced-motion: reduce) {
+    .orca-cloud-shape,
+    .orca-cloud-arrow {
+        animation: none;
+    }
+
+    .orca-cloud-bar span {
+        left: 0;
+        width: 100%;
+        animation: orca-cloud-pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes orca-cloud-pulse {
+        0%, 100% { opacity: .35; }
+        50% { opacity: 1; }
+    }
+}
+
 /* Severity icon colours, as in Visual Studio's Error List (validation grid and its toolbar filters) */
 .orca-severity {
     display: inline-flex;
