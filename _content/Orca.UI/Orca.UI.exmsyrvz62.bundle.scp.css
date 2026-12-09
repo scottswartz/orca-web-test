@@ -9670,6 +9670,12 @@
         display: flex;
     }
 }
+
+/* An optional piece with nothing to pick for the current choices */
+.orca-as-builder-na[b-7ve2hmv3mf] {
+    opacity: 0.6;
+    font-style: italic;
+}
 /* _content/Orca.UI/Looms/Connectors/PartNumberBuilderDialog.razor.rz.scp.css */
 .orca-part-builder-footer[b-s91qzm02uy] {
     display: flex;
@@ -11847,11 +11853,11 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
 }
 /* _content/Orca.UI/ProductCatalog/UploadTemplatesPage.razor.rz.scp.css */
 .orca-upload-templates[b-9s4fa2g1yq] {
-    padding: 1rem;
+    padding: 1.5rem 2rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    max-width: 1100px;
+    gap: 1rem;
+    max-width: 1000px;
 }
 
 .orca-upload-templates h3[b-9s4fa2g1yq] {
@@ -11872,32 +11878,164 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     margin: 0;
 }
 
-.orca-upload-templates-fields[b-9s4fa2g1yq] {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    max-width: 800px;
+.orca-upload-templates-muted[b-9s4fa2g1yq] {
+    color: var(--orca-color-text-muted);
+    font-size: 0.8rem;
+    font-weight: normal;
 }
 
-.orca-upload-templates-buttons[b-9s4fa2g1yq] {
+.orca-upload-templates-card[b-9s4fa2g1yq] {
+    border: 1px solid var(--orca-color-border);
+    border-radius: 12px;
+    padding: 1.25rem;
     display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.orca-upload-templates-drop[b-9s4fa2g1yq] {
+    position: relative;
+    border: 2px dashed var(--orca-color-primary-light);
+    border-radius: 10px;
+    padding: 1.4rem 1rem;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.orca-upload-templates-drop:hover[b-9s4fa2g1yq],
+.orca-upload-templates-drop:focus-within[b-9s4fa2g1yq] {
+    border-color: var(--orca-color-primary);
+    background: var(--orca-color-surface);
+}
+
+.orca-upload-templates-drop.disabled[b-9s4fa2g1yq] {
+    opacity: 0.6;
+}
+
+.orca-upload-templates-link[b-9s4fa2g1yq] {
+    color: var(--orca-color-primary);
+    font-weight: 600;
+}
+
+/* Invisible, over the whole drop zone: the browser takes drops on a file input */
+[b-9s4fa2g1yq] .orca-upload-templates-file {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.orca-upload-templates-table[b-9s4fa2g1yq] {
+    width: 100%;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 8px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    font-size: 0.85rem;
+}
+
+.orca-upload-templates-table th[b-9s4fa2g1yq] {
+    background: var(--orca-color-surface);
+    color: var(--orca-color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+.orca-upload-templates-table td[b-9s4fa2g1yq] {
+    border-top: 1px solid var(--orca-color-border);
+    padding: 0.55rem 0.75rem;
+    vertical-align: middle;
+}
+
+.orca-upload-templates-name[b-9s4fa2g1yq] {
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.orca-upload-templates-pill[b-9s4fa2g1yq] {
+    display: inline-block;
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+}
+
+.orca-upload-templates-pill.ready[b-9s4fa2g1yq] {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.orca-upload-templates-pill.saved[b-9s4fa2g1yq] {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.orca-upload-templates-pill.same[b-9s4fa2g1yq] {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.orca-upload-templates-pill.failed[b-9s4fa2g1yq] {
+    background: var(--orca-color-error-bg);
+    color: var(--orca-color-error-text);
+}
+
+.orca-upload-templates-remove[b-9s4fa2g1yq] {
+    border: 0;
+    background: none;
+    color: var(--orca-color-text-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0 0.25rem;
+}
+
+.orca-upload-templates-remove:hover:not(:disabled)[b-9s4fa2g1yq] {
+    color: var(--orca-color-error);
+}
+
+.orca-upload-templates-footer[b-9s4fa2g1yq] {
+    display: flex;
+    align-items: flex-end;
     flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.orca-upload-templates-comment[b-9s4fa2g1yq] {
+    flex: 1 1 300px;
+}
+
+.orca-upload-templates-upload[b-9s4fa2g1yq] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.orca-upload-templates-summary[b-9s4fa2g1yq] {
+    display: flex;
     gap: 0.5rem;
 }
 
-[b-9s4fa2g1yq] .orca-upload-templates-file {
-    display: none;
-}
-
-.orca-upload-templates-count[b-9s4fa2g1yq],
-.orca-upload-templates-progress[b-9s4fa2g1yq],
-.orca-upload-templates-summary[b-9s4fa2g1yq] {
-    color: var(--orca-color-text-muted);
-}
-
-.orca-upload-templates-error[b-9s4fa2g1yq],
-.orca-upload-templates-failed td:last-child[b-9s4fa2g1yq] {
+.orca-upload-templates-error[b-9s4fa2g1yq] {
     color: var(--orca-color-error);
 }
 /* _content/Orca.UI/ProductCatalog/UserAvatar.razor.rz.scp.css */
