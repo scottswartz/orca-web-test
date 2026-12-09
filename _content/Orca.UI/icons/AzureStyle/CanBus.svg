@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="node" x1="12" y1="4" x2="12" y2="9.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b48ef7" /><stop offset="1" stop-color="#773adc" /></linearGradient>
+  </defs>
+  <path d="M6 9.5v7.5M12 9.5v7.5M18 9.5v7.5" stroke="#a3a3a3" stroke-width="1.2" />
+  <path d="M2 14h20" stroke="#50e6ff" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M2 17h20" stroke="#0078d4" stroke-width="1.6" stroke-linecap="round" />
+  <rect x="3.5" y="4" width="5" height="5.5" rx="1.2" fill="url(#node)" />
+  <rect x="9.5" y="4" width="5" height="5.5" rx="1.2" fill="url(#node)" />
+  <rect x="15.5" y="4" width="5" height="5.5" rx="1.2" fill="url(#node)" />
+  <path d="M4.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2v.6h-5v-.6A1.2 1.2 0 0 1 4.7 4zM10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2v.6h-5v-.6A1.2 1.2 0 0 1 10.7 4zM16.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2v.6h-5v-.6A1.2 1.2 0 0 1 16.7 4z" fill="#fff" opacity=".25" />
+  <circle cx="6" cy="14" r="1.1" fill="#50e6ff" /><circle cx="12" cy="14" r="1.1" fill="#50e6ff" /><circle cx="18" cy="14" r="1.1" fill="#50e6ff" />
+  <circle cx="6" cy="17" r="1.1" fill="#0078d4" /><circle cx="12" cy="17" r="1.1" fill="#0078d4" /><circle cx="18" cy="17" r="1.1" fill="#0078d4" />
+</svg>

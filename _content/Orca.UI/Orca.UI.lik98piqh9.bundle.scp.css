@@ -10,10 +10,10 @@
     color: var(--orca-color-text-muted);
 }
 
-/* Blank / Generic / Template as three cards side by side; stacked on narrow screens */
+/* Blank / Generic / My Templates / Cloud as four cards side by side; stacked on narrow screens */
 .orca-add-device-modes[b-5qwb67n8es] {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: .75rem;
 }
 
@@ -4780,6 +4780,43 @@
     height: 100%;
     border: none;
 }
+/* _content/Orca.UI/DocumentationLinkSummary.razor.rz.scp.css */
+/* The URL fills the cell; the open button sits at its right */
+.orca-doc-link-url[b-109eh0oazn] {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.orca-doc-link-url .orca-cell-input[b-109eh0oazn] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.orca-doc-link-open[b-109eh0oazn] {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--orca-color-text-muted);
+    cursor: pointer;
+}
+
+.orca-doc-link-open:hover:not(:disabled)[b-109eh0oazn] {
+    background: var(--orca-color-surface);
+    color: var(--orca-color-text);
+}
+
+.orca-doc-link-open:disabled[b-109eh0oazn] {
+    opacity: .35;
+    cursor: default;
+}
 /* _content/Orca.UI/Documentation/DocumentationWindow.razor.rz.scp.css */
 .orca-docs[b-jdgrtsy9aj] {
     display: flex;
@@ -8170,7 +8207,32 @@
     .orca-nav-menu[b-xorl4sqs0f] {
         grid-column: 3;
     }
+
+    /* Log In / avatar: the right-hand column, pushed to its far end */
+    .orca-nav-account[b-xorl4sqs0f] {
+        grid-column: 4;
+        grid-row: 1;
+        justify-self: end;
+    }
 }
+
+/* Narrow window: right after Orca, before the hamburger */
+.orca-nav-account[b-xorl4sqs0f] {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 8px;
+}
+
+/* DevTest sits beside the account at the far right, its menu opening leftwards */
+.orca-nav-devtest[b-xorl4sqs0f] {
+    flex-direction: row;
+    margin-right: 12px;
+}
+
+    .orca-nav-devtest .dropdown-menu[b-xorl4sqs0f] {
+        position: absolute;
+    }
 /* _content/Orca.UI/Layout/NavRecentPlaces.razor.rz.scp.css */
 .orca-recent[b-08vuwaqkrp] {
     position: relative;
@@ -8300,22 +8362,10 @@
     flex-wrap: wrap;
 }
 /* _content/Orca.UI/Looms/CavityDetail.razor.rz.scp.css */
-/* Links section: Logical on the left, Physical on the right, equal widths, top-aligned */
-.orca-links-cols[b-yl4b4kdx5z] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1rem 2rem;
-    align-items: start;
-}
-
-.orca-links-col[b-yl4b4kdx5z] {
-    min-width: 0;
-}
-
-.orca-links-placeholder[b-yl4b4kdx5z] {
-    padding: 6px 8px;
-    color: var(--orca-color-faded);
-    font-style: italic;
+/* Links section: the type's links panel, side by side. A fixed height, because the panel fills what it's given */
+.orca-links-host[b-yl4b4kdx5z] {
+    height: 360px;
+    display: flex;
 }
 
 /* Identity row at the top: the pill, then the design status, with room below before the fields */
@@ -8461,6 +8511,41 @@
 .orca-gang-note:first-child[b-xot3hzhybx] {
     margin-top: .5rem;
 }
+/* _content/Orca.UI/Looms/CavityLinksPanel.razor.rz.scp.css */
+/* Fills whatever the page gives it. Stacked: the status on top, Search Cavities below with the larger share */
+.orca-links-panel[b-le2ewq13vd] {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.orca-links-panel-status[b-le2ewq13vd] {
+    flex: 2 1 0;
+    min-height: 0;
+    min-width: 0;
+}
+
+.orca-links-panel-search[b-le2ewq13vd] {
+    flex: 3 1 0;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Side by side (Cavity Detail): equal widths */
+.orca-links-panel-horizontal[b-le2ewq13vd] {
+    flex-direction: row;
+}
+
+    .orca-links-panel-horizontal > .orca-links-panel-status[b-le2ewq13vd],
+    .orca-links-panel-horizontal > .orca-links-panel-search[b-le2ewq13vd] {
+        flex: 1 1 0;
+    }
 /* _content/Orca.UI/Looms/CavityLinkStatus.razor.rz.scp.css */
 /* Same frame, header and table as Power Status */
 .orca-link-status[b-lck2htll2o] {
@@ -8676,6 +8761,922 @@
     display: flex;
     flex-direction: column;
 }
+/* _content/Orca.UI/Looms/Connectors/CavityDiagram.razor.rz.scp.css */
+/* The diagram's own styles (CavityDiagram); the page sets its size and column */
+.orca-geometry-view svg[b-lgxzmdhep3] {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 260px);
+}
+
+/* The profile and the plain outline both use the text colour, so they read in light and dark themes */
+.orca-geometry-view[b-lgxzmdhep3] {
+    color: var(--color-sf-content-text-color, #212529);
+}
+
+    .orca-geometry-view[b-lgxzmdhep3]  .orca-geometry-profile * {
+        vector-effect: non-scaling-stroke;
+        stroke-width: 1.5px;
+    }
+
+.orca-geometry-outline[b-lgxzmdhep3] {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+}
+
+/* A cavity: white when unlinked, grey when linked (as the Status column), accent when picked, amber when animated */
+.orca-geometry-cavity[b-lgxzmdhep3] {
+    fill: #fff;
+    stroke: currentColor;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+    cursor: pointer;
+}
+
+    .orca-geometry-cavity.linked[b-lgxzmdhep3] {
+        fill: #9ca3af;
+    }
+
+    .orca-geometry-cavity:hover[b-lgxzmdhep3] {
+        stroke: var(--color-sf-primary, #0d6efd);
+        stroke-width: 2px;
+    }
+
+    .orca-geometry-cavity.selected[b-lgxzmdhep3] {
+        fill: var(--color-sf-primary, #0d6efd);
+        stroke: var(--color-sf-primary, #0d6efd);
+    }
+
+    .orca-geometry-cavity.animated[b-lgxzmdhep3] {
+        fill: var(--color-sf-warning, #f59e0b);
+        stroke: var(--color-sf-warning, #f59e0b);
+    }
+
+    /* While filtering, cavities whose links don't match fade back */
+    .orca-geometry-cavity.filtered-out[b-lgxzmdhep3] {
+        opacity: 0.25;
+    }
+
+/* The ID inside a cavity: dark on white and grey; clicks and hovers go through to the circle under it */
+.orca-geometry-label[b-lgxzmdhep3] {
+    pointer-events: none;
+}
+
+.orca-geometry-cavity-id[b-lgxzmdhep3] {
+    fill: #111827;
+    text-anchor: middle;
+    dominant-baseline: central;
+    user-select: none;
+    font-weight: 600;
+}
+
+    .orca-geometry-cavity-id.on[b-lgxzmdhep3] {
+        fill: #fff;
+    }
+
+/* Animate's trail: each segment draws itself from start to end over one step (pathLength="1" makes the dash the whole line) */
+.orca-geometry-trail[b-lgxzmdhep3] {
+    pointer-events: none;
+}
+
+    .orca-geometry-trail line[b-lgxzmdhep3] {
+        stroke: var(--color-sf-warning, #f59e0b);
+        stroke-width: 0.18;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: orca-geometry-draw-b-lgxzmdhep3 90ms linear forwards;
+    }
+
+@keyframes orca-geometry-draw-b-lgxzmdhep3 {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orca-geometry-trail line[b-lgxzmdhep3] {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Animate, the cavity-ID switch and what the animation is on */
+.orca-geometry-toolbar[b-lgxzmdhep3] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.orca-geometry-switch[b-lgxzmdhep3] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+    .orca-geometry-switch .orca-node-field-label[b-lgxzmdhep3] {
+        margin: 0;
+    }
+
+/* Its own line under the toolbar with a fixed height: long text is cut short with an ellipsis rather than wrapping */
+.orca-geometry-caption[b-lgxzmdhep3] {
+    height: 1.5em;
+    line-height: 1.5em;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+}
+
+.orca-geometry-empty[b-lgxzmdhep3] {
+    margin-top: 0.75rem;
+    opacity: 0.7;
+}
+
+/* Dragging a linked cavity: it's outlined dashed, the drawing shows a grabbing hand, and the cavity under the pointer
+   gets the hover outline as the drop target */
+.orca-geometry-dragging[b-lgxzmdhep3],
+.orca-geometry-dragging .orca-geometry-cavity[b-lgxzmdhep3] {
+    cursor: grabbing;
+}
+
+/* The cavity being dragged: tinted accent fill, a thick outline and a pulsing glow, so it's unmistakable */
+.orca-geometry-cavity.drag-source[b-lgxzmdhep3] {
+    fill: color-mix(in srgb, var(--color-sf-primary, #0d6efd) 45%, #fff);
+    stroke: var(--color-sf-primary, #0d6efd);
+    stroke-width: 3px;
+    filter: drop-shadow(0 0 2px var(--color-sf-primary, #0d6efd));
+    animation: orca-geometry-pulse-b-lgxzmdhep3 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes orca-geometry-pulse-b-lgxzmdhep3 {
+    from {
+        filter: drop-shadow(0 0 1px var(--color-sf-primary, #0d6efd));
+    }
+
+    to {
+        filter: drop-shadow(0 0 4px var(--color-sf-primary, #0d6efd));
+    }
+}
+
+/* Where it will land (a row the page is dragging over lights its cavity here too) */
+.orca-geometry-cavity.drop-target[b-lgxzmdhep3] {
+    stroke: var(--color-sf-primary, #0d6efd);
+    stroke-width: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orca-geometry-cavity.drag-source[b-lgxzmdhep3] {
+        animation: none;
+    }
+}
+
+.orca-geometry-cavity.draggable:not(.drag-source)[b-lgxzmdhep3] {
+    cursor: grab;
+}
+
+/* Minor keyways: outlined like the shell, filled so the shell line doesn't show through */
+.orca-geometry-keys rect[b-lgxzmdhep3] {
+    fill: var(--color-sf-content-bg-color, #fff);
+    stroke: currentColor;
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+}
+/* _content/Orca.UI/Looms/Connectors/CavityLayoutDetail.razor.rz.scp.css */
+/* Back, title, Save and its status on one line */
+.orca-cavity-layout-header[b-2r2vp18o2r] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+    .orca-cavity-layout-header h3[b-2r2vp18o2r] {
+        margin: 0;
+    }
+
+.orca-cavity-layout-dirty[b-2r2vp18o2r],
+.orca-cavity-layout-saved[b-2r2vp18o2r] {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Room between the tab headers and each tab's content */
+.orca-cavity-layout-tab[b-2r2vp18o2r] {
+    padding-top: 1rem;
+}
+
+.orca-cavity-layout-readonly[b-2r2vp18o2r] {
+    padding: 0.25rem 0;
+}
+
+/* The SVG and the longer texts get wide, resizable boxes */
+.orca-cavity-layout-svg[b-2r2vp18o2r] {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 0.8rem;
+    min-width: 28rem;
+    resize: vertical;
+}
+
+.orca-cavity-layout-text[b-2r2vp18o2r] {
+    min-width: 28rem;
+    resize: vertical;
+}
+
+/* Layout: the diagram on the left, the positions grid on the right, both fitting the window; stacked when narrow */
+.orca-cavity-layout-split[b-2r2vp18o2r] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .orca-cavity-layout-split[b-2r2vp18o2r] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.orca-cavity-layout-keyway[b-2r2vp18o2r] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+    .orca-cavity-layout-keyway .orca-node-input[b-2r2vp18o2r] {
+        width: auto;
+    }
+
+.orca-cavity-layout-positions[b-2r2vp18o2r] {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 230px);
+    min-height: 20rem;
+}
+
+/* The grid sits in an absolute box of definite size so its Height="100%" resolves */
+.orca-cavity-layout-grid-host[b-2r2vp18o2r] {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.orca-cavity-layout-grid-fill[b-2r2vp18o2r] {
+    position: absolute;
+    inset: 0;
+}
+/* _content/Orca.UI/Looms/Connectors/CavityLayoutSummary.razor.rz.scp.css */
+/* Progress and where the files are, beside the title */
+.orca-cavity-layout-summary-info[b-piq0x60u3s] {
+    opacity: 0.75;
+    font-size: 0.9rem;
+}
+/* _content/Orca.UI/Looms/Connectors/CavityLayoutViewer.razor.rz.scp.css */
+/* Shell, layout and keyway side by side above the face */
+.orca-layout-viewer-pickers[b-cothw07evx] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+    .orca-layout-viewer-pickers .orca-node-input[b-cothw07evx] {
+        width: auto;
+        min-width: 8rem;
+    }
+
+.orca-layout-viewer-title[b-cothw07evx] {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.orca-layout-viewer-desc[b-cothw07evx] {
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+.orca-layout-viewer-diagram[b-cothw07evx] {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+    .orca-layout-viewer-diagram[b-cothw07evx]  .orca-geometry-view svg {
+        max-height: 440px;
+    }
+
+.orca-layout-viewer-empty[b-cothw07evx] {
+    padding: 2rem 0;
+    opacity: 0.75;
+    text-align: center;
+}
+/* _content/Orca.UI/Looms/Connectors/ConnectorInfoDetail.razor.rz.scp.css */
+/* Room between the tab headers and each tab's content */
+.orca-connector-info-tab[b-ok7lieznfa] {
+    padding-top: 1rem;
+}
+
+/* Space between the connector's fields and its documentation links */
+.orca-connector-info-subheading[b-ok7lieznfa] {
+    margin-top: 1.5rem;
+}
+
+/* The profile SVG is markup; a monospace box that's wide enough to read it */
+.orca-connector-info-svg[b-ok7lieznfa] {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 0.8rem;
+    min-width: 28rem;
+    resize: vertical;
+}
+
+/* Pinout: the view into the connector on the left, the grids on the right; both fit the window so neither scrolls the
+   other out of view. Stacked when narrow */
+.orca-geometry[b-ok7lieznfa] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .orca-geometry[b-ok7lieznfa] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Right side: heading, filter, the cavities grid taking what's left, then Unassigned at a fixed height.
+   Each grid sits in an absolute box of definite size so its Height="100%" resolves */
+.orca-geometry-links[b-ok7lieznfa] {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 230px);
+    min-height: 24rem;
+}
+
+.orca-geometry-search[b-ok7lieznfa] {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.orca-geometry-grid-host[b-ok7lieznfa] {
+    position: relative;
+    min-height: 0;
+}
+
+.orca-geometry-grid-main[b-ok7lieznfa] {
+    flex: 1 1 auto;
+}
+
+.orca-geometry-grid-unassigned[b-ok7lieznfa] {
+    flex: 0 0 11rem;
+}
+
+.orca-geometry-grid-fill[b-ok7lieznfa] {
+    position: absolute;
+    inset: 0;
+}
+
+.orca-geometry-subheading[b-ok7lieznfa] {
+    margin-top: 0.75rem;
+}
+
+/* Status: a small circle, grey when the cavity is linked, white when not */
+.orca-geometry-status[b-ok7lieznfa] {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid #6b7280;
+    background: #fff;
+    vertical-align: middle;
+}
+
+    .orca-geometry-status.linked[b-ok7lieznfa] {
+        background: #9ca3af;
+    }
+
+/* Cavities grid: the cells lose their padding and the content box takes it, so the whole row drags and takes drops */
+.orca-geometry-links[b-ok7lieznfa]  .orca-geometry-cavity-grid .e-rowcell {
+    padding: 0;
+}
+
+.orca-geometry-cell[b-ok7lieznfa] {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 8px;
+    height: 100%;
+}
+
+    .orca-geometry-cell.draggable[b-ok7lieznfa] {
+        cursor: grab;
+    }
+
+    /* The row being dragged: accent tint and a bar on its first cell */
+    .orca-geometry-cell.drag-source[b-ok7lieznfa] {
+        background: color-mix(in srgb, var(--color-sf-primary, #0d6efd) 22%, transparent);
+        font-weight: 600;
+        cursor: grabbing;
+    }
+
+    /* The row it would land on */
+    .orca-geometry-cell.drop-target[b-ok7lieznfa] {
+        background: color-mix(in srgb, var(--color-sf-primary, #0d6efd) 10%, transparent);
+        box-shadow: inset 0 2px 0 var(--color-sf-primary, #0d6efd), inset 0 -2px 0 var(--color-sf-primary, #0d6efd);
+    }
+
+.orca-geometry-links[b-ok7lieznfa]  .orca-geometry-cavity-grid .e-rowcell:first-child .orca-geometry-cell.drag-source {
+    box-shadow: inset 4px 0 0 var(--color-sf-primary, #0d6efd);
+}
+
+/* Text alignment inside the centred columns */
+.orca-geometry-links[b-ok7lieznfa]  .orca-geometry-cavity-grid .e-rowcell.e-centeralign .orca-geometry-cell,
+.orca-geometry-links[b-ok7lieznfa]  .orca-geometry-cavity-grid .e-rowcell[style*="center"] .orca-geometry-cell {
+    justify-content: center;
+}
+
+.orca-geometry-empty[b-ok7lieznfa] {
+    margin-top: 0.75rem;
+    opacity: 0.7;
+}
+/* _content/Orca.UI/Looms/Connectors/DeutschPartBuilder.razor.rz.scp.css */
+/* The three big buttons: stacked on a narrow screen, side by side when there's room */
+.orca-deutsch-home[b-e5l4urusds] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.orca-deutsch-big[b-e5l4urusds] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 9rem;
+    padding: 1.25rem;
+    border: none;
+    border-radius: 14px;
+    background: var(--big-color);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.08s, box-shadow 0.08s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+    .orca-deutsch-big:hover[b-e5l4urusds] {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .orca-deutsch-big:active[b-e5l4urusds] {
+        transform: scale(0.98);
+    }
+
+    .orca-deutsch-big:focus-visible[b-e5l4urusds] {
+        outline: 3px solid var(--orca-color-primary, #0d6efd);
+        outline-offset: 2px;
+    }
+
+.orca-deutsch-big-title[b-e5l4urusds] {
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.orca-deutsch-big-summary[b-e5l4urusds] {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* In a view: Back and the view's name, in its colour */
+.orca-deutsch-bar[b-e5l4urusds] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.75rem 0.35rem 0.25rem;
+    border-radius: 10px;
+    background: var(--big-color);
+    color: #fff;
+}
+
+.orca-deutsch-back[b-e5l4urusds] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+    .orca-deutsch-back:hover[b-e5l4urusds],
+    .orca-deutsch-back:active[b-e5l4urusds] {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .orca-deutsch-back svg[b-e5l4urusds] {
+        width: 20px;
+        height: 20px;
+    }
+
+.orca-deutsch-bar-title[b-e5l4urusds] {
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.orca-deutsch-todo[b-e5l4urusds] {
+    padding: 3rem 0;
+    text-align: center;
+    font-size: 1.1rem;
+    opacity: 0.7;
+}
+
+/* AS Series' part number in the title bar: "(AS024-35SN)" right after the title, then the copy icon, all on one line;
+   a long number is cut short with an ellipsis (hover shows it) rather than wrapping */
+.orca-deutsch-bar[b-e5l4urusds] {
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.orca-deutsch-bar-title[b-e5l4urusds] {
+    flex: 0 0 auto;
+}
+
+.orca-deutsch-bar-number[b-e5l4urusds] {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.orca-deutsch-bar-copy[b-e5l4urusds] {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-left: -0.25rem;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+    .orca-deutsch-bar-copy:hover[b-e5l4urusds],
+    .orca-deutsch-bar-copy:active[b-e5l4urusds] {
+        background: rgba(255, 255, 255, 0.2);
+    }
+/* _content/Orca.UI/Looms/Connectors/DeutschPartBuilderDialog.razor.rz.scp.css */
+.orca-deutsch-builder-footer[b-zyfvu6h1uv] {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Room inside the phone's screen */
+.orca-deutsch-device-pad[b-zyfvu6h1uv] {
+    padding: 12px;
+}
+/* _content/Orca.UI/Looms/Connectors/PartNumberBuilder.razor.rz.scp.css */
+/* The built number, large, above the chart */
+.orca-as-builder-number[b-7ve2hmv3mf] {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.orca-as-builder-number-text[b-7ve2hmv3mf] {
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    user-select: all;
+}
+
+    .orca-as-builder-number-text.incomplete[b-7ve2hmv3mf] {
+        opacity: 0.6;
+    }
+
+/* The chart: descriptor column, then a column per chip. --as-line is the lines' colour. Each row's line runs across at
+   the row's middle, where it meets the middle of its descriptor's bracket */
+.orca-as-builder-chart[b-7ve2hmv3mf] {
+    --as-line: #9ca3af;
+    /* Chips and descriptor titles share one font: the app's monospace (JetBrains Mono) */
+    --as-font: var(--orca-font-content, 'JetBrains Mono', monospace);
+    display: grid;
+    column-gap: 0;
+    align-items: stretch;
+    overflow-x: auto;
+}
+
+/* Row 0: the chips, each with its line starting down from under it */
+.orca-as-builder-chip-cell[b-7ve2hmv3mf] {
+    display: flex;
+    justify-content: center;
+    padding: 0 6px 10px;
+    background: linear-gradient(var(--as-line), var(--as-line)) no-repeat 50% 100% / 2px 10px;
+}
+
+.orca-as-builder-chip[b-7ve2hmv3mf] {
+    display: inline-block;
+    min-width: 2.2em;
+    padding: 4px 14px;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--as-font) !important;
+    font-weight: 800;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+}
+
+    /* Not chosen yet: dashed, muted, showing the chart's asterisks */
+    .orca-as-builder-chip.unset[b-7ve2hmv3mf] {
+        border-style: dashed;
+        opacity: 0.55;
+    }
+
+    /* An optional piece that's off (HE, no modification code): struck through and faded */
+    .orca-as-builder-chip.off[b-7ve2hmv3mf] {
+        border-style: dashed;
+        opacity: 0.35;
+        text-decoration: line-through;
+    }
+
+    /* The dash between shell size and arrangement: a chip with no descriptor */
+    .orca-as-builder-chip.separator[b-7ve2hmv3mf] {
+        border: none;
+        min-width: 0;
+        padding: 2px 2px;
+    }
+
+.orca-as-builder-chip-cell.separator[b-7ve2hmv3mf] {
+    background: none;
+}
+
+/* A descriptor: bold title, its option under it, a bracket spanning both, and its line leaving the bracket's middle.
+   Equal padding above and below keeps the bracket's middle at the row's middle, where the line runs */
+.orca-as-builder-desc[b-7ve2hmv3mf] {
+    position: relative;
+    padding: 7px 18px 7px 0;
+    background: linear-gradient(var(--as-line), var(--as-line)) no-repeat 100% 50% / 13px 2px;
+}
+
+    .orca-as-builder-desc[b-7ve2hmv3mf]::after {
+        content: "";
+        position: absolute;
+        right: 12px;
+        top: 7px;
+        bottom: 7px;
+        width: 2px;
+        background: var(--as-line);
+    }
+
+.orca-as-builder-desc-title[b-7ve2hmv3mf] {
+    font-family: var(--as-font) !important;
+    font-weight: 800;
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+    white-space: nowrap;
+}
+
+/* The options read as plain text until hovered or focused: no box, no arrow. Then they show they can be changed */
+.orca-as-builder-select[b-7ve2hmv3mf],
+.orca-as-builder-mod[b-7ve2hmv3mf] {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid transparent;
+    background-color: transparent;
+    box-shadow: none;
+    padding: 2px 4px;
+    margin-left: -5px;
+    cursor: pointer;
+    transition: border-color 0.12s, background-color 0.12s;
+}
+
+/* Only as wide as the option chosen (not the longest in the list), so the descriptor column stays as narrow as the
+   current choices allow */
+.orca-as-builder-select[b-7ve2hmv3mf] {
+    field-sizing: content;
+    max-width: 22rem;
+    padding-right: 1.5rem;
+}
+
+    .orca-as-builder-select:hover[b-7ve2hmv3mf],
+    .orca-as-builder-select:focus[b-7ve2hmv3mf],
+    .orca-as-builder-mod:hover[b-7ve2hmv3mf],
+    .orca-as-builder-mod:focus[b-7ve2hmv3mf] {
+        border-color: var(--as-line);
+        background-color: var(--color-sf-content-bg-color, #fff);
+    }
+
+    /* The arrow comes back with the box */
+    .orca-as-builder-select:hover[b-7ve2hmv3mf],
+    .orca-as-builder-select:focus[b-7ve2hmv3mf] {
+        background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+        background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55%;
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+    }
+
+    .orca-as-builder-select:focus[b-7ve2hmv3mf],
+    .orca-as-builder-mod:focus[b-7ve2hmv3mf] {
+        outline: 2px solid var(--color-sf-primary, #0d6efd);
+        outline-offset: 1px;
+    }
+
+.orca-as-builder-mod[b-7ve2hmv3mf] {
+    cursor: text;
+    font-family: var(--orca-font-content, monospace);
+    text-transform: uppercase;
+}
+
+    /* An empty code shows its placeholder like the chart's asterisks */
+    .orca-as-builder-mod[b-7ve2hmv3mf]::placeholder {
+        color: inherit;
+        opacity: 0.5;
+    }
+
+.orca-as-builder-fixed[b-7ve2hmv3mf] {
+    font-family: var(--orca-font-content, monospace);
+}
+
+/* The lines: across (h), down through (v), and the corner where a row's line turns up to its chip, all at the row's middle */
+.orca-as-builder-line.h[b-7ve2hmv3mf] {
+    background: linear-gradient(var(--as-line), var(--as-line)) no-repeat 0 50% / 100% 2px;
+}
+
+.orca-as-builder-line.v[b-7ve2hmv3mf] {
+    background: linear-gradient(var(--as-line), var(--as-line)) no-repeat 50% 0 / 2px 100%;
+}
+
+.orca-as-builder-line.corner[b-7ve2hmv3mf] {
+    background:
+        linear-gradient(var(--as-line), var(--as-line)) no-repeat 0 50% / calc(50% + 1px) 2px,
+        linear-gradient(var(--as-line), var(--as-line)) no-repeat 50% 0 / 2px calc(50% + 1px);
+}
+
+/* The chart's footnotes and where it came from */
+.orca-as-builder-notes[b-7ve2hmv3mf] {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.orca-as-builder-source[b-7ve2hmv3mf] {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    opacity: 0.65;
+}
+
+.orca-as-builder-footer[b-7ve2hmv3mf] {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.orca-as-builder-copied[b-7ve2hmv3mf] {
+    margin-right: auto;
+    opacity: 0.8;
+}
+
+/* Why a part number passed in couldn't be read */
+.orca-as-builder-parse-error[b-7ve2hmv3mf] {
+    margin: -0.5rem 0 1rem;
+}
+
+/* Diagram tab: the connector's face, sized to the dialog */
+.orca-as-builder-diagram[b-7ve2hmv3mf] {
+    padding-top: 0.75rem;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+    .orca-as-builder-diagram[b-7ve2hmv3mf]  .orca-geometry-view svg {
+        max-height: 420px;
+    }
+
+.orca-as-builder-diagram-title[b-7ve2hmv3mf] {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.orca-as-builder-diagram-keys[b-7ve2hmv3mf] {
+    font-size: 0.85rem;
+    opacity: 0.75;
+    margin-bottom: 0.25rem;
+}
+
+.orca-as-builder-diagram-empty[b-7ve2hmv3mf] {
+    padding: 2rem 0;
+    opacity: 0.75;
+    text-align: center;
+}
+
+.orca-as-builder-tabs[b-7ve2hmv3mf] {
+    margin-top: 0.25rem;
+}
+
+/* The builder measures its own width, so a phone held upright gets the list instead of the chart (also in the iPhone
+   preview, where the window is wide but the screen isn't) */
+.orca-as-builder[b-7ve2hmv3mf] {
+    container-type: inline-size;
+}
+
+/* The list: hidden until the container is narrow */
+.orca-as-builder-list[b-7ve2hmv3mf] {
+    display: none;
+    flex-direction: column;
+    gap: 0.6rem;
+    --as-line: #9ca3af;
+    --as-font: var(--orca-font-content, 'JetBrains Mono', monospace);
+}
+
+.orca-as-builder-list-row[b-7ve2hmv3mf] {
+    display: grid;
+    grid-template-columns: auto minmax(1rem, 1fr) auto;
+    align-items: center;
+    column-gap: 0.5rem;
+}
+
+/* The descriptor with its bracket on the right; the line leaves the bracket's middle */
+.orca-as-builder-list-desc[b-7ve2hmv3mf] {
+    position: relative;
+    padding-right: 10px;
+    min-width: 0;
+}
+
+    .orca-as-builder-list-desc[b-7ve2hmv3mf]::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 2px;
+        bottom: 2px;
+        width: 2px;
+        background: var(--as-line);
+    }
+
+.orca-as-builder-list-line[b-7ve2hmv3mf] {
+    height: 2px;
+    background: var(--as-line);
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+}
+
+.orca-as-builder-list .orca-as-builder-chip[b-7ve2hmv3mf] {
+    font-size: 1.15rem;
+    padding: 2px 10px;
+}
+
+.orca-as-builder-list .orca-as-builder-desc-title[b-7ve2hmv3mf] {
+    font-size: 1rem;
+}
+
+.orca-as-builder-list .orca-as-builder-select[b-7ve2hmv3mf] {
+    max-width: 14rem;
+}
+
+@container (max-width: 560px) {
+    .orca-as-builder-chart[b-7ve2hmv3mf] {
+        display: none !important;
+    }
+
+    .orca-as-builder-list[b-7ve2hmv3mf] {
+        display: flex;
+    }
+}
+/* _content/Orca.UI/Looms/Connectors/PartNumberBuilderDialog.razor.rz.scp.css */
+.orca-part-builder-footer[b-s91qzm02uy] {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+}
 /* _content/Orca.UI/Looms/ExportPlannerDialog.razor.rz.scp.css */
 .orca-export-planner[b-ztvgduyimm] {
     display: flex;
@@ -8855,6 +9856,46 @@
     margin: .5rem 0;
     color: var(--orca-color-faded);
 }
+/* _content/Orca.UI/Looms/InterconnectDetail.razor.rz.scp.css */
+/* The Parent and Child panels, side by side; they stack when there isn't room for both */
+.orca-interconnect-sides[b-p2l8czirdy] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.orca-interconnect-side[b-p2l8czirdy] {
+    flex: 1 1 320px;
+    min-width: 0;
+    padding: .75rem 1rem 1rem;
+    background: var(--orca-color-surface);
+    border: 1px solid var(--orca-color-border);
+    border-radius: 8px;
+}
+
+/* The panel's title on the left, its Connector Info button on the right */
+.orca-interconnect-side-header[b-p2l8czirdy] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.orca-interconnect-side-title[b-p2l8czirdy] {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--orca-color-text);
+}
+/* _content/Orca.UI/Looms/InterconnectSummary.razor.rz.scp.css */
+/* A loom dropdown with its error "!" beside it */
+.orca-interconnect-cell[b-bgti0tfwxs] {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
 /* _content/Orca.UI/Looms/MapAll.razor.rz.scp.css */
 /* The search + grid fill the space down to the bottom of the panel, like the other Map tabs.
    orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the search row leaves */
@@ -8928,19 +9969,6 @@
     gap: 8px;
 }
 
-/* Ground Status on top; Search Cavities below gets the larger share */
-.orca-map-side-top[b-0q35mjjwtr] {
-    flex: 2 1 0;
-    min-height: 0;
-}
-
-.orca-map-side-bottom[b-0q35mjjwtr] {
-    flex: 3 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
-
 /* "Gang x3" after a ganged ground's name: this row stands for the whole ground gang (pins on hover); as on Map Power */
 .orca-gang-badge[b-0q35mjjwtr] {
     display: inline-block;
@@ -8995,19 +10023,6 @@
     flex-direction: column;
     gap: 8px;
 }
-
-/* Status on top (empty for now); Search Cavities below gets the larger share */
-.orca-map-side-top[b-6n3be80lhn] {
-    flex: 2 1 0;
-    min-height: 0;
-}
-
-.orca-map-side-bottom[b-6n3be80lhn] {
-    flex: 3 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
 /* _content/Orca.UI/Looms/MapPower.razor.rz.scp.css */
 /* The page's filters + grid fill the space down to the bottom of the panel.
    orcaLayout.fillHeight sets .orca-map-fill's height; the grid takes whatever the filters leave */
@@ -9048,19 +10063,6 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-}
-
-/* Power Status on top; Search Cavities below gets the larger share */
-.orca-map-side-top[b-yf4xfzrj9t] {
-    flex: 2 1 0;
-    min-height: 0;
-}
-
-.orca-map-side-bottom[b-yf4xfzrj9t] {
-    flex: 3 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
 }
 
 /* "Gang x2" after a ganged output's name: this row stands for the whole power gang (pins on hover) */
@@ -9116,19 +10118,6 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-}
-
-/* Status on top (empty for now); Search Cavities below gets the larger share */
-.orca-map-side-top[b-fys3o2q62n] {
-    flex: 2 1 0;
-    min-height: 0;
-}
-
-.orca-map-side-bottom[b-fys3o2q62n] {
-    flex: 3 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
 }
 /* _content/Orca.UI/Looms/PowerDetail.razor.rz.scp.css */
 /* One row of five: narrower than the usual 220px field so they fit side by side, and they shrink rather than wrap */
@@ -9298,6 +10287,166 @@
 /* Pull-up / pull-down row (each one is a ResistorEditor) */
 .orca-signal-resistors[b-it7hcmy44f] {
     margin-top: 1rem;
+}
+/* _content/Orca.UI/Mobile/MobileAppPreview.razor.rz.scp.css */
+/* The same look as the mobile pages (MobileLayout, MobileHome, MobileToolPage), sized to the frame instead of the window */
+.orca-mobile-preview[b-hdt9sntimg] {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    height: 100%;
+    background: var(--orca-color-surface);
+    color: var(--orca-color-text);
+}
+
+    /* 16px, as on the phone (it stops iOS zooming into inputs) */
+    .orca-mobile-preview[b-hdt9sntimg]  input,
+    .orca-mobile-preview[b-hdt9sntimg]  textarea,
+    .orca-mobile-preview[b-hdt9sntimg]  select {
+        font-size: max(16px, 1em);
+    }
+
+.orca-mobile-home-header[b-hdt9sntimg] {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1.25rem 1rem .75rem;
+}
+
+.orca-mobile-home-logo[b-hdt9sntimg] {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+}
+
+.orca-mobile-home-title[b-hdt9sntimg] {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.orca-mobile-home-sub[b-hdt9sntimg] {
+    color: var(--orca-color-text-muted);
+    font-size: .875rem;
+}
+
+.orca-mobile-tiles[b-hdt9sntimg] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: .75rem;
+    padding: .5rem 1rem 1rem;
+}
+
+.orca-mobile-tile[b-hdt9sntimg] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    min-height: 150px;
+    padding: 1rem;
+    background: var(--orca-color-bg);
+    border: 1px solid var(--orca-color-border);
+    border-radius: 16px;
+    color: var(--orca-color-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+    .orca-mobile-tile:active[b-hdt9sntimg] {
+        transform: scale(.97);
+        background: color-mix(in srgb, var(--tile-color) 8%, var(--orca-color-bg));
+    }
+
+.orca-mobile-tile-icon[b-hdt9sntimg] {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: .35rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tile-color) 65%, white), var(--tile-color));
+    color: white;
+}
+
+    .orca-mobile-tile-icon[b-hdt9sntimg]  .orca-mobile-glyph {
+        width: 34px;
+        height: 34px;
+    }
+
+.orca-mobile-tile-title[b-hdt9sntimg] {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.orca-mobile-tile-summary[b-hdt9sntimg] {
+    color: var(--orca-color-text-muted);
+    font-size: .8125rem;
+    line-height: 1.3;
+}
+
+.orca-mobile-bar[b-hdt9sntimg] {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    min-height: 56px;
+    padding: 0 .75rem 0 .25rem;
+    background: var(--tile-color);
+    color: white;
+}
+
+.orca-mobile-back[b-hdt9sntimg] {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+    .orca-mobile-back:active[b-hdt9sntimg] {
+        background: rgba(255, 255, 255, .2);
+    }
+
+    .orca-mobile-back svg[b-hdt9sntimg] {
+        width: 22px;
+        height: 22px;
+    }
+
+.orca-mobile-bar-title[b-hdt9sntimg] {
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.15rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* The tool fills the rest of the screen and scrolls inside it */
+.orca-mobile-tool[b-hdt9sntimg] {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 1rem;
+    overflow: auto;
+    background: var(--orca-color-bg);
+}
+
+    .orca-mobile-tool[b-hdt9sntimg] >  * {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+/* _content/Orca.UI/Mobile/MobileAppPreviewDialog.razor.rz.scp.css */
+.orca-mobile-preview-footer[b-0ljnn9z7i4] {
+    display: flex;
+    justify-content: flex-end;
 }
 /* _content/Orca.UI/Mobile/MobileHome.razor.rz.scp.css */
 .orca-mobile-home-header[b-mqfyn4xnt5] {
@@ -9728,6 +10877,41 @@
         flex: 1 1 auto;
         min-height: 0;
     }
+
+/* A back arrow that's a button (the tool took the bar over) looks like the link one */
+button.orca-mobile-back[b-hqdsqqbtxl] {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+/* _content/Orca.UI/Mobile/PhoneFrame.razor.rz.scp.css */
+/* The bezel; the screen inside is the phone's size */
+.orca-phone[b-btzdrf2077] {
+    box-sizing: content-box;
+    margin: 0 auto;
+    padding: 14px;
+    border-radius: 44px;
+    background: #111;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* The screen scrolls like the phone; its content can measure it (container queries) to pick a phone layout */
+.orca-phone-screen[b-btzdrf2077] {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    border-radius: 32px;
+    background: var(--orca-color-bg, #fff);
+    container-type: inline-size;
+}
+
+.orca-phone-size[b-btzdrf2077] {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
 /* _content/Orca.UI/PayloadHexAndBinaryMatrix.razor.rz.scp.css */
 /* CSS for PayloadAndMaskMatrix component */
 .orca-signal-matrix-wrap[b-j5sgj9p7a0] {
@@ -9786,6 +10970,133 @@
         background-color: #0969da;
         color: #ffffff;
     }
+/* _content/Orca.UI/ProductCatalog/AccountButton.razor.rz.scp.css */
+.orca-account[b-wn9gozltrf] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.orca-account-login[b-wn9gozltrf] {
+    white-space: nowrap;
+}
+
+/* Just the round picture, no button chrome */
+.orca-account-avatar-btn[b-wn9gozltrf] {
+    display: inline-flex;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+
+    .orca-account-avatar-btn:hover[b-wn9gozltrf],
+    .orca-account-avatar-btn:focus-visible[b-wn9gozltrf],
+    .orca-account-avatar-btn[aria-expanded="true"][b-wn9gozltrf] {
+        border-color: rgba(255, 255, 255, .8);
+    }
+
+/* Under the avatar, its right edge lined up with it; the padding is the hover bridge */
+.orca-account-popup[b-wn9gozltrf] {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    z-index: 1060;
+}
+/* _content/Orca.UI/ProductCatalog/AccountHoverPanel.razor.rz.scp.css */
+/* Dark card under the avatar: charcoal, with light text. Sets its own colours rather than the app theme's, so it
+   stays dark whatever the page around it is */
+.orca-account-panel[b-3qphmloxt4] {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    width: 260px;
+    padding: 14px;
+    color: #f1f3f4;
+    background: #2b2d31;
+    border: 1px solid #3c3f44;
+    border-radius: var(--orca-border-radius, 6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+    text-align: left;
+}
+
+.orca-account-panel-header[b-3qphmloxt4] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* The user name: large and bold, no label */
+.orca-account-panel-name[b-3qphmloxt4] {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.2;
+    word-break: break-word;
+    color: #fff;
+}
+
+.orca-account-panel-counts[b-3qphmloxt4] {
+    display: flex;
+    gap: 16px;
+}
+
+.orca-account-panel-count[b-3qphmloxt4] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--orca-font-size-sm, .875rem);
+    color: #b5b9bf;
+}
+
+/* The count bug: a small pill, a lighter blue so it reads on charcoal */
+.orca-account-panel-badge[b-3qphmloxt4] {
+    min-width: 1.6em;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: #0f2233;
+    background: #8ab4f8;
+}
+
+.orca-account-panel-location[b-3qphmloxt4] {
+    font-size: var(--orca-font-size-sm, .875rem);
+    color: #b5b9bf;
+}
+
+.orca-account-panel-actions[b-3qphmloxt4] {
+    display: flex;
+    gap: 8px;
+}
+
+    /* Outline buttons for a dark background: Edit in light blue, Log Out in grey, filled on hover */
+    .orca-account-panel-actions .btn-outline-primary[b-3qphmloxt4] {
+        color: #8ab4f8;
+        border-color: #8ab4f8;
+        background: transparent;
+    }
+
+        .orca-account-panel-actions .btn-outline-primary:hover[b-3qphmloxt4],
+        .orca-account-panel-actions .btn-outline-primary:focus-visible[b-3qphmloxt4] {
+            color: #0f2233;
+            background: #8ab4f8;
+        }
+
+    .orca-account-panel-actions .btn-outline-secondary[b-3qphmloxt4] {
+        color: #d0d3d8;
+        border-color: #5f6368;
+        background: transparent;
+    }
+
+        .orca-account-panel-actions .btn-outline-secondary:hover[b-3qphmloxt4],
+        .orca-account-panel-actions .btn-outline-secondary:focus-visible[b-3qphmloxt4] {
+            color: #fff;
+            background: #3c3f44;
+            border-color: #80868b;
+        }
 /* _content/Orca.UI/ProductCatalog/DeviceTemplateDetails.razor.rz.scp.css */
 .orca-template-title[b-jx1fgtzbkr] {
     margin: 0 0 .75rem;
@@ -9832,130 +11143,6 @@
 
 .orca-template-compare-arrow[b-jx1fgtzbkr] {
     color: var(--orca-color-text-muted);
-}
-
-.orca-template-diff[b-jx1fgtzbkr] {
-    margin-top: .75rem;
-    border: 1px solid var(--orca-color-border);
-    border-radius: var(--orca-border-radius);
-}
-
-.orca-template-diff-head[b-jx1fgtzbkr] {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .5rem;
-    padding: .45rem .75rem;
-    border-bottom: 1px solid var(--orca-color-border);
-    background: var(--orca-color-surface);
-}
-
-.orca-template-diff-title[b-jx1fgtzbkr] {
-    font-weight: 700;
-    margin-right: .5rem;
-}
-
-.orca-template-diff-chip[b-jx1fgtzbkr] {
-    padding: 0 .55rem;
-    border-radius: 999px;
-    font-size: var(--orca-font-size-sm);
-    font-weight: 600;
-    line-height: 1.6;
-}
-
-.orca-template-diff-close[b-jx1fgtzbkr] {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    border-radius: var(--orca-border-radius);
-    cursor: pointer;
-}
-
-    .orca-template-diff-close:hover[b-jx1fgtzbkr] {
-        background-color: rgba(0, 0, 0, 0.08);
-    }
-
-.orca-template-diff-list[b-jx1fgtzbkr] {
-    max-height: 380px;
-    overflow-y: auto;
-    padding: .5rem .75rem;
-    display: flex;
-    flex-direction: column;
-    gap: .6rem;
-}
-
-/* Where the changes are, e.g. Connectors › B › Cavities › 12 */
-.orca-template-diff-path[b-jx1fgtzbkr] {
-    font-weight: 700;
-    font-size: var(--orca-font-size-sm);
-    color: var(--orca-color-primary-dark);
-    margin-bottom: .2rem;
-}
-
-.orca-template-diff-row[b-jx1fgtzbkr] {
-    display: flex;
-    align-items: baseline;
-    gap: .5rem;
-    padding: .15rem 0 .15rem .75rem;
-    font-size: var(--orca-font-size-sm);
-    min-width: 0;
-}
-
-.orca-template-diff-kind[b-jx1fgtzbkr] {
-    flex: 0 0 5rem;
-    text-align: center;
-    border-radius: 999px;
-    font-weight: 600;
-    line-height: 1.6;
-}
-
-.orca-template-diff-name[b-jx1fgtzbkr] {
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* Long values (a whole added connector) stay on one line; the full text is in the tooltip */
-.orca-template-diff-old[b-jx1fgtzbkr],
-.orca-template-diff-new[b-jx1fgtzbkr] {
-    font-family: var(--orca-font-content);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-width: 0;
-    padding: 0 .3rem;
-    border-radius: 3px;
-}
-
-.orca-template-diff-old[b-jx1fgtzbkr] {
-    background: #fde8e7;
-    color: #9b2c22;
-    text-decoration: line-through;
-}
-
-.orca-template-diff-new[b-jx1fgtzbkr] {
-    background: #e3f5ea;
-    color: #1d6b3d;
-}
-
-.orca-template-diff-changed[b-jx1fgtzbkr] {
-    background: #fff1cc;
-    color: #7a5600;
-}
-
-.orca-template-diff-added[b-jx1fgtzbkr] {
-    background: #e3f5ea;
-    color: #1d6b3d;
-}
-
-.orca-template-diff-removed[b-jx1fgtzbkr] {
-    background: #fde8e7;
-    color: #9b2c22;
 }
 
 .orca-template-heading[b-jx1fgtzbkr] {
@@ -10105,6 +11292,375 @@
     white-space: pre-wrap;
     color: var(--orca-color-text-muted);
 }
+/* _content/Orca.UI/ProductCatalog/EditAccountDetailsDialog.razor.rz.scp.css */
+.orca-edit-account[b-tetk3ha4en] {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+/* The round preview, with Upload and Remove beside it */
+.orca-edit-account-picture[b-tetk3ha4en] {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.orca-edit-account-picture-actions[b-tetk3ha4en] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+/* The label is the button; the real file input is invisible but still clickable through the label */
+.orca-edit-account-upload[b-tetk3ha4en] {
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+}
+
+    .orca-edit-account-upload.disabled[b-tetk3ha4en] {
+        pointer-events: none;
+        opacity: .65;
+    }
+
+[b-tetk3ha4en] .orca-edit-account-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.orca-edit-account-hint[b-tetk3ha4en] {
+    flex-basis: 100%;
+    font-size: var(--orca-font-size-sm, .8rem);
+    color: var(--orca-color-text-muted, #6c757d);
+}
+
+/* Email: the read-only box with Change (or Managed by ...) after it */
+.orca-edit-account-email[b-tetk3ha4en] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .orca-edit-account-email input[b-tetk3ha4en] {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+.orca-edit-account-managed[b-tetk3ha4en] {
+    flex: 0 0 auto;
+    font-size: var(--orca-font-size-sm, .8rem);
+    color: var(--orca-color-text-muted, #6c757d);
+    white-space: nowrap;
+    cursor: help;
+}
+
+/* A text link that's a button (Change, Send a new code, Cancel...) */
+.orca-edit-account-link[b-tetk3ha4en] {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: var(--orca-font-size-sm, .875rem);
+    color: var(--orca-color-primary, #2f80c0);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+    .orca-edit-account-email .orca-edit-account-link[b-tetk3ha4en] {
+        align-self: center;
+    }
+
+    .orca-edit-account-link:disabled[b-tetk3ha4en] {
+        opacity: .6;
+        cursor: default;
+    }
+
+/* The Change email steps, under the email */
+.orca-edit-account-change[b-tetk3ha4en] {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-top: .5rem;
+    padding: .6rem .75rem;
+    border: 1px solid var(--orca-color-border, #d0d7de);
+    border-radius: var(--orca-border-radius, 6px);
+    background: var(--orca-color-surface-alt, rgba(0, 0, 0, .03));
+}
+
+.orca-edit-account-change-text[b-tetk3ha4en],
+.orca-edit-account-change-done[b-tetk3ha4en] {
+    font-size: var(--orca-font-size-sm, .875rem);
+}
+
+.orca-edit-account-change-done .e-icons[b-tetk3ha4en] {
+    color: var(--orca-color-success, #2e8b57);
+}
+
+.orca-edit-account-change-row[b-tetk3ha4en] {
+    display: flex;
+    gap: .5rem;
+}
+
+    .orca-edit-account-change-row input[b-tetk3ha4en] {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+/* Six digits, spaced so they're easy to check */
+.orca-edit-account-code[b-tetk3ha4en] {
+    font-family: var(--orca-font-mono, ui-monospace, Consolas, monospace);
+    letter-spacing: .3em;
+}
+
+.orca-edit-account-change-links[b-tetk3ha4en] {
+    display: flex;
+    gap: 16px;
+}
+
+.orca-edit-account-footer[b-tetk3ha4en] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+}
+
+.orca-edit-account-error[b-tetk3ha4en] {
+    margin-right: auto;
+}
+/* _content/Orca.UI/ProductCatalog/LogonDialog.razor.rz.scp.css */
+/* Log In, after a modern sign-in page: mark and title centred, email on the left, OR, providers on the right */
+.orca-logon[b-p12o2czca2] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 12px 16px 20px;
+    color: var(--orca-color-text, #1a1a1a);
+}
+
+/* The X, top right (the dialog has no header) */
+.orca-logon-close[b-p12o2czca2] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--orca-color-text-muted, #6c757d);
+    cursor: pointer;
+}
+
+    .orca-logon-close:hover[b-p12o2czca2],
+    .orca-logon-close:focus-visible[b-p12o2czca2] {
+        color: var(--orca-color-text, #1a1a1a);
+        background: rgba(0, 0, 0, .06);
+    }
+
+.orca-logon-heading[b-p12o2czca2] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* The logo with ORCA in it (orca-logo.png), big enough to read the word */
+.orca-logon-mark[b-p12o2czca2] {
+    width: 96px;
+    height: 96px;
+}
+
+.orca-logon-title[b-p12o2czca2] {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+/* Email | OR | providers */
+.orca-logon-columns[b-p12o2czca2] {
+    display: flex;
+    align-items: stretch;
+    gap: 28px;
+}
+
+.orca-logon-email-side[b-p12o2czca2],
+.orca-logon-providers[b-p12o2czca2] {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.orca-logon-email-side[b-p12o2czca2] {
+    gap: 14px;
+}
+
+.orca-logon-providers[b-p12o2czca2] {
+    justify-content: center;
+    gap: 14px;
+}
+
+.orca-logon-field[b-p12o2czca2] {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Small, spaced capitals */
+.orca-logon-label[b-p12o2czca2] {
+    margin: 0;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--orca-color-text-muted, #5f6368);
+}
+
+/* Underline-only boxes */
+.orca-logon-input[b-p12o2czca2] {
+    width: 100%;
+    padding: 6px 2px;
+    border: none;
+    border-bottom: 1px solid var(--orca-color-border, #c4c4c4);
+    border-radius: 0;
+    background: transparent;
+    font-size: 1rem;
+    color: inherit;
+    outline: none;
+}
+
+    .orca-logon-input:focus[b-p12o2czca2] {
+        border-bottom-color: var(--orca-color-text, #1a1a1a);
+    }
+
+    .orca-logon-input[b-p12o2czca2]::placeholder {
+        color: #9aa0a6;
+    }
+
+/* Says the password goes on the sign-in page */
+.orca-logon-hint[b-p12o2czca2] {
+    font-size: .875rem;
+    color: var(--orca-color-text-muted, #5f6368);
+}
+
+/* Full width, solid, square corners */
+.orca-logon-submit[b-p12o2czca2] {
+    margin-top: auto;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 0;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+    .orca-logon-submit:hover:not(:disabled)[b-p12o2czca2] {
+        background: #000;
+    }
+
+    .orca-logon-submit:disabled[b-p12o2czca2] {
+        background: #f1f1f1;
+        color: #9aa0a6;
+        cursor: default;
+    }
+
+/* A vertical line with OR in its middle */
+.orca-logon-or[b-p12o2czca2] {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--orca-color-text-muted, #5f6368);
+}
+
+    .orca-logon-or[b-p12o2czca2]::before,
+    .orca-logon-or[b-p12o2czca2]::after {
+        content: "";
+        flex: 1 1 auto;
+        border-left: 1px solid var(--orca-color-border, #d0d7de);
+    }
+
+/* Outline buttons, square corners: the mark in a fixed slot on the left, the words centred */
+.orca-logon-provider[b-p12o2czca2] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 16px;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 0;
+    background: #fff;
+    color: #1a1a1a;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .orca-logon-provider:hover:not(:disabled)[b-p12o2czca2] {
+        background: #f6f6f6;
+    }
+
+    .orca-logon-provider:disabled[b-p12o2czca2] {
+        opacity: .6;
+        cursor: default;
+    }
+
+.orca-logon-provider-mark[b-p12o2czca2] {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+}
+
+    .orca-logon-provider-mark img[b-p12o2czca2] {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+    }
+
+.orca-logon-provider-text[b-p12o2czca2] {
+    flex: 1 1 auto;
+    padding-right: 24px; /* balances the mark, so the words sit in the middle */
+    text-align: center;
+}
+
+/* Narrow: one column, OR as a horizontal line */
+@media (max-width: 760px) {
+    .orca-logon-columns[b-p12o2czca2] {
+        flex-direction: column;
+    }
+
+    .orca-logon-or[b-p12o2czca2] {
+        flex-direction: row;
+    }
+
+        .orca-logon-or[b-p12o2czca2]::before,
+        .orca-logon-or[b-p12o2czca2]::after {
+            border-left: none;
+            border-top: 1px solid var(--orca-color-border, #d0d7de);
+        }
+}
 /* _content/Orca.UI/ProductCatalog/SaveDeviceTemplateDialog.razor.rz.scp.css */
 .orca-save-template[b-sx1tg5p0zk] {
     display: flex;
@@ -10144,9 +11700,205 @@
     width: 100%;
 }
 
-/* Save problem, left of the buttons */
-.orca-save-template-error[b-sx1tg5p0zk] {
-    margin-right: auto;
+/* Between Compare (left) and Cancel/OK (right); holds a save problem */
+.orca-save-template-spacer[b-sx1tg5p0zk] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.orca-save-template-note[b-sx1tg5p0zk] {
+    margin: 0;
+    color: var(--orca-color-text-muted);
+}
+/* _content/Orca.UI/ProductCatalog/TemplateDiffView.razor.rz.scp.css */
+/* Moved from DeviceTemplateDetails, which uses this component now */
+.orca-template-diff[b-wdpmlq0mjr] {
+    margin-top: .75rem;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-template-diff-head[b-wdpmlq0mjr] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .45rem .75rem;
+    border-bottom: 1px solid var(--orca-color-border);
+    background: var(--orca-color-surface);
+}
+
+.orca-template-diff-title[b-wdpmlq0mjr] {
+    font-weight: 700;
+    margin-right: .5rem;
+}
+
+.orca-template-diff-chip[b-wdpmlq0mjr] {
+    padding: 0 .55rem;
+    border-radius: 999px;
+    font-size: var(--orca-font-size-sm);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.orca-template-diff-close[b-wdpmlq0mjr] {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--orca-border-radius);
+    cursor: pointer;
+}
+
+    .orca-template-diff-close:hover[b-wdpmlq0mjr] {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
+
+.orca-template-diff-list[b-wdpmlq0mjr] {
+    max-height: 380px;
+    overflow-y: auto;
+    padding: .5rem .75rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+/* Where the changes are, e.g. Connectors › B › Cavities › 12 */
+.orca-template-diff-path[b-wdpmlq0mjr] {
+    font-weight: 700;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-primary-dark);
+    margin-bottom: .2rem;
+}
+
+.orca-template-diff-row[b-wdpmlq0mjr] {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .15rem 0 .15rem .75rem;
+    font-size: var(--orca-font-size-sm);
+    min-width: 0;
+}
+
+.orca-template-diff-kind[b-wdpmlq0mjr] {
+    flex: 0 0 5rem;
+    text-align: center;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.orca-template-diff-name[b-wdpmlq0mjr] {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Long values (a whole added connector) stay on one line; the full text is in the tooltip */
+.orca-template-diff-old[b-wdpmlq0mjr],
+.orca-template-diff-new[b-wdpmlq0mjr] {
+    font-family: var(--orca-font-content);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    padding: 0 .3rem;
+    border-radius: 3px;
+}
+
+.orca-template-diff-old[b-wdpmlq0mjr] {
+    background: #fde8e7;
+    color: #9b2c22;
+    text-decoration: line-through;
+}
+
+.orca-template-diff-new[b-wdpmlq0mjr] {
+    background: #e3f5ea;
+    color: #1d6b3d;
+}
+
+.orca-template-diff-changed[b-wdpmlq0mjr] {
+    background: #fff1cc;
+    color: #7a5600;
+}
+
+.orca-template-diff-added[b-wdpmlq0mjr] {
+    background: #e3f5ea;
+    color: #1d6b3d;
+}
+
+.orca-template-diff-removed[b-wdpmlq0mjr] {
+    background: #fde8e7;
+    color: #9b2c22;
+}
+
+.orca-template-diff-arrow[b-wdpmlq0mjr] {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-template-diff-none[b-wdpmlq0mjr] {
+    margin: 0;
+    padding: .6rem .75rem;
+    color: var(--orca-color-text-muted);
+}
+/* _content/Orca.UI/ProductCatalog/UploadTemplatesPage.razor.rz.scp.css */
+.orca-upload-templates[b-9s4fa2g1yq] {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 1100px;
+}
+
+.orca-upload-templates h3[b-9s4fa2g1yq] {
+    margin: 0;
+}
+
+.orca-upload-templates-badge[b-9s4fa2g1yq] {
+    font-size: 0.7rem;
+    vertical-align: middle;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: var(--orca-color-warning);
+    color: var(--orca-color-text);
+}
+
+.orca-upload-templates-hint[b-9s4fa2g1yq] {
+    color: var(--orca-color-text-muted);
+    margin: 0;
+}
+
+.orca-upload-templates-fields[b-9s4fa2g1yq] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    max-width: 800px;
+}
+
+.orca-upload-templates-buttons[b-9s4fa2g1yq] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+[b-9s4fa2g1yq] .orca-upload-templates-file {
+    display: none;
+}
+
+.orca-upload-templates-count[b-9s4fa2g1yq],
+.orca-upload-templates-progress[b-9s4fa2g1yq],
+.orca-upload-templates-summary[b-9s4fa2g1yq] {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-upload-templates-error[b-9s4fa2g1yq],
+.orca-upload-templates-failed td:last-child[b-9s4fa2g1yq] {
+    color: var(--orca-color-error);
 }
 /* _content/Orca.UI/ProductCatalog/UserAvatar.razor.rz.scp.css */
 .orca-user-avatar[b-quapswvrve] {
