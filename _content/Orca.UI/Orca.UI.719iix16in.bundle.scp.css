@@ -4671,6 +4671,16 @@
         max-width: none;
     }
 }
+/* _content/Orca.UI/ConnectorDetail.razor.rz.scp.css */
+/* Metadata: the part's face, when its template links a cavity layout */
+.orca-connector-detail-diagram[b-uq4ap0q6ps] {
+    max-width: 420px;
+    padding-top: 0.25rem;
+}
+
+    .orca-connector-detail-diagram[b-uq4ap0q6ps]  .orca-geometry-view svg {
+        max-height: 360px;
+    }
 /* _content/Orca.UI/DataTypes.razor.rz.scp.css */
 /* Scoped CSS (CSS isolation): page-specific grid tweaks go here (::deep is
    required to reach SfGrid's own internal markup). The general grid look -
@@ -9278,6 +9288,11 @@
     justify-content: flex-end;
     gap: .5rem;
 }
+
+/* "No part number" sits on the left, apart from Cancel and Select */
+.orca-connector-lookup-nopart[b-3owtjaj4v1] {
+    margin-right: auto;
+}
 /* _content/Orca.UI/Looms/Connectors/ConnectorPartInfo.razor.rz.scp.css */
 /* A quiet line under the part number */
 .orca-connector-part-info[b-pq208q3kjw] {
@@ -9797,6 +9812,13 @@
 .orca-as-builder-copied[b-7ve2hmv3mf] {
     margin-right: auto;
     opacity: 0.8;
+}
+
+/* The required pieces still to choose */
+.orca-as-builder-missing[b-7ve2hmv3mf] {
+    margin: -0.5rem 0 1rem;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
 }
 
 /* Why a part number passed in couldn't be read */
@@ -11691,7 +11713,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     margin-right: auto;
 }
 /* _content/Orca.UI/ProductCatalog/LogonDialog.razor.rz.scp.css */
-/* Log In, after a modern sign-in page: mark and title centred, email on the left, OR, providers on the right */
+/* Log In, after a modern sign-in page: mark and title centred, then one column of buttons */
 .orca-logon[b-p12o2czca2] {
     position: relative;
     display: flex;
@@ -11745,107 +11767,27 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     letter-spacing: -.01em;
 }
 
-/* Email | OR | providers */
-.orca-logon-columns[b-p12o2czca2] {
-    display: flex;
-    align-items: stretch;
-    gap: 28px;
-}
-
-.orca-logon-email-side[b-p12o2czca2],
-.orca-logon-providers[b-p12o2czca2] {
-    flex: 1 1 0;
-    min-width: 0;
+/* Email, hint, OR, providers */
+.orca-logon-buttons[b-p12o2czca2] {
     display: flex;
     flex-direction: column;
-}
-
-.orca-logon-email-side[b-p12o2czca2] {
     gap: 14px;
 }
 
-.orca-logon-providers[b-p12o2czca2] {
-    justify-content: center;
-    gap: 14px;
-}
-
-.orca-logon-field[b-p12o2czca2] {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-/* Small, spaced capitals */
-.orca-logon-label[b-p12o2czca2] {
-    margin: 0;
-    font-size: .72rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--orca-color-text-muted, #5f6368);
-}
-
-/* Underline-only boxes */
-.orca-logon-input[b-p12o2czca2] {
-    width: 100%;
-    padding: 6px 2px;
-    border: none;
-    border-bottom: 1px solid var(--orca-color-border, #c4c4c4);
-    border-radius: 0;
-    background: transparent;
-    font-size: 1rem;
-    color: inherit;
-    outline: none;
-}
-
-    .orca-logon-input:focus[b-p12o2czca2] {
-        border-bottom-color: var(--orca-color-text, #1a1a1a);
-    }
-
-    .orca-logon-input[b-p12o2czca2]::placeholder {
-        color: #9aa0a6;
-    }
-
-/* Says the password goes on the sign-in page */
+/* Under the email button: sign up is on the same page */
 .orca-logon-hint[b-p12o2czca2] {
-    font-size: .875rem;
+    margin-top: -6px;
+    font-size: .85rem;
+    text-align: center;
     color: var(--orca-color-text-muted, #5f6368);
 }
 
-/* Full width, solid, square corners */
-.orca-logon-submit[b-p12o2czca2] {
-    margin-top: auto;
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 0;
-    background: #1a1a1a;
-    color: #fff;
-    font-size: .9rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    cursor: pointer;
-}
-
-    .orca-logon-submit:hover:not(:disabled)[b-p12o2czca2] {
-        background: #000;
-    }
-
-    .orca-logon-submit:disabled[b-p12o2czca2] {
-        background: #f1f1f1;
-        color: #9aa0a6;
-        cursor: default;
-    }
-
-/* A vertical line with OR in its middle */
+/* A horizontal line with OR in its middle */
 .orca-logon-or[b-p12o2czca2] {
-    flex: 0 0 auto;
     display: flex;
-    flex-direction: column;
     align-items: center;
     gap: 12px;
-    font-size: 1.15rem;
+    font-size: .85rem;
     font-weight: 600;
     letter-spacing: .08em;
     color: var(--orca-color-text-muted, #5f6368);
@@ -11855,7 +11797,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     .orca-logon-or[b-p12o2czca2]::after {
         content: "";
         flex: 1 1 auto;
-        border-left: 1px solid var(--orca-color-border, #d0d7de);
+        border-top: 1px solid var(--orca-color-border, #d0d7de);
     }
 
 /* Outline buttons, square corners: the mark in a fixed slot on the left, the words centred */
@@ -11902,22 +11844,15 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     text-align: center;
 }
 
-/* Narrow: one column, OR as a horizontal line */
-@media (max-width: 760px) {
-    .orca-logon-columns[b-p12o2czca2] {
-        flex-direction: column;
-    }
-
-    .orca-logon-or[b-p12o2czca2] {
-        flex-direction: row;
-    }
-
-        .orca-logon-or[b-p12o2czca2]::before,
-        .orca-logon-or[b-p12o2czca2]::after {
-            border-left: none;
-            border-top: 1px solid var(--orca-color-border, #d0d7de);
-        }
+/* Email is the main one: solid, same shape as the providers */
+.orca-logon-email[b-p12o2czca2] {
+    background: #1a1a1a;
+    color: #fff;
 }
+
+    .orca-logon-email:hover:not(:disabled)[b-p12o2czca2] {
+        background: #000;
+    }
 /* _content/Orca.UI/ProductCatalog/SaveDeviceTemplateDialog.razor.rz.scp.css */
 .orca-save-template[b-sx1tg5p0zk] {
     display: flex;

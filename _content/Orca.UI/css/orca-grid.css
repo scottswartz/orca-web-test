@@ -298,6 +298,13 @@
     color: var(--orca-color-text-muted);
 }
 
+/* A short muted line under a field, e.g. "Set by connector template ..." */
+.orca-node-field-note {
+    margin-top: .2rem;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
 /* Takes a whole line inside orca-node-fields (e.g. the Signal/Power/Ground editor in CavityDetail).
    Two classes so it beats .orca-node-field's 220px */
 .orca-node-field.orca-node-field-full {
