@@ -10,10 +10,10 @@
     color: var(--orca-color-text-muted);
 }
 
-/* Blank / Generic / My Templates / Cloud as four cards side by side; stacked on narrow screens */
+/* Blank / Generic / My Templates / Cloud as cards side by side (My Templates dev-only); stacked on narrow screens */
 .orca-add-device-modes[b-5qwb67n8es] {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(var(--orca-add-device-mode-count, 4), 1fr);
     gap: .75rem;
 }
 
@@ -114,6 +114,20 @@
 .orca-add-device-names[b-5qwb67n8es] {
     align-self: flex-end;
     padding-bottom: 6px;
+}
+
+/* Cloud tab: Request a template line over the filters */
+.orca-add-device-request[b-5qwb67n8es] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+}
+
+.orca-add-device-request-link[b-5qwb67n8es] {
+    padding: 0;
+    font-weight: 600;
 }
 /* _content/Orca.UI/Calculator.razor.rz.scp.css */
 /* CSS for Calculator component */
@@ -12504,6 +12518,38 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
 
 .orca-manufacturers-action.save[b-m2banbwkvi] {
     color: var(--orca-color-primary);
+}
+/* _content/Orca.UI/ProductCatalog/RequestTemplateDialog.razor.rz.scp.css */
+.orca-request-template[b-1ve7b8xj2f] {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.orca-request-template-intro[b-1ve7b8xj2f] {
+    margin: 0;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-request-template-notes[b-1ve7b8xj2f] {
+    resize: vertical;
+    min-height: 4.5rem;
+}
+
+.orca-request-template-muted[b-1ve7b8xj2f] {
+    color: var(--orca-color-text-muted);
+    font-weight: normal;
+}
+
+.orca-request-template-footer[b-1ve7b8xj2f] {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.orca-request-template-status[b-1ve7b8xj2f] {
+    margin-right: auto;
+    text-align: left;
 }
 /* _content/Orca.UI/ProductCatalog/SaveDeviceTemplateDialog.razor.rz.scp.css */
 .orca-save-template[b-sx1tg5p0zk] {
