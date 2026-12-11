@@ -8964,6 +8964,32 @@
         fill: #fff;
     }
 
+/* RingId's ring: a bold magenta band (it stands out against the blue selection, orange Animate and grey linked cavities),
+   pulsing gently so the eye finds it on a big connector. Its width is set per drawing (half the gap to the next cavity).
+   A wire's colours (RingColor) replace the magenta inline; the whole ring pulses together, outline and stripes included */
+.orca-geometry-ring[b-lgxzmdhep3] {
+    animation: orca-geometry-ring-pulse-b-lgxzmdhep3 1.2s ease-in-out infinite;
+}
+
+    .orca-geometry-ring circle[b-lgxzmdhep3],
+    .orca-geometry-ring rect[b-lgxzmdhep3] {
+        fill: none;
+        stroke: #e6007e;
+        stroke-opacity: 0.85;
+    }
+
+@keyframes orca-geometry-ring-pulse-b-lgxzmdhep3 {
+    50% {
+        opacity: 0.55;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orca-geometry-ring[b-lgxzmdhep3] {
+        animation: none;
+    }
+}
+
 /* Animate's trail: each segment draws itself from start to end over one step (pathLength="1" makes the dash the whole line) */
 .orca-geometry-trail[b-lgxzmdhep3] {
     pointer-events: none;
@@ -9203,6 +9229,57 @@
     opacity: 0.75;
     text-align: center;
 }
+/* _content/Orca.UI/Looms/Connectors/ConnectorLibraryPage.razor.rz.scp.css */
+.orca-connector-library[b-yvpy1jaalx] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+}
+
+/* Templates and Cavity Layouts, side by side; the same look as DBC Statistics' chips, but each one opens its folder */
+.orca-connector-library-chips[b-yvpy1jaalx] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.orca-connector-library-chip[b-yvpy1jaalx] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 140px;
+    padding: 6px 14px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-surface);
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+    .orca-connector-library-chip:hover[b-yvpy1jaalx] {
+        border-color: var(--orca-color-primary, #0d6efd);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .orca-connector-library-chip:focus-visible[b-yvpy1jaalx] {
+        outline: 2px solid var(--orca-color-primary, #0d6efd);
+        outline-offset: 2px;
+    }
+
+.orca-connector-library-chip-label[b-yvpy1jaalx] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-connector-library-chip-value[b-yvpy1jaalx] {
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
 /* _content/Orca.UI/Looms/Connectors/ConnectorLookupDialog.razor.rz.scp.css */
 /* The toggle on top, the chosen pane filling the rest of the dialog */
 .orca-connector-lookup[b-3owtjaj4v1] {
@@ -9303,6 +9380,183 @@
 
 .orca-connector-part-info-missing[b-pq208q3kjw] {
     font-style: italic;
+}
+/* _content/Orca.UI/Looms/Connectors/ConnectorPinningAssistant.razor.rz.scp.css */
+/* Title and the maximize button, like DBC Export's */
+.orca-pinning-header[b-t73agpfq38] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    user-select: none;
+}
+
+.orca-pinning-title[b-t73agpfq38] {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.orca-pinning-max-btn[b-t73agpfq38] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--orca-border-radius);
+    color: inherit;
+    cursor: pointer;
+}
+
+    .orca-pinning-max-btn:hover[b-t73agpfq38] {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
+
+/* The diagram on the left, the sequence on the right; both fill the dialog's height. On a narrow window they stack */
+.orca-pinning[b-t73agpfq38] {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 1.25rem;
+    min-height: 0;
+}
+
+.orca-pinning-left[b-t73agpfq38] {
+    display: flex;
+    flex: 1 1 55%;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 0;
+}
+
+.orca-pinning-right[b-t73agpfq38] {
+    display: flex;
+    flex: 1 1 45%;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 0;
+}
+
+@media (max-width: 800px) {
+    .orca-pinning[b-t73agpfq38] {
+        flex-direction: column;
+    }
+}
+
+/* Cavity ID, Color and Gauge: big enough to read from the bench */
+.orca-pinning-chips[b-t73agpfq38] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    /* Space above, so the chips stand apart from the diagram's buttons */
+    margin: 1rem 0 0.5rem;
+}
+
+.orca-pinning-chip[b-t73agpfq38] {
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+    padding: 6px 14px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-surface);
+}
+
+    /* The cavity ID in the ring's colour, so the chip and the ring read as one */
+    .orca-pinning-chip-id[b-t73agpfq38] {
+        border-color: #e6007e;
+        box-shadow: inset 4px 0 0 #e6007e;
+    }
+
+/* The Color chip filled with the wire's colour: its text takes the chip's colour (black or white), a faint shadow keeping it
+   readable over stripes */
+.orca-pinning-chip-colored[b-t73agpfq38] {
+    border-color: rgba(0, 0, 0, 0.35);
+    text-shadow: 0 0 3px rgba(127, 127, 127, 0.7);
+}
+
+    .orca-pinning-chip-colored .orca-pinning-chip-label[b-t73agpfq38] {
+        color: inherit;
+        opacity: 0.85;
+    }
+
+/* A grid cell: the colour icon, then the colour names */
+.orca-pinning-color-cell[b-t73agpfq38] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.orca-pinning-chip-label[b-t73agpfq38] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-pinning-chip-value[b-t73agpfq38] {
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The face takes the rest of the height */
+.orca-pinning-diagram[b-t73agpfq38] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+    .orca-pinning-diagram[b-t73agpfq38]  .orca-geometry-view svg {
+        width: 100%;
+        max-height: calc(100% - 4rem);
+    }
+
+/* Next (large, easy to hit with a gloved hand) and the sequence */
+.orca-pinning-controls[b-t73agpfq38] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.orca-pinning-next[b-t73agpfq38] {
+    min-width: 10rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.5rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.orca-pinning-sequence[b-t73agpfq38] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+/* The grid fills what's left of the height */
+.orca-pinning-grid-host[b-t73agpfq38] {
+    flex: 1 1 auto;
+    min-height: 200px;
+}
+
+.orca-pinning-footer[b-t73agpfq38] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.orca-pinning-progress[b-t73agpfq38] {
+    margin-right: auto;
+    opacity: 0.75;
 }
 /* _content/Orca.UI/Looms/Connectors/ConnectorTemplateDetail.razor.rz.scp.css */
 /* Room between the tab headers and each tab's content */
@@ -9640,6 +9894,9 @@
     column-gap: 0;
     align-items: stretch;
     overflow-x: auto;
+    /* overflow-x clips at the padding edge, and the options sit 5px left of their column (margin-left: -5px, so their text
+       lines up under the titles) with a 3px focus outline: room for both, or their left side is cut off */
+    padding-left: 8px;
 }
 
 /* Row 0: the chips, each with its line starting down from under it */
@@ -10106,6 +10363,13 @@
 .orca-export-planner-error[b-ztvgduyimm] {
     margin-right: auto;
 }
+/* _content/Orca.UI/Looms/GlobalLinkSummary.razor.rz.scp.css */
+/* A Color cell: the wire colour icon, then the colour names */
+.orca-link-color-cell[b-q4qpdt2gl9] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
 /* _content/Orca.UI/Looms/GroundDetail.razor.rz.scp.css */
 /* A ganged ground's banner (what it's ganged with, links to its gangs); as on Power Detail */
 .orca-gang-banner[b-f5sk38c1hp] {
@@ -10162,8 +10426,9 @@
     margin-bottom: .75rem;
 }
 
+/* The title takes the free space, so Connector Template and Pinning Assistant sit together on the right */
 .orca-interconnect-side-title[b-p2l8czirdy] {
-    margin: 0;
+    margin: 0 auto 0 0;
     font-size: 1rem;
     font-weight: 600;
     color: var(--orca-color-text);
@@ -10567,6 +10832,265 @@
 .orca-signal-resistors[b-it7hcmy44f] {
     margin-top: 1rem;
 }
+/* _content/Orca.UI/Looms/WireLibraryPage.razor.rz.scp.css */
+/* The header, then the tabs; each tab's grids size themselves to the window */
+.orca-wire-library[b-f4h7w8mte7] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Room between the tab headers and each tab's content */
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-tab {
+    padding-top: 0.75rem;
+}
+
+/* The picker: a plain button with the palette icon; the colour input covers it, invisible, and takes the click */
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 26px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-surface);
+    color: var(--orca-color-text);
+}
+
+    .orca-wire-library[b-f4h7w8mte7]  .orca-wire-pick:hover {
+        border-color: var(--orca-color-primary, #0d6efd);
+        color: var(--orca-color-primary, #0d6efd);
+    }
+
+    .orca-wire-library[b-f4h7w8mte7]  .orca-wire-pick:focus-within {
+        outline: 2px solid var(--orca-color-primary, #0d6efd);
+        outline-offset: 1px;
+    }
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-pick-icon {
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-pick-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Codes and part numbers */
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-mono {
+    font-family: var(--orca-font-content, monospace);
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-muted {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-grow {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* A name problem: a small amber "!" with the reason on hover */
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-warning {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-sf-warning, #f59e0b);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: help;
+}
+
+/* Stripes out of MIL-STD-681 order: a quiet tag */
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-hint {
+    margin-left: 0.4rem;
+    padding: 0 0.35rem;
+    border: 1px solid var(--color-sf-warning, #f59e0b);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    color: var(--color-sf-warning, #b45309);
+    cursor: help;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-note {
+    margin: 0.5rem 0 0;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+/* Wire Specs: the sizes heading and the notes under the size table */
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-subheading {
+    margin-top: 1rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-spec-notes {
+    margin-top: 0.75rem;
+}
+
+/* Builder */
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 60rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-decode {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 32rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+    .orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-row input {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-number {
+    display: flex;
+    flex-direction: column;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-number-text {
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    user-select: all;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+    .orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-table th,
+    .orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-table td {
+        padding: 0.3rem 0.6rem;
+        border-bottom: 1px solid var(--orca-color-border);
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-table th {
+        width: 9rem;
+        font-weight: 600;
+        color: var(--orca-color-text-muted);
+    }
+
+/* Cable Templates: a conductor per line, its swatch, colour style and remove button */
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-conductors {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.2rem 0;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-conductor {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* A cable's conductors as overlapping circles beside its name, like the cut end of the cable */
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-icons {
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+
+    .orca-wire-library[b-f4h7w8mte7]  .orca-cable-icons > * + * {
+        margin-left: -4px;
+    }
+
+/* Builder: a decoded cable */
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-cable {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-surface);
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-cable-head,
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-cable-conductors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-wire-builder-message {
+    color: var(--orca-color-text-muted);
+}
+/* _content/Orca.UI/Looms/Wires/WireColorDropDown.razor.rz.scp.css */
+/* A choice: the round icon with the code inside, then the name; one line */
+.orca-wire-color-option[b-2z6w7j9zzw] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+}
+/* _content/Orca.UI/Looms/Wires/WireColorIcon.razor.rz.scp.css */
+/* Round, a thin outline so white and pale colours show, never squashed in a flex row */
+.orca-wire-color-icon[b-45wevnuea3] {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    vertical-align: middle;
+    box-sizing: border-box;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* The code, drawn over the whole circle and centred on it (SVG text, not CSS line boxes) */
+.orca-wire-color-icon-label[b-45wevnuea3] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+    .orca-wire-color-icon-label text[b-45wevnuea3] {
+        font-family: var(--orca-font-content, monospace);
+        font-weight: 700;
+    }
 /* _content/Orca.UI/Mobile/MobileAppPreview.razor.rz.scp.css */
 /* The same look as the mobile pages (MobileLayout, MobileHome, MobileToolPage), sized to the frame instead of the window */
 .orca-mobile-preview[b-hdt9sntimg] {

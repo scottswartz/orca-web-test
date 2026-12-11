@@ -603,13 +603,15 @@ textarea.orca-node-input {
         border-left-color: #36454f;
     }
 
-/* DBC Export: the wizard stretches to the dialog's height when it's resized or maximized */
-.orca-dbc-export-sized.e-dialog {
+/* DBC Export and the Connector Pinning Assistant: the content stretches to the dialog's height when it's resized or maximized */
+.orca-dbc-export-sized.e-dialog,
+.orca-pinning-sized.e-dialog {
     display: flex;
     flex-direction: column;
 }
 
-    .orca-dbc-export-sized .e-dlg-content {
+    .orca-dbc-export-sized .e-dlg-content,
+    .orca-pinning-sized .e-dlg-content {
         display: flex;
         flex: 1 1 auto;
         flex-direction: column;
