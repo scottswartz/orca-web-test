@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="520" viewBox="0 0 680 520" role="img">
+<title>Wire library structure</title>
+<desc>Base colors feed color styles; color styles and wire specs feed wire templates and cable templates. The AS22759 catalog and the Builder add entries. Physical links name a wire template, and the Global Link Summary and Connector Pinning Assistant show the link's wire.</desc>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.h{font-size:14px;font-weight:600}.s{font-size:12px}
+.card{fill:#FFFFFF;stroke:#D1D1D1;stroke-width:0.5}
+.lib rect{fill:#F7F7F7;stroke:#878787;stroke-width:0.5}.lib .h{fill:#444444}.lib .s{fill:#5E5E5E}
+.p rect{fill:#EEEDFE;stroke:#534AB7;stroke-width:0.5}.p .h{fill:#3C3489}.p .s{fill:#534AB7}
+.t rect{fill:#E1F5EE;stroke:#0F6E56;stroke-width:0.5}.t .h{fill:#085041}.t .s{fill:#0F6E56}
+.g rect{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:0.5}.g .h{fill:#444444}.g .s{fill:#5E5E5E}
+.lg{fill:#5E5E5E}.arr{fill:none;stroke:#5E5E5E;stroke-width:1.5}.head{fill:none;stroke:#5E5E5E;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){
+.card{fill:#1E1E1E;stroke:#444444}
+.lib rect{fill:#262626;stroke:#878787}.lib .h{fill:#EFEFEF}.lib .s{fill:#B3B3B3}
+.p rect{fill:#3C3489;stroke:#AFA9EC}.p .h{fill:#EEEDFE}.p .s{fill:#CECBF6}
+.t rect{fill:#085041;stroke:#5DCAA5}.t .h{fill:#E1F5EE}.t .s{fill:#9FE1CB}
+.g rect{fill:#444444;stroke:#B3B3B3}.g .h{fill:#EFEFEF}.g .s{fill:#D1D1D1}
+.arr,.head{stroke:#B3B3B3}.lg{fill:#B3B3B3}}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M2 1L8 5L2 9"/></marker></defs>
+<rect class="card" x="0.5" y="0.5" width="679" height="519" rx="12"/>
+<g class="lib"><rect x="40" y="36" width="430" height="334" rx="20"/><text class="h" x="60" y="58">Wire Library</text><text class="s" x="160" y="58">saved with the project</text></g>
+<g class="p"><rect x="60" y="90" width="160" height="56" rx="8"/><text class="h" x="140" y="108" text-anchor="middle" dominant-baseline="central">Base Colors</text><text class="s" x="140" y="128" text-anchor="middle" dominant-baseline="central">MIL-STD-681 codes</text></g>
+<g class="p"><rect x="290" y="90" width="160" height="56" rx="8"/><text class="h" x="370" y="108" text-anchor="middle" dominant-baseline="central">Wire Specs</text><text class="s" x="370" y="128" text-anchor="middle" dominant-baseline="central">Size table per gauge</text></g>
+<g class="p"><rect x="60" y="190" width="160" height="56" rx="8"/><text class="h" x="140" y="208" text-anchor="middle" dominant-baseline="central">Color Styles</text><text class="s" x="140" y="228" text-anchor="middle" dominant-baseline="central">Base + 3 stripes</text></g>
+<g class="p"><rect x="60" y="290" width="160" height="56" rx="8"/><text class="h" x="140" y="308" text-anchor="middle" dominant-baseline="central">Wire Templates</text><text class="s" x="140" y="328" text-anchor="middle" dominant-baseline="central">Spec + gauge + style</text></g>
+<g class="p"><rect x="290" y="290" width="160" height="56" rx="8"/><text class="h" x="370" y="308" text-anchor="middle" dominant-baseline="central">Cable Templates</text><text class="s" x="370" y="328" text-anchor="middle" dominant-baseline="central">Multi-core cables</text></g>
+<g class="t"><rect x="500" y="90" width="140" height="56" rx="8"/><text class="h" x="570" y="108" text-anchor="middle" dominant-baseline="central">AS22759 catalog</text><text class="s" x="570" y="128" text-anchor="middle" dominant-baseline="central">Built-in specs</text></g>
+<g class="t"><rect x="500" y="190" width="140" height="56" rx="8"/><text class="h" x="570" y="208" text-anchor="middle" dominant-baseline="central">Builder</text><text class="s" x="570" y="228" text-anchor="middle" dominant-baseline="central">Encode, decode, add</text></g>
+<g class="g"><rect x="60" y="400" width="160" height="56" rx="8"/><text class="h" x="140" y="418" text-anchor="middle" dominant-baseline="central">Physical Links</text><text class="s" x="140" y="438" text-anchor="middle" dominant-baseline="central">Wire names a template</text></g>
+<g class="t"><rect x="260" y="400" width="170" height="56" rx="8"/><text class="h" x="345" y="418" text-anchor="middle" dominant-baseline="central">Global Link Summary</text><text class="s" x="345" y="438" text-anchor="middle" dominant-baseline="central">Wire columns, links</text></g>
+<g class="t"><rect x="470" y="400" width="170" height="56" rx="8"/><text class="h" x="555" y="418" text-anchor="middle" dominant-baseline="central">Pinning Assistant</text><text class="s" x="555" y="438" text-anchor="middle" dominant-baseline="central">Color chip and ring</text></g>
+<path class="arr" d="M140 146L140 186" marker-end="url(#a)"/>
+<path class="arr" d="M140 246L140 286" marker-end="url(#a)"/>
+<path class="arr" d="M310 146L214 286" marker-end="url(#a)"/>
+<path class="arr" d="M370 146L370 286" marker-end="url(#a)"/>
+<path class="arr" d="M220 230L300 286" marker-end="url(#a)"/>
+<path class="arr" d="M570 146L570 186" marker-end="url(#a)"/>
+<path class="arr" d="M500 210L454 140" marker-end="url(#a)"/>
+<path class="arr" d="M140 400L140 350" marker-end="url(#a)"/>
+<path class="arr" d="M220 428L256 428" marker-end="url(#a)"/>
+<path class="arr" d="M140 456L140 478L555 478L555 460" marker-end="url(#a)"/>
+<g class="p"><rect x="60" y="494" width="14" height="14" rx="3"/></g><text class="s lg" x="82" y="501" dominant-baseline="central">Saved in the library</text>
+<g class="t"><rect x="230" y="494" width="14" height="14" rx="3"/></g><text class="s lg" x="252" y="501" dominant-baseline="central">Sources and pages</text>
+</svg>

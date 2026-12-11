@@ -585,7 +585,7 @@ body:has(.orca-modal-backdrop) [data-dock-window]:has(.orca-help-window, .orca-w
     }
 }
 
-/* Severity icon colours, as in Visual Studio's Error List (validation grid and its toolbar filters) */
+/* Severity icon colors, as in Visual Studio's Error List (validation grid and its toolbar filters) */
 .orca-severity {
     display: inline-flex;
 }

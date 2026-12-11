@@ -135,7 +135,7 @@
     }
 }
 
-/* Blazor Blueprint's colour names, from the Orca palette */
+/* Blazor Blueprint's color names, from the Orca palette */
 :root {
     --background: var(--orca-color-bg);
     --foreground: var(--orca-color-text);

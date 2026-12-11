@@ -63,7 +63,7 @@
         background: rgba(255, 255, 255, .18);
     }
 
-/* Help icon in white on the dark title bar; extra classes so it beats HelpButton's own (scoped) primary colour */
+/* Help icon in white on the dark title bar; extra classes so it beats HelpButton's own (scoped) primary color */
 .orca-floatwin-titlebar .orca-floatwin-help .orca-help-btn {
     width: 24px;
     height: 24px;

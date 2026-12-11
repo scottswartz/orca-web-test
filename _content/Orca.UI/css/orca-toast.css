@@ -8,7 +8,7 @@
     z-index: 9000 !important;
 }
 
-/* Bug colours; a user error (orca-issue-toast-user) swaps them for the warning ones */
+/* Bug colors; a user error (orca-issue-toast-user) swaps them for the warning ones */
 .e-toast-container .e-toast.orca-issue-toast {
     --orca-toast-accent: var(--orca-color-error-text);
     --orca-toast-tint: color-mix(in srgb, var(--orca-color-error-text) 10%, var(--orca-color-bg));
@@ -27,7 +27,7 @@
                 0 2px 6px color-mix(in srgb, var(--orca-color-text) 8%, transparent);
 }
 
-/* Syncfusion changes the colours on hover; the card stays as it is */
+/* Syncfusion changes the colors on hover; the card stays as it is */
 .e-toast-container .e-toast.orca-issue-toast:hover {
     background: var(--orca-color-bg);
     box-shadow: 0 16px 40px color-mix(in srgb, var(--orca-color-text) 16%, transparent),

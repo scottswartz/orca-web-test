@@ -136,7 +136,7 @@
 /* Row-select checkbox: a quiet hint that rows can be selected. Hidden at rest, a faint empty box
    fades in on the hovered row, and the selected row shows a small soft-blue box with a white tick
    (the row tint + bar stay the main signal). Pure CSS on the first cell, so every grid gets it;
-   clicks land on the cell, so Syncfusion selects the row. The SVGs are masks, so they take the colour. */
+   clicks land on the cell, so Syncfusion selects the row. The SVGs are masks, so they take the color. */
 .e-grid .e-row td.e-rowcell:first-child {
     position: relative;
     padding-left: 18px; /* always reserved, so the row's text doesn't jump when the box appears */
@@ -214,7 +214,7 @@
         background: var(--orca-color-faded-light);
     }
 
-    /* Border in the track colour keeps a gap round the thumb but leaves the whole 14px clickable */
+    /* Border in the track color keeps a gap round the thumb but leaves the whole 14px clickable */
     .e-grid .e-gridcontent::-webkit-scrollbar-thumb,
     .e-grid .e-content::-webkit-scrollbar-thumb {
         min-width: 40px;
@@ -842,7 +842,7 @@ textarea.orca-node-input {
             margin: 0;
         }
 
-    /* Drawn arrow-in-a-ring; currentColor so hover/disabled colours apply */
+    /* Drawn arrow-in-a-ring; currentColor so hover/disabled colors apply */
     .orca-navigate-icon {
         width: 18px;
         height: 18px;

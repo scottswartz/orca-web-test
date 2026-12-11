@@ -500,7 +500,7 @@
     overflow-y: auto;
 }
 
-/* Same colours as the bit matrix: white free, gray other signals */
+/* Same colors as the bit matrix: white free, gray other signals */
 .orca-bitfield-bit[b-4qamwa2x72] {
     display: inline-block;
     box-sizing: border-box;
@@ -523,7 +523,7 @@
     background: var(--orca-color-warning);
 }
 
-/* White stripes so an overlap doesn't rely on red vs the orange current row (colour-blind users) */
+/* White stripes so an overlap doesn't rely on red vs the orange current row (color-blind users) */
 .orca-bitfield-bit-clash[b-4qamwa2x72] {
     background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .75) 0 2px, transparent 2px 5px), var(--orca-color-error);
 }
@@ -621,7 +621,7 @@
 }
 /* _content/Orca.UI/CAN/CanBusHealthDashboard.razor.rz.scp.css */
 .orca-bus-dash[b-hxdilanb3f] {
-    /* Scott's slide colours: blue, orange, green */
+    /* Scott's slide colors: blue, orange, green */
     --orca-bits-utilized: var(--orca-color-primary);
     --orca-bits-not-allocated: #e8743b;
     --orca-bits-not-utilized: #1f7a3a;
@@ -1683,7 +1683,7 @@
     color: var(--orca-color-text-muted);
 }
 
-/* Success colour darkened so the big number stays readable on white */
+/* Success color darkened so the big number stays readable on white */
 .orca-calc-result-value[b-4ie3i6v0xp] {
     font-size: 1.75rem;
     font-weight: 700;
@@ -2366,7 +2366,7 @@
     color: var(--orca-color-faded);
 }
 
-/* Stripes, so an overlap never looks like the salmon first signal colour */
+/* Stripes, so an overlap never looks like the salmon first signal color */
 .orca-big-bit-overlap[b-ewqndjnxsw] {
     background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .35) 0 4px, transparent 4px 9px), var(--orca-color-error);
     color: #fff;
@@ -3307,7 +3307,7 @@
     border-color: var(--po-good);
 }
 
-/* Guided Add: the picked card gets a primary ring on top of any "Smaller" colour */
+/* Guided Add: the picked card gets a primary ring on top of any "Smaller" color */
 .orca-po-card-picked[b-nl4kol8qjg] {
     border-color: var(--orca-color-primary);
     box-shadow: 0 0 0 2px var(--orca-color-primary);
@@ -3507,7 +3507,7 @@
     font-style: italic;
 }
 
-/* Top header row: Expected and Observed each get their own colour */
+/* Top header row: Expected and Observed each get their own color */
 .orca-evo-grid[b-t7jd9miaqj] {
     --orca-evo-expected-bg: var(--orca-color-primary-dark, #2f6ba1);
     --orca-evo-observed-bg: #8c939b;
@@ -4251,7 +4251,7 @@
     flex-shrink: 0;
 }
 
-/* The icon file's shape filled with the text colour, so icons follow hover, selected rows and the theme */
+/* The icon file's shape filled with the text color, so icons follow hover, selected rows and the theme */
 .orca-icon-mask[b-qr57j9eseo] {
     display: block;
     height: 100%;
@@ -5552,7 +5552,7 @@
     gap: .5rem;
 }
 /* _content/Orca.UI/Help/HelpButton.razor.rz.scp.css */
-/* Same look as the navigate button (primary colour, soft tint on hover), so the header icons read as one set */
+/* Same look as the navigate button (primary color, soft tint on hover), so the header icons read as one set */
 .orca-help-btn[b-g5dd2jvde3] {
     display: inline-flex;
     align-items: center;
@@ -5681,7 +5681,7 @@
     padding: 32px 40px 64px;
 }
 
-/* Note/Warning/Steps icons: same size and colour as the editor's own icons */
+/* Note/Warning/Steps icons: same size and color as the editor's own icons */
 .orca-help-section-editor[b-n9tqk0ngmh]  .orca-help-section-editor-block svg {
     width: 16px;
     height: 16px;
@@ -5774,7 +5774,7 @@
 
 /* _content/Orca.UI/Help/HelpTopicContent.razor.rz.scp.css */
 /* The one look for every help topic. Topics hold only words, so changing this restyles all of help.
-   Colours come from orca-theme.css, so help follows the app's theme. ::deep reaches the topic's own HTML.
+   Colors come from orca-theme.css, so help follows the app's theme. ::deep reaches the topic's own HTML.
    A size container: the layout follows the topic's own width (page, Preview, drawer), not the window's */
 
 /* --orca-help-content-top: where the rail sticks and section jumps land. A page with its own
@@ -8392,7 +8392,7 @@
     stroke-linejoin: round;
 }
 
-/* An item's tree icon (font), the same size and colour as the page icons */
+/* An item's tree icon (font), the same size and color as the page icons */
 .orca-recent-tree-icon[b-08vuwaqkrp] {
     width: 16px;
     font-size: 15px;
@@ -8911,7 +8911,7 @@
     max-height: calc(100vh - 260px);
 }
 
-/* The profile and the plain outline both use the text colour, so they read in light and dark themes */
+/* The profile and the plain outline both use the text color, so they read in light and dark themes */
 .orca-geometry-view[b-lgxzmdhep3] {
     color: var(--color-sf-content-text-color, #212529);
 }
@@ -8980,7 +8980,7 @@
 
 /* RingId's ring: a bold magenta band (it stands out against the blue selection, orange Animate and grey linked cavities),
    pulsing gently so the eye finds it on a big connector. Its width is set per drawing (half the gap to the next cavity).
-   A wire's colours (RingColor) replace the magenta inline; the whole ring pulses together, outline and stripes included */
+   A wire's colors (RingColor) replace the magenta inline; the whole ring pulses together, outline and stripes included */
 .orca-geometry-ring[b-lgxzmdhep3] {
     animation: orca-geometry-ring-pulse-b-lgxzmdhep3 1.2s ease-in-out infinite;
 }
@@ -9483,13 +9483,13 @@
     background: var(--orca-color-surface);
 }
 
-    /* The cavity ID in the ring's colour, so the chip and the ring read as one */
+    /* The cavity ID in the ring's color, so the chip and the ring read as one */
     .orca-pinning-chip-id[b-t73agpfq38] {
         border-color: #e6007e;
         box-shadow: inset 4px 0 0 #e6007e;
     }
 
-/* The Color chip filled with the wire's colour: its text takes the chip's colour (black or white), a faint shadow keeping it
+/* The Color chip filled with the wire's color: its text takes the chip's color (black or white), a faint shadow keeping it
    readable over stripes */
 .orca-pinning-chip-colored[b-t73agpfq38] {
     border-color: rgba(0, 0, 0, 0.35);
@@ -9501,7 +9501,7 @@
         opacity: 0.85;
     }
 
-/* A grid cell: the colour icon, then the colour names */
+/* A grid cell: the color icon, then the color names */
 .orca-pinning-color-cell[b-t73agpfq38] {
     display: inline-flex;
     align-items: center;
@@ -9749,7 +9749,7 @@
     opacity: 0.9;
 }
 
-/* In a view: Back and the view's name, in its colour */
+/* In a view: Back and the view's name, in its color */
 .orca-deutsch-bar[b-e5l4urusds] {
     display: flex;
     align-items: center;
@@ -9898,7 +9898,7 @@
         opacity: 0.6;
     }
 
-/* The chart: descriptor column, then a column per chip. --as-line is the lines' colour. Each row's line runs across at
+/* The chart: descriptor column, then a column per chip. --as-line is the lines' color. Each row's line runs across at
    the row's middle, where it meets the middle of its descriptor's bracket */
 .orca-as-builder-chart[b-7ve2hmv3mf] {
     --as-line: #9ca3af;
@@ -10378,7 +10378,7 @@
     margin-right: auto;
 }
 /* _content/Orca.UI/Looms/GlobalLinkSummary.razor.rz.scp.css */
-/* A Color cell: the wire colour icon, then the colour names */
+/* A Color cell: the wire color icon, then the color names */
 .orca-link-color-cell[b-q4qpdt2gl9] {
     display: inline-flex;
     align-items: center;
@@ -10830,7 +10830,7 @@
     color: var(--orca-color-error-text);
 }
 
-/* A bad link (validation issue): warning colour, the problem on hover */
+/* A bad link (validation issue): warning color, the problem on hover */
 .orca-power-status-bad[b-6zcqgjvlbr] {
     color: var(--orca-color-error-text);
     white-space: nowrap;
@@ -10859,7 +10859,7 @@
     padding-top: 0.75rem;
 }
 
-/* The picker: a plain button with the palette icon; the colour input covers it, invisible, and takes the click */
+/* The picker: a plain button with the palette icon; the color input covers it, invisible, and takes the click */
 .orca-wire-library[b-f4h7w8mte7]  .orca-wire-pick {
     position: relative;
     display: inline-flex;
@@ -11023,7 +11023,7 @@
         color: var(--orca-color-text-muted);
     }
 
-/* Cable Templates: a conductor per line, its swatch, colour style and remove button */
+/* Cable Templates: a conductor per line, its swatch, color style and remove button */
 .orca-wire-library[b-f4h7w8mte7]  .orca-cable-conductors {
     display: flex;
     flex-direction: column;
@@ -11078,7 +11078,7 @@
     white-space: nowrap;
 }
 /* _content/Orca.UI/Looms/Wires/WireColorIcon.razor.rz.scp.css */
-/* Round, a thin outline so white and pale colours show, never squashed in a flex row */
+/* Round, a thin outline so white and pale colors show, never squashed in a flex row */
 .orca-wire-color-icon[b-45wevnuea3] {
     position: relative;
     display: inline-block;
@@ -11823,7 +11823,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     z-index: 1060;
 }
 /* _content/Orca.UI/ProductCatalog/AccountHoverPanel.razor.rz.scp.css */
-/* Dark card under the avatar: charcoal, with light text. Sets its own colours rather than the app theme's, so it
+/* Dark card under the avatar: charcoal, with light text. Sets its own colors rather than the app theme's, so it
    stays dark whatever the page around it is */
 .orca-account-panel[b-3qphmloxt4] {
     display: flex;
@@ -12045,7 +12045,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     min-width: 0;
 }
 
-/* Version status: a small coloured pill */
+/* Version status: a small colored pill */
 .orca-template-status[b-jx1fgtzbkr] {
     display: inline-block;
     padding: 0 .55rem;
@@ -13008,7 +13008,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     width: 100%;
 }
 /* _content/Orca.UI/Sensor/Calibration/CalibrationForm.razor.rz.scp.css */
-/* CalibrationForm. Layout only: colours, fonts and spacing come from the --orca-* theme variables,
+/* CalibrationForm. Layout only: colors, fonts and spacing come from the --orca-* theme variables,
    and the chip / pull-up / table styles match the SensorCalibration page. */
 
 /* One row: the switches on the left, the buttons on the right (never pushed to a second line).
@@ -13221,7 +13221,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     max-width: 260px;
 }
 /* _content/Orca.UI/Sensor/Calibration/CreateDataPointsDialog.razor.rz.scp.css */
-/* Create Data Points dialog. Colours and fonts from the --orca-* theme variables;
+/* Create Data Points dialog. Colors and fonts from the --orca-* theme variables;
    the chips match the SensorCalibration page's. */
 
 .orca-cdp-field[b-4fr7ina9sm] {
@@ -13272,7 +13272,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     background: color-mix(in srgb, var(--orca-color-warning) 12%, transparent);
 }
 /* _content/Orca.UI/Sensor/Export/CalibrationExportForm.razor.rz.scp.css */
-/* Calibration Export dialog. Layout only: colours, fonts and spacing come from the --orca-* theme variables;
+/* Calibration Export dialog. Layout only: colors, fonts and spacing come from the --orca-* theme variables;
    tabs, fields and toggles use the app's orca-tabs, orca-node-fields and orca-format-toggle. */
 
 .orca-cex-header[b-dx5jh3do61] {
