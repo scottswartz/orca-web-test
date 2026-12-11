@@ -12531,9 +12531,18 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     color: var(--orca-color-text-muted);
 }
 
-.orca-request-template-notes[b-1ve7b8xj2f] {
+.orca-request-template-device[b-1ve7b8xj2f] {
     resize: vertical;
-    min-height: 4.5rem;
+    min-height: 7rem;
+}
+
+.orca-request-template-invalid[b-1ve7b8xj2f] {
+    border-color: var(--orca-color-error);
+    box-shadow: 0 0 0 1px var(--orca-color-error);
+}
+
+.orca-request-template-required[b-1ve7b8xj2f] {
+    color: var(--orca-color-error);
 }
 
 .orca-request-template-muted[b-1ve7b8xj2f] {
@@ -12541,15 +12550,56 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     font-weight: normal;
 }
 
+.orca-request-template-sending[b-1ve7b8xj2f] {
+    color: var(--orca-color-primary);
+}
+
 .orca-request-template-footer[b-1ve7b8xj2f] {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: .5rem;
 }
 
 .orca-request-template-status[b-1ve7b8xj2f] {
     margin-right: auto;
     text-align: left;
+}
+
+/* Sent page */
+.orca-request-template-sent[b-1ve7b8xj2f] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    text-align: center;
+    color: var(--orca-color-text);
+}
+
+.orca-request-template-sent svg[b-1ve7b8xj2f] {
+    color: var(--orca-color-success);
+}
+
+.orca-request-template-sent-title[b-1ve7b8xj2f] {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--orca-color-success);
+}
+
+.orca-request-template-summary[b-1ve7b8xj2f] {
+    align-self: stretch;
+    max-height: 8rem;
+    overflow-y: auto;
+    padding: .5rem .75rem;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 4px;
+}
+
+.orca-request-template-sent p[b-1ve7b8xj2f] {
+    margin: 0;
 }
 /* _content/Orca.UI/ProductCatalog/SaveDeviceTemplateDialog.razor.rz.scp.css */
 .orca-save-template[b-sx1tg5p0zk] {
