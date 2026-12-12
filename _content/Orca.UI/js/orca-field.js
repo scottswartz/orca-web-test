@@ -21,5 +21,11 @@ window.orcaField = {
         if (!input) { return; }
         input.focus();
         input.select();
+    },
+
+    // Scrolls an element into the middle of its scroll box (e.g. a change in Template Compare)
+    revealId: function (id) {
+        var element = document.getElementById(id);
+        if (element) { element.scrollIntoView({ block: 'center', inline: 'nearest' }); }
     }
 };

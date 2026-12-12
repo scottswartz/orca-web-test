@@ -3119,9 +3119,10 @@
     max-width: 760px;
 }
 
-/* Messages and Signals, side by side */
+/* Messages, Signals, Commands and Responses, side by side (wrapping on a narrow page) */
 .orca-dbc-stats-chips[b-emzfmmieep] {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
@@ -3143,17 +3144,6 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
-}
-
-.orca-dbc-stats-heading[b-emzfmmieep] {
-    margin: 4px 0 0;
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.orca-dbc-stats-note[b-emzfmmieep] {
-    margin: 0;
-    color: var(--orca-color-text-muted);
 }
 
 .orca-dbc-stats-actions[b-emzfmmieep] {
@@ -8458,11 +8448,11 @@
     flex-wrap: wrap;
 }
 /* _content/Orca.UI/Looms/BillOfMaterials.razor.rz.scp.css */
-/* orcaLayout.fillHeight sets this box's height: the search bar keeps its height, the grid takes the rest */
+/* The header with the search, then the tabs; each tab's grid sizes itself to the window */
 .orca-bom-fill[b-hpj2w3cdfk] {
     display: flex;
     flex-direction: column;
-    min-height: 240px;
+    gap: 0.5rem;
 }
 
 .orca-bom-toolbar[b-hpj2w3cdfk] {
@@ -8497,6 +8487,30 @@
     .orca-bom-link:hover[b-hpj2w3cdfk] {
         color: var(--bs-link-hover-color, #0a58ca);
     }
+
+/* Wires: a part number's group caption (part number, wires, total length, weight, those with no length) */
+.orca-bom-group[b-hpj2w3cdfk] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.25rem;
+}
+
+.orca-bom-group-part[b-hpj2w3cdfk] {
+    font-weight: 600;
+}
+
+/* A wire with no length (not in its group's total): a validation issue to come */
+.orca-bom-no-length[b-hpj2w3cdfk] {
+    color: var(--orca-color-warning, #b45309);
+    font-weight: 600;
+}
+
+.orca-bom-color[b-hpj2w3cdfk] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
 
 .orca-bom-count[b-hpj2w3cdfk] {
     margin-left: -7px;
@@ -11037,6 +11051,92 @@
     gap: 0.35rem;
 }
 
+/* Cable Templates: a cable's groups as chips in the grid (its conductors' circles, a twist mark when twisted) */
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 1px 5px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 999px;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-twist {
+    color: var(--orca-color-text-muted);
+    font-size: 0.9em;
+    line-height: 1;
+}
+
+/* Under the grid: the selected cable's groups, a card each */
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group-name {
+    width: 9rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group-source {
+    width: auto;
+    min-width: 12rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-twist-value {
+    width: 5.5rem;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-twist-unit {
+    width: auto;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group-remove {
+    margin-left: auto;
+}
+
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-group-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* A group's own conductors side by side */
+.orca-wire-library[b-f4h7w8mte7]  .orca-cable-conductors-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
 /* A cable's conductors as overlapping circles beside its name, like the cut end of the cable */
 .orca-wire-library[b-f4h7w8mte7]  .orca-cable-icons {
     display: inline-flex;
@@ -12640,7 +12740,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     width: 100%;
 }
 
-/* Between Compare (left) and Cancel/OK (right); holds a save problem */
+/* Between Back to Save (left) and Cancel/OK (right); holds a save problem */
 .orca-save-template-spacer[b-sx1tg5p0zk] {
     flex: 1 1 auto;
     min-width: 0;
@@ -12650,6 +12750,365 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     margin: 0;
     color: var(--orca-color-text-muted);
 }
+
+.orca-save-template-required[b-sx1tg5p0zk] {
+    color: var(--orca-color-error);
+}
+
+/* What Save would change: amber with changes, green with none */
+.orca-save-template-changes[b-sx1tg5p0zk] {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: .6rem .75rem;
+    border: 1px solid #f0c36d;
+    border-radius: var(--orca-border-radius);
+    background: #fff8e6;
+}
+
+.orca-save-template-changes-none[b-sx1tg5p0zk] {
+    border-color: #9fd3b0;
+    background: #eefaf2;
+    color: #1d6b3d;
+}
+
+.orca-save-template-changes-error[b-sx1tg5p0zk] {
+    border-color: var(--orca-color-border);
+    background: var(--orca-color-surface);
+}
+
+.orca-save-template-changes-head[b-sx1tg5p0zk] {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+}
+
+    .orca-save-template-changes-head > :first-child[b-sx1tg5p0zk] {
+        flex: 1;
+        min-width: 0;
+    }
+
+.orca-save-template-changes-title[b-sx1tg5p0zk] {
+    font-weight: 600;
+}
+
+.orca-save-template-link[b-sx1tg5p0zk] {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--orca-color-primary);
+    font-size: var(--orca-font-size-sm);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+    .orca-save-template-link:hover[b-sx1tg5p0zk] {
+        text-decoration: underline;
+    }
+
+.orca-save-template-chips[b-sx1tg5p0zk] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.orca-save-template-chip[b-sx1tg5p0zk] {
+    padding: 0 .55rem;
+    border-radius: 999px;
+    font-size: var(--orca-font-size-sm);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.orca-save-template-chip-changed[b-sx1tg5p0zk] {
+    background: #fff1cc;
+    color: #7a5600;
+}
+
+.orca-save-template-chip-added[b-sx1tg5p0zk] {
+    background: #e3f5ea;
+    color: #1d6b3d;
+}
+
+.orca-save-template-chip-removed[b-sx1tg5p0zk] {
+    background: #fde8e7;
+    color: #9b2c22;
+}
+
+.orca-save-template-change[b-sx1tg5p0zk] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+    overflow-wrap: anywhere;
+}
+/* _content/Orca.UI/ProductCatalog/TemplateCompareView.razor.rz.scp.css */
+.orca-compare[b-aaerhxngay] {
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-bg);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.orca-compare-head[b-aaerhxngay] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .5rem .75rem;
+    border-bottom: 1px solid var(--orca-color-border);
+    background: var(--orca-color-surface);
+}
+
+.orca-compare-title[b-aaerhxngay] {
+    font-weight: 700;
+    margin-right: .5rem;
+}
+
+.orca-compare-spacer[b-aaerhxngay] {
+    flex: 1;
+}
+
+.orca-compare-chip[b-aaerhxngay] {
+    padding: 0 .55rem;
+    border-radius: 999px;
+    font-size: var(--orca-font-size-sm);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.orca-compare-chip-changed[b-aaerhxngay] {
+    background: #fff1cc;
+    color: #7a5600;
+}
+
+.orca-compare-chip-added[b-aaerhxngay] {
+    background: #e3f5ea;
+    color: #1d6b3d;
+}
+
+.orca-compare-chip-removed[b-aaerhxngay] {
+    background: #fde8e7;
+    color: #9b2c22;
+}
+
+/* Split | Unified */
+.orca-compare-mode[b-aaerhxngay] {
+    display: inline-flex;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    overflow: hidden;
+}
+
+    .orca-compare-mode button[b-aaerhxngay] {
+        border: 0;
+        padding: .2rem .7rem;
+        background: var(--orca-color-bg);
+        color: var(--orca-color-text);
+        font-size: var(--orca-font-size-sm);
+        cursor: pointer;
+    }
+
+        .orca-compare-mode button.on[b-aaerhxngay] {
+            background: var(--orca-color-primary);
+            color: var(--orca-color-text-on-primary);
+        }
+
+.orca-compare-close[b-aaerhxngay] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--orca-border-radius);
+    cursor: pointer;
+}
+
+    .orca-compare-close:hover[b-aaerhxngay] {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
+
+.orca-compare-none[b-aaerhxngay] {
+    margin: 0;
+    padding: .6rem .75rem;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-compare-body[b-aaerhxngay] {
+    display: flex;
+    min-height: 0;
+    max-height: 60vh;
+}
+
+/* Changed parts, like GitHub Desktop's file list */
+.orca-compare-rail[b-aaerhxngay] {
+    flex: 0 0 230px;
+    overflow-y: auto;
+    border-right: 1px solid var(--orca-color-border);
+    padding: .5rem .4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.orca-compare-rail-head[b-aaerhxngay] {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--orca-color-text-muted);
+    padding: .2rem .6rem .4rem;
+}
+
+.orca-compare-group[b-aaerhxngay] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    text-align: left;
+    border: 0;
+    border-radius: var(--orca-border-radius);
+    padding: .35rem .6rem;
+    background: transparent;
+    color: var(--orca-color-text);
+    font-size: var(--orca-font-size-sm);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+    .orca-compare-group:hover[b-aaerhxngay] {
+        background: var(--orca-color-surface);
+    }
+
+    .orca-compare-group.on[b-aaerhxngay] {
+        background: var(--orca-color-primary-light);
+        box-shadow: inset 3px 0 0 var(--orca-color-primary);
+    }
+
+    .orca-compare-group small[b-aaerhxngay] {
+        color: var(--orca-color-text-muted);
+    }
+
+.orca-compare-pane[b-aaerhxngay] {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.orca-compare-cols[b-aaerhxngay] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-bottom: 1px solid var(--orca-color-border);
+    font-size: var(--orca-font-size-sm);
+    font-weight: 600;
+}
+
+    .orca-compare-cols > div[b-aaerhxngay] {
+        padding: .3rem .75rem;
+    }
+
+        .orca-compare-cols > div:first-child[b-aaerhxngay] {
+            border-right: 1px solid var(--orca-color-border);
+        }
+
+.orca-compare-lines[b-aaerhxngay] {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    font-family: Consolas, 'Cascadia Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    line-height: 20px;
+}
+
+/* One split row: both halves grow together when a long line wraps */
+.orca-compare-row[b-aaerhxngay] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.orca-compare-cell[b-aaerhxngay],
+.orca-compare-uline[b-aaerhxngay] {
+    display: flex;
+    min-width: 0;
+}
+
+.orca-compare-cell:first-child[b-aaerhxngay] {
+    border-right: 1px solid var(--orca-color-border);
+}
+
+.orca-compare-num[b-aaerhxngay] {
+    flex: 0 0 44px;
+    text-align: right;
+    padding-right: 8px;
+    color: var(--orca-color-text-muted);
+    user-select: none;
+}
+
+.orca-compare-sign[b-aaerhxngay] {
+    flex: 0 0 16px;
+    text-align: center;
+    user-select: none;
+}
+
+.orca-compare-text[b-aaerhxngay] {
+    flex: 1;
+    min-width: 0;
+    padding-left: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.del[b-aaerhxngay] {
+    background: #ffebe9;
+}
+
+    .del .orca-compare-num[b-aaerhxngay] {
+        background: #ffd7d5;
+    }
+
+    .del .orca-compare-word[b-aaerhxngay] {
+        background: #ffaba8;
+        border-radius: 2px;
+    }
+
+.add[b-aaerhxngay] {
+    background: #e6ffec;
+}
+
+    .add .orca-compare-num[b-aaerhxngay] {
+        background: #ccffd8;
+    }
+
+    .add .orca-compare-word[b-aaerhxngay] {
+        background: #8be0a0;
+        border-radius: 2px;
+    }
+
+.blank[b-aaerhxngay] {
+    background: repeating-linear-gradient(135deg, #f6f8fa 0 6px, #eaeef2 6px 12px);
+}
+
+/* Folded unchanged lines; click to show them */
+.orca-compare-fold[b-aaerhxngay] {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0 .75rem;
+    text-align: left;
+    background: #ddf4ff;
+    color: #3d5a80;
+    font: inherit;
+    font-style: italic;
+    cursor: pointer;
+}
+
+    .orca-compare-fold:hover[b-aaerhxngay] {
+        background: #c8ebff;
+    }
 /* _content/Orca.UI/ProductCatalog/TemplateDiffView.razor.rz.scp.css */
 /* Moved from DeviceTemplateDetails, which uses this component now */
 .orca-template-diff[b-wdpmlq0mjr] {
