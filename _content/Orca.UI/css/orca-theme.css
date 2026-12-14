@@ -656,9 +656,15 @@ body:has(.orca-modal-backdrop) [data-dock-window]:has(.orca-help-window, .orca-w
     cursor: pointer;
 }
 
-    .orca-outline-btn:hover {
+    .orca-outline-btn:hover:not(:disabled) {
         color: var(--orca-color-surface);
         background: var(--orca-color-primary);
+    }
+
+    /* Not available yet (e.g. Pinning Assistant before the layout has cavities): faded, and its tooltip says why */
+    .orca-outline-btn:disabled {
+        opacity: .45;
+        cursor: default;
     }
 
     .orca-outline-btn:focus-visible {

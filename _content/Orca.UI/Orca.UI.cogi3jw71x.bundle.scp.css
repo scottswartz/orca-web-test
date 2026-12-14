@@ -4899,10 +4899,15 @@
     min-height: 0;
 }
 
-.orca-doclink-iframe-container iframe[b-1ewiygqxis] {
-    display: block;
+/* Rendered by EmbeddedPage (a frame, or its Open in browser panel), so ::deep */
+.orca-doclink-iframe-container[b-1ewiygqxis]  .orca-doclink-page {
     width: 100%;
     height: 100%;
+}
+
+/* Only the frame: the panel lays itself out (EmbeddedPage.razor.css) */
+.orca-doclink-iframe-container[b-1ewiygqxis]  iframe.orca-doclink-page {
+    display: block;
     border: none;
 }
 /* _content/Orca.UI/DocumentationLinkSummary.razor.rz.scp.css */
@@ -5117,20 +5122,73 @@
     background: var(--orca-color-bg);
 }
 
-.orca-docs-page[b-jdgrtsy9aj] {
-    display: block;
+/* Rendered by EmbeddedPage (a frame, or its Open in browser panel), so ::deep */
+.orca-docs-pages[b-jdgrtsy9aj]  .orca-docs-page {
     width: 100%;
     height: 100%;
+}
+
+/* Only the frame: the panel lays itself out (EmbeddedPage.razor.css) */
+.orca-docs-pages[b-jdgrtsy9aj]  iframe.orca-docs-page {
+    display: block;
     border: none;
 }
 
-.orca-docs-page[hidden][b-jdgrtsy9aj] {
+.orca-docs-pages[b-jdgrtsy9aj]  .orca-docs-page[hidden] {
     display: none;
 }
 
 .orca-docs-empty[b-jdgrtsy9aj] {
     margin: 16px;
     color: var(--orca-color-faded);
+}
+/* _content/Orca.UI/Documentation/EmbeddedPage.razor.rz.scp.css */
+/* Fills the frame's spot; the parent's class (Class) gives the size */
+.orca-embed-note[b-tnuc9j7x6p],
+.orca-embed-blocked[b-tnuc9j7x6p] {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+}
+
+.orca-embed-note[b-tnuc9j7x6p] {
+    padding: 16px;
+    color: var(--orca-color-faded);
+}
+
+.orca-embed-blocked[b-tnuc9j7x6p] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px;
+    text-align: center;
+}
+
+.orca-embed-note[hidden][b-tnuc9j7x6p],
+.orca-embed-blocked[hidden][b-tnuc9j7x6p] {
+    display: none;
+}
+
+.orca-embed-blocked-title[b-tnuc9j7x6p] {
+    margin: 0;
+    color: var(--orca-color-text);
+}
+
+.orca-embed-blocked-url[b-tnuc9j7x6p] {
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--orca-color-faded);
+}
+
+.orca-embed-open[b-tnuc9j7x6p] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 /* _content/Orca.UI/Explorer.razor.rz.scp.css */
 /* The item picked in Explorer's tree (ExplorerTree): its path, name and page */
@@ -9659,6 +9717,12 @@
     min-height: 32px;
 }
 
+.orca-pinning-animate-icon[b-t73agpfq38] {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
 /* A grid cell: the color icon, then the color names */
 .orca-pinning-color-cell[b-t73agpfq38] {
     display: inline-flex;
@@ -10225,6 +10289,91 @@
 
 .orca-as-builder-fixed[b-7ve2hmv3mf] {
     font-family: var(--orca-font-content, monospace);
+}
+
+/* A chip that follows from the housing (Parts List): it can't be changed here, so it's quieter */
+.orca-as-builder-chip.derived[b-7ve2hmv3mf] {
+    opacity: 0.7;
+}
+
+/* Parts List: the contact chart, then the list to order */
+.orca-related[b-7ve2hmv3mf] {
+    padding-top: 0.75rem;
+}
+
+.orca-related-section[b-7ve2hmv3mf] {
+    margin-bottom: 1.25rem;
+}
+
+.orca-related-heading[b-7ve2hmv3mf] {
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.orca-related-row[b-7ve2hmv3mf] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.orca-related-note[b-7ve2hmv3mf] {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.orca-related-provisional[b-7ve2hmv3mf] {
+    color: var(--orca-color-warning);
+    opacity: 1;
+}
+
+/* As wide as its chips, so they sit next to the dashes instead of spreading across the tab */
+.orca-related-chart[b-7ve2hmv3mf] {
+    width: max-content;
+    max-width: 100%;
+}
+
+/* "Solid Contact", bold and a little larger, in the descriptor column level with the chips */
+.orca-related-chart-title[b-7ve2hmv3mf] {
+    align-self: center;
+    padding: 0 18px 10px 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* The parts list in its columns: quantity, part number, description */
+.orca-related-parts[b-7ve2hmv3mf] {
+    border-collapse: collapse;
+    margin-bottom: 0.5rem;
+}
+
+    .orca-related-parts th[b-7ve2hmv3mf],
+    .orca-related-parts td[b-7ve2hmv3mf] {
+        padding: 0.2rem 1.25rem 0.2rem 0.5rem;
+        vertical-align: top;
+    }
+
+.orca-related-qty[b-7ve2hmv3mf] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.orca-related-pn[b-7ve2hmv3mf] {
+    font-family: var(--orca-font-content, monospace);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.orca-related-copy-list[b-7ve2hmv3mf] {
+    margin-top: 0.5rem;
 }
 
 /* The lines: across (h), down through (v), and the corner where a row's line turns up to its chip, all at the row's middle */
