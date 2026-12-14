@@ -19,19 +19,23 @@
             return;
         }
 
-        var cells = Array.prototype.slice.call(grid.querySelectorAll(CELL_SELECTOR));
+        var cells = getCells(grid);
         var index = cells.indexOf(target);
         if (index === -1) {
             return;
         }
 
+        // Whether Tab/Enter past the last cell adds a row. A grid's CssClass may land on its root or a wrapper around it,
+        // so look both on the grid and above it
+        var addsRow = grid.classList.contains('orca-tab-adds-row') || !!grid.closest('.orca-tab-adds-row');
+
         // Enter only adds a row, from the last cell of an orca-tab-adds-row table or grid; elsewhere it's left alone
-        if (isEnter && (!grid.classList.contains('orca-tab-adds-row') || index !== cells.length - 1)) {
+        if (isEnter && (!addsRow || index !== cells.length - 1)) {
             return;
         }
 
         var nextIndex = e.shiftKey ? index - 1 : index + 1;
-        if (nextIndex === cells.length && grid.classList.contains('orca-tab-adds-row')) {
+        if (nextIndex === cells.length && addsRow) {
             var addButton = findAddButton(grid);
             if (addButton && !addButton.disabled) {
                 e.preventDefault();
@@ -51,6 +55,14 @@
         focusCell(cells[nextIndex]);
     }, true);
 
+    // The grid's editable cells that are showing. A hidden column (e.g. the value table's Name, until it's an enumeration)
+    // still renders its inputs, but with display: none, and focusing one does nothing, so Tab would stop dead there
+    function getCells(grid) {
+        return Array.prototype.slice.call(grid.querySelectorAll(CELL_SELECTOR)).filter(function (cell) {
+            return cell.getClientRects().length > 0;
+        });
+    }
+
     function focusCell(cell) {
         cell.focus();
         if (typeof cell.select === 'function') {
@@ -69,20 +81,43 @@
         return null;
     }
 
-    // Commit the cell first (Tab no longer blurs it), add the row, then focus its first cell once rendered
+    // Commit the cell first (Tab no longer blurs it), add the row, then focus its first cell once rendered. A Syncfusion
+    // grid can redraw its rows more than once after Add (Refresh, then the selection sync), throwing away the input just
+    // focused, so keep the new row's first cell focused until the grid has been settled for a few frames
     function addRowAndFocus(grid, target, addButton, oldCount) {
         target.dispatchEvent(new Event('change', { bubbles: true }));
         addButton.click();
 
         var deadline = Date.now() + 2000;
-        (function waitForRow() {
-            var cells = grid.querySelectorAll(CELL_SELECTOR);
+        var settledFrames = 0;
+        (function keepFocus() {
+            // The grid element itself may be replaced too: find it again from the button's container
+            var liveGrid = document.body.contains(grid) ? grid : findGridNear(addButton) || grid;
+            var cells = getCells(liveGrid);
             if (cells.length > oldCount) {
-                focusCell(cells[oldCount]);
-            } else if (Date.now() < deadline) {
-                requestAnimationFrame(waitForRow);
+                var cell = cells[oldCount];
+                if (document.activeElement !== cell) {
+                    focusCell(cell);
+                    settledFrames = 0;
+                } else {
+                    settledFrames++;
+                }
+            }
+            if (settledFrames < 10 && Date.now() < deadline) {
+                requestAnimationFrame(keepFocus);
             }
         })();
+    }
+
+    // The grid next to an Add button: the first .e-grid / orca-tab-adds-row table in the button's surroundings
+    function findGridNear(addButton) {
+        for (var el = addButton.parentElement; el; el = el.parentElement) {
+            var grid = el.querySelector('.e-grid, table.orca-tab-adds-row');
+            if (grid) {
+                return grid;
+            }
+        }
+        return null;
     }
 })();
 

@@ -56,5 +56,16 @@ window.orcaLayout = {
         el._orcaFill.observer.disconnect();
         window.removeEventListener('resize', el._orcaFill.update);
         el._orcaFill = null;
+    },
+
+    // Web only: closing or reloading the tab with unsaved changes gets the browser's "Leave site?" prompt.
+    // invokeMethod is synchronous, which only WebAssembly allows
+    guardUnload: function (dotNetRef) {
+        window.addEventListener('beforeunload', function (e) {
+            if (dotNetRef.invokeMethod('HasUnsavedChanges')) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
     }
 };

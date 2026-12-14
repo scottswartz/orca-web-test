@@ -31,13 +31,13 @@ window.orcaSignIn = (() => {
     }
 
     return {
-        // null when they close the popup
-        async signIn(config, loginHint, domainHint) {
+        // null when they close the popup. createAccount opens on the sign-up page
+        async signIn(config, loginHint, domainHint, createAccount) {
             const a = await getApp(config);
             try {
                 const result = await a.loginPopup({
                     scopes,
-                    prompt: "select_account",
+                    prompt: createAccount ? "create" : "select_account",
                     loginHint: loginHint || undefined,
                     extraQueryParameters: domainHint ? { domain_hint: domainHint } : undefined
                 });

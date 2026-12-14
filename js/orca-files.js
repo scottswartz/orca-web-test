@@ -1,6 +1,6 @@
 // Loaded on demand by Orca.Web/Services/BrowserFilePicker.cs and BrowserFileSaver.cs.
 
-// Opens the file chooser; resolves to { name, base64 } or null if cancelled.
+// Opens the file chooser; resolves to { name, base64 } or null if canceled.
 export function pickFile(accept) {
     return new Promise((resolve) => {
         const input = document.createElement("input");

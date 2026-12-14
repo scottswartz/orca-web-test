@@ -33,6 +33,22 @@
     color: var(--orca-color-primary-dark);
 }
 
+/* A plain <table> drawn with the grids' header: add orca-grid-header-style to the table (the Signal Value Table, the
+   Assisted Add value table). Same gradient, border, bold uppercase small text and color as .e-headercell above */
+table.orca-grid-header-style > thead > tr > th {
+    height: 28px;
+    padding: 0 8px;
+    background: linear-gradient(180deg, #eef5fb 0%, #dfebf6 100%);
+    border: 1px solid #cbdcec;
+    font-weight: 700;
+    font-size: var(--orca-font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--orca-color-primary-dark);
+    text-align: left;
+    white-space: nowrap;
+}
+
 /* Sort affordance - Syncfusion only inserts an ascending/descending glyph
    once a column is actually sorted, leaving unsorted headers bare. 
    Show a neutral up/down hint on every sortable header all the time instead, 
@@ -330,7 +346,7 @@
     gap: 6px;
 }
 
-    /* width 0: the box shrinks to make room for the button, so the field stays as wide as its neighbours */
+    /* width 0: the box shrinks to make room for the button, so the field stays as wide as its neighbors */
     .orca-node-input-row > .orca-node-input {
         flex: 1;
         width: 0;

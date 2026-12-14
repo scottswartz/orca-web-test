@@ -248,5 +248,51 @@ window.orcaHelp = {
 
         section.scrollIntoView({ block: 'start' });
         section.focus({ preventScroll: true });
+    },
+
+    // The mobile help sheet: while it's open, the phone's back gesture (or button) comes to it (MobileHelpSheet.OnBackGesture)
+    // instead of leaving the tool. An entry for the same address is pushed, and taken off again when help closes another way
+    trapBack: function (sheetRef) {
+        window.orcaHelp.releaseBack(false);
+        history.pushState({ orcaHelpSheet: true }, '', location.href);
+        var handler = function () {
+            window.removeEventListener('popstate', handler);
+            window.orcaHelp._backHandler = null;
+            sheetRef.invokeMethodAsync('OnBackGesture');
+        };
+        window.orcaHelp._backHandler = handler;
+        window.addEventListener('popstate', handler);
+    },
+
+    // Help closed by its own button: stop listening, and take off the entry trapBack pushed
+    releaseBack: function (popEntry) {
+        var handler = window.orcaHelp._backHandler;
+        if (!handler) {
+            return;
+        }
+        window.removeEventListener('popstate', handler);
+        window.orcaHelp._backHandler = null;
+        if (popEntry !== false && history.state && history.state.orcaHelpSheet) {
+            history.back();
+        }
+    },
+
+    // The mobile help sheet: a link outside Orca (http, https, mailto) opens in a new tab, so the app isn't left behind
+    openExternalLinksInNewTab: function (root) {
+        if (!root || root.dataset.orcaExternalLinks) {
+            return;
+        }
+        root.dataset.orcaExternalLinks = 'true';
+        root.addEventListener('click', function (event) {
+            var link = event.target.closest && event.target.closest('a[href]');
+            if (!link || !root.contains(link)) {
+                return;
+            }
+            var href = link.getAttribute('href');
+            if (/^(https?:|mailto:)/i.test(href)) {
+                event.preventDefault();
+                window.open(href, '_blank', 'noopener');
+            }
+        });
     }
 };

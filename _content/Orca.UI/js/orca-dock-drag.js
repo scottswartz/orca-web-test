@@ -236,7 +236,7 @@ export function startTabDrag(dockId, title, clientX, clientY, pointerId) {
     });
 }
 
-// A cancelled gesture (pointercancel, or the dock being disposed mid-drag) aborts the
+// A canceled gesture (pointercancel, or the dock being disposed mid-drag) aborts the
 // drag: the ghost and drop indicator are removed and no drop is reported to .NET.
 function abortTabDrag(state) {
     removeEl(state.ghost);
@@ -404,8 +404,8 @@ function computeTarget(state, x, y) {
 // Drawn like Visual Studio's, while a window is dragged:
 // - a guide at the middle of each edge of the dock (docks against the whole dock): a narrow window and an arrow
 //   pointing at that edge, on a small plate
-// - a compass over the window or page under the pointer: five tiles on one plus-shaped plate. The centre adds a tab,
-//   the arms dock on that side. Over the page the centre is greyed (one page at a time); over another floating
+// - a compass over the window or page under the pointer: five tiles on one plus-shaped plate. The center adds a tab,
+//   the arms dock on that side. Over the page the center is grayed (one page at a time); over another floating
 //   window there are no arms (it holds one group)
 // Each tile is a small window with a blue title bar; a dashed line shows where an arm would split it
 const TILE = 24;
@@ -418,7 +418,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const PLATE_FILL = "color-mix(in oklab, var(--foreground) 6%, var(--background))";
 const TILE_HOVER = "color-mix(in oklab, var(--primary) 18%, var(--background))";
 
-// The plate's outline: a plus, or (centre only) the middle square
+// The plate's outline: a plus, or (center only) the middle square
 function platePath(plus) {
     const a = CELL;
     const b = 2 * CELL + 2 * PAD;
@@ -500,7 +500,7 @@ function hide(el) {
     el.style.display = "none";
 }
 
-// A tile centred on (x, y)
+// A tile centered on (x, y)
 function showTile(tile, x, y) {
     show(tile, x - TILE / 2, y - TILE / 2);
 }
@@ -544,7 +544,7 @@ function placeGuides(state, x, y) {
     show(guides.plate, cx - PLATE / 2, cy - PLATE / 2);
 
     showTile(guides.compass.center, cx, cy);
-    // Greyed over the page: there's no tab in it
+    // Grayed over the page: there's no tab in it
     guides.compass.center.style.opacity = isPage ? ".35" : "1";
     if (centreOnly) {
         SIDES.forEach(side => hide(guides.compass[side]));
@@ -817,7 +817,7 @@ export function startWindowDrag(dockId, windowId, clientX, clientY, pointerId) {
         },
         cancel: () => {
             clearGuides();
-            // Cancelled gesture: put the window back where it started, commit nothing.
+            // Canceled gesture: put the window back where it started, commit nothing.
             winEl.style.left = `${startLeft}px`;
             winEl.style.top = `${startTop}px`;
         }
@@ -881,7 +881,7 @@ export function startWindowResize(dockId, windowId, clientX, clientY, pointerId,
                 .catch(() => { });
         },
         cancel: () => {
-            // Cancelled gesture: restore the original size, commit nothing.
+            // Canceled gesture: restore the original size, commit nothing.
             winEl.style.width = `${startWidth}px`;
             winEl.style.height = `${startHeight}px`;
         }
