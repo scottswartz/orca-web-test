@@ -701,6 +701,13 @@ textarea.orca-node-input {
     cursor: default;
 }
 
+/* A value Orca calculates and keeps up to date (a Relative CAN ID): green tint, still readable */
+.orca-hexdec-input.orca-hexdec-calculated,
+.orca-hexdec-input.orca-hexdec-calculated:focus {
+    background: color-mix(in srgb, var(--orca-color-success) 18%, var(--orca-color-bg));
+    cursor: default;
+}
+
 .e-grid .e-row:focus-within .e-rowcell {
     background: rgba(61, 133, 198, 0.15) !important;
 }
