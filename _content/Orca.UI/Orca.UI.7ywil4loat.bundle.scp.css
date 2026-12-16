@@ -2570,6 +2570,17 @@
     color: var(--orca-color-text-muted);
     margin: 0 8px;
 }
+
+/* Our own sent frame, echoed back by the adapter */
+.orca-can-trace-tx[b-0jqptzsbo9] {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 5px;
+    border: 1px solid var(--orca-color-primary);
+    border-radius: 3px;
+    color: var(--orca-color-primary);
+    font-size: 0.85em;
+}
 /* _content/Orca.UI/CAN/CanValueTableEditor.razor.rz.scp.css */
 /* The table, scrolling under a header that stays put when Height is set; Add value below it */
 .orca-value-table-editor[b-pqmq9pe1jf] {
@@ -3513,6 +3524,136 @@
 .orca-mobile-mode .orca-po-field[b-nl4kol8qjg] {
     padding: .6rem .8rem;
 }
+/* _content/Orca.UI/CAN/Runtime/CanErrorFrames.razor.rz.scp.css */
+.orca-errf-summary[b-1vj8vr8i75] {
+    color: var(--orca-color-text-muted);
+}
+
+/* Same tiles as Health */
+.orca-errf-tiles[b-1vj8vr8i75] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: .75rem;
+    padding: .75rem 0;
+}
+
+.orca-errf-tile[b-1vj8vr8i75] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: .6rem .5rem;
+    border-radius: 6px;
+    background: var(--orca-color-faded-light);
+}
+
+    .orca-errf-tile span[b-1vj8vr8i75] {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: var(--orca-color-text-muted);
+        text-align: center;
+    }
+
+    .orca-errf-tile b[b-1vj8vr8i75] {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+    }
+
+.orca-errf-tile-bad b[b-1vj8vr8i75] {
+    color: var(--orca-color-error-text);
+}
+
+.orca-errf-empty[b-1vj8vr8i75] {
+    color: var(--orca-color-text-muted);
+}
+
+/* The scroll box Virtualize measures */
+.orca-errf-list[b-1vj8vr8i75] {
+    overflow: auto;
+    height: calc(100vh - 340px);
+    min-height: 200px;
+}
+
+.orca-errf-table[b-1vj8vr8i75] {
+    border-collapse: collapse;
+    width: auto;
+}
+
+    .orca-errf-table th[b-1vj8vr8i75] {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: var(--orca-color-surface);
+        border-bottom: 1px solid var(--orca-color-border);
+        text-align: left;
+        white-space: nowrap;
+        padding: 4px 8px;
+    }
+
+    .orca-errf-table td[b-1vj8vr8i75] {
+        height: 24px;
+        padding: 0 8px;
+        white-space: nowrap;
+        border-top: 1px solid var(--orca-color-border);
+    }
+
+    .orca-errf-table th.orca-num[b-1vj8vr8i75],
+    .orca-num[b-1vj8vr8i75] {
+        text-align: right;
+    }
+
+.orca-mono[b-1vj8vr8i75] {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.orca-errf-state-bad[b-1vj8vr8i75] {
+    color: var(--orca-color-error-text);
+}
+
+.orca-errf-state-warn[b-1vj8vr8i75] {
+    color: var(--orca-health-warning);
+}
+/* _content/Orca.UI/CAN/Runtime/CanErrorHint.razor.rz.scp.css */
+.orca-errhint[b-fg0go6qu2q] {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--orca-color-warning);
+    border-left-width: 4px;
+    border-radius: 4px;
+    background: var(--orca-color-faded-light);
+}
+
+.orca-errhint-icon[b-fg0go6qu2q] {
+    color: var(--orca-color-warning);
+    margin-top: 2px;
+}
+
+.orca-errhint-text[b-fg0go6qu2q] {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.orca-errhint-close[b-fg0go6qu2q] {
+    border: none;
+    background: none;
+    color: var(--orca-color-text-muted);
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+    .orca-errhint-close:hover[b-fg0go6qu2q] {
+        color: var(--orca-color-primary);
+    }
 /* _content/Orca.UI/CAN/Runtime/CanExpectedVsObserved.razor.rz.scp.css */
 .orca-evo-toolbar[b-t7jd9miaqj] {
     flex-wrap: wrap;
@@ -13164,6 +13305,50 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
             background: #3c3f44;
             border-color: #80868b;
         }
+/* _content/Orca.UI/ProductCatalog/AddManufacturerDialog.razor.rz.scp.css */
+.orca-add-maker[b-pib8kjfwix] {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.orca-add-maker-required[b-pib8kjfwix] {
+    color: var(--orca-color-error);
+}
+
+.orca-add-maker-invalid[b-pib8kjfwix] {
+    border-color: var(--orca-color-error);
+    box-shadow: 0 0 0 1px var(--orca-color-error);
+}
+
+.orca-add-maker-toggle[b-pib8kjfwix] {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0;
+    cursor: pointer;
+}
+
+.orca-add-maker-muted[b-pib8kjfwix] {
+    color: var(--orca-color-text-muted);
+    font-size: var(--orca-font-size-sm);
+}
+
+.orca-add-maker-busy[b-pib8kjfwix] {
+    color: var(--orca-color-primary);
+}
+
+.orca-add-maker-footer[b-pib8kjfwix] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+}
+
+.orca-add-maker-status[b-pib8kjfwix] {
+    margin-right: auto;
+    text-align: left;
+}
 /* _content/Orca.UI/ProductCatalog/DeviceTemplateDetails.razor.rz.scp.css */
 .orca-template-title[b-jx1fgtzbkr] {
     margin: 0 0 .75rem;
@@ -13657,6 +13842,83 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     .orca-logon-email:hover:not(:disabled)[b-p12o2czca2] {
         background: #000;
     }
+/* _content/Orca.UI/ProductCatalog/ManufacturerPicker.razor.rz.scp.css */
+.orca-maker-picker[b-7wnh85vfkz] {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    min-width: 0;
+}
+
+.orca-maker-picker-box[b-7wnh85vfkz] {
+    position: relative;
+}
+
+/* Left of the clear and arrow buttons */
+.orca-maker-picker-spinner[b-7wnh85vfkz] {
+    position: absolute;
+    top: 50%;
+    right: 3.2rem;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border: 2px solid var(--orca-color-text-muted);
+    border-right-color: transparent;
+    border-radius: 50%;
+    opacity: .7;
+    pointer-events: none;
+    animation: orca-maker-picker-spin-b-7wnh85vfkz .8s linear infinite;
+}
+
+@keyframes orca-maker-picker-spin-b-7wnh85vfkz {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.orca-maker-picker-note[b-7wnh85vfkz] {
+    color: var(--orca-color-text-muted);
+    font-size: var(--orca-font-size-sm);
+}
+
+/* A name the catalog doesn't have yet */
+.orca-maker-picker-unknown[b-7wnh85vfkz] {
+    padding: .2rem .5rem;
+    border: 1px solid #e0c36a;
+    border-radius: 4px;
+    background: #fff8e1;
+    color: #7a5600;
+    font-size: var(--orca-font-size-sm);
+}
+
+.orca-maker-picker-tag[b-7wnh85vfkz] {
+    margin-left: .4rem;
+    color: var(--orca-color-text-muted);
+    font-size: var(--orca-font-size-sm);
+}
+
+/* Empty list: the way to add one */
+.orca-maker-picker-empty[b-7wnh85vfkz] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+    padding: .5rem;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-maker-picker-link[b-7wnh85vfkz] {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--orca-color-primary);
+    font-size: var(--orca-font-size-sm);
+    cursor: pointer;
+}
+
+    .orca-maker-picker-link:hover[b-7wnh85vfkz] {
+        text-decoration: underline;
+    }
 /* _content/Orca.UI/ProductCatalog/ManufacturerSummary.razor.rz.scp.css */
 .orca-manufacturers[b-m2banbwkvi] {
     padding: 1.5rem 2rem;
@@ -14005,6 +14267,24 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     font-size: var(--orca-font-size-sm);
     color: var(--orca-color-text-muted);
     overflow-wrap: anywhere;
+}
+
+/* Save found a manufacturer the catalog does not have */
+.orca-save-template-unknown[b-sx1tg5p0zk] {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    padding: .5rem .6rem;
+    border: 1px solid #e0c36a;
+    border-radius: 4px;
+    background: #fff8e1;
+    color: #7a5600;
+}
+
+.orca-save-template-unknown-buttons[b-sx1tg5p0zk] {
+    display: flex;
+    justify-content: flex-end;
+    gap: .4rem;
 }
 /* _content/Orca.UI/ProductCatalog/TemplateCompareView.razor.rz.scp.css */
 .orca-compare[b-aaerhxngay] {
