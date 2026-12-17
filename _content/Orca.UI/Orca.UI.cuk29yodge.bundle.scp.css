@@ -1105,6 +1105,28 @@
     align-items: center;
     min-height: 30px;
 }
+
+/* CAN ID: read-only value with an Overridden tag beside it, and where the override came from under it */
+.orca-command-canid[b-8vuls4r4j3] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.orca-command-canid-overridden[b-8vuls4r4j3] {
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--orca-color-warning-bg, #fff4ce);
+    color: var(--orca-color-warning-text, #8a5a00);
+    font-size: var(--orca-font-size-sm);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.orca-command-canid-note[b-8vuls4r4j3] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
 /* _content/Orca.UI/CAN/CanCommandSummary.razor.rz.scp.css */
 .orca-command-transmitting[b-8jsywdmkwu] {
     color: var(--orca-color-success);
@@ -1145,6 +1167,12 @@
 
 [b-8jsywdmkwu] .e-row.orca-command-out-of-sync td {
     background-color: #fdeceb;
+}
+
+/* CAN ID Override with nothing moving the CAN ID */
+.orca-command-override-none[b-8jsywdmkwu] {
+    color: var(--orca-color-text-muted);
+    font-style: italic;
 }
 /* _content/Orca.UI/CAN/CanConnectBar.razor.rz.scp.css */
 .orca-can-connect-bar[b-qadlxnwg6f] {
@@ -1507,6 +1535,12 @@
 /* CAN ID Override: label on top; the switch and (when on) the value side by side under it */
 .orca-canid-override .orca-node-input-row[b-426h8ws3eb] {
     min-height: 30px;
+}
+
+/* A Relative message's CAN ID: where it comes from, under the read-only value */
+.orca-canid-relative-note[b-426h8ws3eb] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
 }
 /* _content/Orca.UI/CAN/CanMessageLinkTxSummary.razor.rz.scp.css */
 /* A Tx link whose message doesn't exist (or is a duplicate): red, with the problem on hover */
@@ -2455,16 +2489,22 @@
     color: var(--orca-color-text);
 }
 /* _content/Orca.UI/CAN/CanTrace.razor.rz.scp.css */
+/* Framed like a grid, so the toolbar above closes onto it */
 .orca-can-trace[b-0jqptzsbo9] {
     overflow: auto;
     height: calc(100vh - 220px);
+    border: 1px solid var(--orca-color-border);
 }
 
-/* Only as wide as the data, so Count and Rate stay next to it */
+/* Fills the frame; Data takes the spare width, so Count and Hz line up on the right edge */
 .orca-can-trace-table[b-0jqptzsbo9] {
     border-collapse: collapse;
-    width: auto;
+    width: 100%;
 }
+
+    .orca-can-trace-table th.orca-can-trace-data[b-0jqptzsbo9] {
+        width: 100%;
+    }
 
     .orca-can-trace-table th[b-0jqptzsbo9] {
         position: sticky;
@@ -2548,6 +2588,7 @@
 }
 
     .orca-can-trace-toolbar .orca-can-trace-summary[b-0jqptzsbo9] {
+        margin-left: auto;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -2569,6 +2610,10 @@
 .orca-can-trace-empty[b-0jqptzsbo9] {
     color: var(--orca-color-text-muted);
     margin: 0 8px;
+}
+
+.orca-can-trace-empty[b-0jqptzsbo9] {
+    margin: 8px;
 }
 
 /* Our own sent frame, echoed back by the adapter */
@@ -3737,6 +3782,27 @@
     padding-top: .75rem;
 }
 
+/* Bus on top, Against the Project below */
+.orca-evo-panel[b-t7jd9miaqj] {
+    padding: .75rem;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 6px;
+}
+
+    .orca-evo-panel + .orca-evo-panel[b-t7jd9miaqj] {
+        margin-top: .75rem;
+    }
+
+.orca-evo-panel-title[b-t7jd9miaqj] {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.orca-evo-panel-note[b-t7jd9miaqj] {
+    color: var(--orca-color-text-muted);
+    margin: .15rem 0 .75rem;
+}
+
 .orca-evo-tiles[b-t7jd9miaqj] {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -3864,6 +3930,163 @@
     border-radius: var(--orca-border-radius);
     text-align: right;
 }
+/* _content/Orca.UI/CAN/Runtime/CanHealth.razor.rz.scp.css */
+/* Feature | Without Config | With Config, every row the same columns */
+.orca-can-health[b-xzlfw3g5l4] {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    align-items: stretch;
+}
+
+.orca-can-health-col[b-xzlfw3g5l4] {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 0 2px 2px;
+}
+
+    .orca-can-health-col .orca-outline-btn[b-xzlfw3g5l4] {
+        margin-left: auto;
+    }
+
+.orca-can-health-feature[b-xzlfw3g5l4] {
+    font-weight: 600;
+    padding-top: 10px;
+}
+
+.orca-can-health-card[b-xzlfw3g5l4] {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 6px;
+    background: var(--orca-color-surface);
+}
+
+.orca-can-health-label[b-xzlfw3g5l4] {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-can-health-chips[b-xzlfw3g5l4] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+}
+
+.orca-can-health-muted[b-xzlfw3g5l4] {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-can-health-warn[b-xzlfw3g5l4] {
+    color: var(--orca-health-warning);
+    font-weight: 600;
+}
+
+.orca-can-health-big[b-xzlfw3g5l4] {
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.orca-mono[b-xzlfw3g5l4] {
+    font-family: Consolas, "Courier New", monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* A byte that has changed */
+.orca-can-health-hot[b-xzlfw3g5l4] {
+    background: var(--orca-color-warning-bg);
+    color: var(--orca-color-text);
+}
+
+.orca-mono span + span[b-xzlfw3g5l4] {
+    margin-left: .5ch;
+}
+
+/* Goes to the tab with the full view */
+.orca-can-health-link[b-xzlfw3g5l4] {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: var(--orca-color-primary);
+    cursor: pointer;
+}
+
+    .orca-can-health-link:hover[b-xzlfw3g5l4] {
+        text-decoration: underline;
+    }
+
+/* Narrow window: the feature name above its two cards */
+@media (max-width: 900px) {
+    .orca-can-health[b-xzlfw3g5l4] {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .orca-can-health > span:first-child[b-xzlfw3g5l4],
+    .orca-can-health-feature[b-xzlfw3g5l4] {
+        grid-column: 1 / -1;
+        padding-top: 4px;
+    }
+}
+/* _content/Orca.UI/CAN/Runtime/CanTrafficStatus.razor.rz.scp.css */
+.orca-traffic[b-3tsq2uibhp] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 10px;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: 12px;
+    white-space: nowrap;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-traffic-dot[b-3tsq2uibhp] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orca-color-faded);
+}
+
+.orca-traffic-live .orca-traffic-dot[b-3tsq2uibhp],
+.orca-traffic-back .orca-traffic-dot[b-3tsq2uibhp] {
+    background: var(--orca-color-success);
+}
+
+.orca-traffic-back[b-3tsq2uibhp] {
+    border-color: var(--orca-color-success);
+    color: var(--orca-color-text);
+    font-weight: 600;
+}
+
+/* Filled so it's seen from across the garage */
+.orca-traffic-quiet[b-3tsq2uibhp] {
+    border-color: var(--orca-color-error-text);
+    background: var(--orca-color-error-text);
+    color: var(--orca-color-text-on-primary);
+    font-weight: 600;
+}
+
+    .orca-traffic-quiet .orca-traffic-dot[b-3tsq2uibhp] {
+        background: var(--orca-color-text-on-primary);
+        animation: orca-traffic-blink-b-3tsq2uibhp 1s step-end infinite;
+    }
+
+@keyframes orca-traffic-blink-b-3tsq2uibhp {
+    50% {
+        opacity: 0;
+    }
+}
 /* _content/Orca.UI/CAN/SendAndTrace.razor.rz.scp.css */
 /* Not connected yet, only the connect controls in the middle of the page */
 .orca-send-and-trace-start[b-nhmbqfxjmi] {
@@ -3908,6 +4131,14 @@
         font-weight: 600;
     }
 
+.orca-send-and-trace-bar[b-nhmbqfxjmi] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 12px;
+}
+
 .orca-send-and-trace-bar[b-nhmbqfxjmi]  .orca-can-connect-bar {
     justify-content: flex-end;
 }
@@ -3925,9 +4156,8 @@
     min-width: 0;
 }
 
+/* The trace has its own frame, so no divider line here */
 .orca-send-and-trace-trace[b-nhmbqfxjmi] {
-    border-left: 1px solid var(--orca-color-border);
-    padding-left: 12px;
     min-width: 0;
 }
 
@@ -3939,11 +4169,6 @@
 
     .orca-send-and-trace-send[b-nhmbqfxjmi] {
         height: auto;
-    }
-
-    .orca-send-and-trace-trace[b-nhmbqfxjmi] {
-        border-left: none;
-        padding-left: 0;
     }
 }
 
@@ -4061,6 +4286,39 @@
 /* Kept while the adapter reconnects, then it carries on */
 .orca-send-paused[b-ez5e2q7mvo] {
     margin-left: 6px;
+    color: var(--orca-color-warning);
+}
+
+/* Same look as the calculators' copy button, just beside the payload */
+.orca-send-copy[b-ez5e2q7mvo] {
+    width: 1.75rem;
+    height: 1.75rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--orca-border-radius);
+    background: color-mix(in srgb, var(--orca-color-primary) 20%, var(--orca-color-bg));
+    color: var(--orca-color-primary-dark);
+    cursor: pointer;
+}
+
+/* The grid display above would otherwise override the hidden attribute */
+.orca-send-copy[hidden][b-ez5e2q7mvo] {
+    display: none;
+}
+
+.orca-send-copy:hover[b-ez5e2q7mvo] {
+    background: color-mix(in srgb, var(--orca-color-primary) 35%, var(--orca-color-bg));
+}
+
+.orca-send-copy span[b-ez5e2q7mvo] {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* After a pasted payload: what couldn't be changed */
+.orca-send-note[b-ez5e2q7mvo] {
     color: var(--orca-color-warning);
 }
 /* _content/Orca.UI/CAN/SendRawFrames.razor.rz.scp.css */
@@ -7999,6 +8257,54 @@
     font-size: var(--orca-font-size);
     font-weight: 600;
 }
+/* _content/Orca.UI/Identifiers/IdentifierUsedByWindow.razor.rz.scp.css */
+/* The hint on top, the grid filling the rest of the window */
+.orca-used-by-window[b-5io70irjxo] {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: .4rem;
+}
+
+    .orca-used-by-window[b-5io70irjxo]  .e-grid {
+        flex: 1;
+        min-height: 0;
+    }
+
+.orca-used-by-hint[b-5io70irjxo] {
+    margin: 0;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+/* _content/Orca.UI/Identifiers/RenameIdentifierDialog.razor.rz.scp.css */
+.orca-rename-identifier-question[b-7kp195bqil] {
+    margin: 0 0 .25rem;
+}
+
+/* The old and new identifiers, as typed */
+.orca-rename-identifier-value[b-7kp195bqil] {
+    font-family: var(--orca-font-mono, Consolas, monospace);
+    font-weight: 600;
+}
+
+.orca-rename-identifier-count[b-7kp195bqil] {
+    margin: 0 0 .6rem;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-rename-identifier-errors[b-7kp195bqil] {
+    margin: .25rem 0 0;
+    padding-left: 1.25rem;
+    color: var(--orca-color-danger, #b00020);
+}
+
+/* Cancel and Rename on the right */
+.orca-rename-identifier-footer[b-7kp195bqil] {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+}
 /* _content/Orca.UI/ImportGrid.razor.rz.scp.css */
 /* CSS for ImportGrid component */
 /* _content/Orca.UI/Issues/IssueCrashPanel.razor.rz.scp.css */
@@ -9313,6 +9619,22 @@
     }
 }
 
+/* The ring that follows the pointer while a cavity is dragged: steady, not pulsing, so it's easy to aim with */
+.orca-geometry-drag-ring[b-lgxzmdhep3] {
+    animation: none;
+}
+
+/* Its drop-target tip ("→ 12"): dark bold text with a white halo, so it reads over cavities and the housing */
+.orca-geometry-drag-tip text[b-lgxzmdhep3] {
+    fill: #1f2937;
+    font-weight: 700;
+    dominant-baseline: middle;
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 0.35px;
+    stroke-linejoin: round;
+}
+
 /* Animate's trail: each segment draws itself from start to end over one step (pathLength="1" makes the dash the whole line) */
 .orca-geometry-trail[b-lgxzmdhep3] {
     pointer-events: none;
@@ -9725,6 +10047,185 @@
 .orca-connector-part-info-missing[b-pq208q3kjw] {
     font-style: italic;
 }
+/* _content/Orca.UI/Looms/Connectors/ConnectorPartsBuilder.razor.rz.scp.css */
+/* The three big buttons: stacked on a narrow screen, side by side when there's room */
+.orca-deutsch-home[b-3y3nr51vqs] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.orca-deutsch-big[b-3y3nr51vqs] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 9rem;
+    padding: 1.25rem;
+    border: none;
+    border-radius: 14px;
+    background: var(--big-color);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.08s, box-shadow 0.08s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+    .orca-deutsch-big:hover[b-3y3nr51vqs] {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .orca-deutsch-big:active[b-3y3nr51vqs] {
+        transform: scale(0.98);
+    }
+
+    .orca-deutsch-big:focus-visible[b-3y3nr51vqs] {
+        outline: 3px solid var(--orca-color-primary, #0d6efd);
+        outline-offset: 2px;
+    }
+
+.orca-deutsch-big-title[b-3y3nr51vqs] {
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.orca-deutsch-big-summary[b-3y3nr51vqs] {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* In a view: Back and the view's name, in its color */
+.orca-deutsch-bar[b-3y3nr51vqs] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.75rem 0.35rem 0.25rem;
+    border-radius: 10px;
+    background: var(--big-color);
+    color: #fff;
+}
+
+.orca-deutsch-back[b-3y3nr51vqs] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+    .orca-deutsch-back:hover[b-3y3nr51vqs],
+    .orca-deutsch-back:active[b-3y3nr51vqs] {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .orca-deutsch-back svg[b-3y3nr51vqs] {
+        width: 20px;
+        height: 20px;
+    }
+
+.orca-deutsch-bar-title[b-3y3nr51vqs] {
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.orca-deutsch-todo[b-3y3nr51vqs] {
+    padding: 3rem 0;
+    text-align: center;
+    font-size: 1.1rem;
+    opacity: 0.7;
+}
+
+/* AS Series' part number in the title bar: "(AS024-35SN)" right after the title, then the copy icon, all on one line;
+   a long number is cut short with an ellipsis (hover shows it) rather than wrapping */
+.orca-deutsch-bar[b-3y3nr51vqs] {
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.orca-deutsch-bar-title[b-3y3nr51vqs] {
+    flex: 0 0 auto;
+}
+
+.orca-deutsch-bar-number[b-3y3nr51vqs] {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--orca-font-content, monospace);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.orca-deutsch-bar-copy[b-3y3nr51vqs] {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-left: -0.25rem;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+    .orca-deutsch-bar-copy:hover[b-3y3nr51vqs],
+    .orca-deutsch-bar-copy:active[b-3y3nr51vqs] {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+/* Decode a part number: under the three buttons, the box and its button on one line */
+.orca-deutsch-decode[b-3y3nr51vqs] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 32rem;
+    margin-top: 1.25rem;
+}
+
+.orca-deutsch-decode-label[b-3y3nr51vqs] {
+    font-weight: 500;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-deutsch-decode-row[b-3y3nr51vqs] {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.orca-deutsch-decode-row input[b-3y3nr51vqs] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* _content/Orca.UI/Looms/Connectors/ConnectorPartsBuilderDialog.razor.rz.scp.css */
+.orca-deutsch-builder-footer[b-ytek2d1kr2] {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Room inside the phone's screen */
+.orca-deutsch-device-pad[b-ytek2d1kr2] {
+    padding: 12px;
+}
 /* _content/Orca.UI/Looms/Connectors/ConnectorPinningAssistant.razor.rz.scp.css */
 /* The page: the header, then the diagram and sequence filling the rest of the window's height. Exactly the room the main
    layout leaves (window, less the nav bar, the action bar and the content's top and bottom padding), so the page itself
@@ -10008,6 +10509,122 @@
     margin-right: auto;
     opacity: 0.75;
 }
+/* _content/Orca.UI/Looms/Connectors/ConnectorPinout.razor.rz.scp.css */
+/* Pinout: the view into the connector on the left, the grids on the right; both fit the window so neither scrolls the
+   other out of view. Stacked when narrow */
+.orca-geometry[b-crspb9ixnl] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .orca-geometry[b-crspb9ixnl] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Right side: heading, filter, the cavities grid taking what's left, then Unassigned at a fixed height.
+   Each grid sits in an absolute box of definite size so its Height="100%" resolves */
+.orca-geometry-links[b-crspb9ixnl] {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 230px);
+    min-height: 24rem;
+}
+
+.orca-geometry-search[b-crspb9ixnl] {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.orca-geometry-grid-host[b-crspb9ixnl] {
+    position: relative;
+    min-height: 0;
+}
+
+.orca-geometry-grid-main[b-crspb9ixnl] {
+    flex: 1 1 auto;
+}
+
+.orca-geometry-grid-unassigned[b-crspb9ixnl] {
+    flex: 0 0 11rem;
+}
+
+.orca-geometry-grid-fill[b-crspb9ixnl] {
+    position: absolute;
+    inset: 0;
+}
+
+.orca-geometry-subheading[b-crspb9ixnl] {
+    margin-top: 0.75rem;
+}
+
+/* Status: a small circle, gray when the cavity is linked, white when not */
+.orca-geometry-status[b-crspb9ixnl] {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid #6b7280;
+    background: #fff;
+    vertical-align: middle;
+}
+
+    .orca-geometry-status.linked[b-crspb9ixnl] {
+        background: #9ca3af;
+    }
+
+/* Cavities grid: the cells lose their padding and the content box takes it, so the whole row drags and takes drops */
+.orca-geometry-links[b-crspb9ixnl]  .orca-geometry-cavity-grid .e-rowcell {
+    padding: 0;
+}
+
+.orca-geometry-cell[b-crspb9ixnl] {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 8px;
+    height: 100%;
+}
+
+    .orca-geometry-cell.draggable[b-crspb9ixnl] {
+        cursor: grab;
+    }
+
+    /* The row being dragged: accent tint and a bar on its first cell */
+    .orca-geometry-cell.drag-source[b-crspb9ixnl] {
+        background: color-mix(in srgb, var(--color-sf-primary, #0d6efd) 22%, transparent);
+        font-weight: 600;
+        cursor: grabbing;
+    }
+
+    /* The row it would land on */
+    .orca-geometry-cell.drop-target[b-crspb9ixnl] {
+        background: color-mix(in srgb, var(--color-sf-primary, #0d6efd) 10%, transparent);
+        box-shadow: inset 0 2px 0 var(--color-sf-primary, #0d6efd), inset 0 -2px 0 var(--color-sf-primary, #0d6efd);
+    }
+
+.orca-geometry-links[b-crspb9ixnl]  .orca-geometry-cavity-grid .e-rowcell:first-child .orca-geometry-cell.drag-source {
+    box-shadow: inset 4px 0 0 var(--color-sf-primary, #0d6efd);
+}
+
+/* Text alignment inside the centered columns */
+.orca-geometry-links[b-crspb9ixnl]  .orca-geometry-cavity-grid .e-rowcell.e-centeralign .orca-geometry-cell,
+.orca-geometry-links[b-crspb9ixnl]  .orca-geometry-cavity-grid .e-rowcell[style*="center"] .orca-geometry-cell {
+    justify-content: center;
+}
+
+.orca-geometry-empty[b-crspb9ixnl] {
+    margin-top: 0.75rem;
+    opacity: 0.7;
+}
+
+/* Without the grids: the drawing takes the whole width */
+.orca-geometry.orca-geometry-drawing-only[b-crspb9ixnl] {
+    grid-template-columns: minmax(0, 1fr);
+}
 /* _content/Orca.UI/Looms/Connectors/ConnectorTemplateDetail.razor.rz.scp.css */
 /* Room between the tab headers and each tab's content */
 .orca-connector-template-tab[b-3l55bofaq0] {
@@ -10018,300 +10635,10 @@
 .orca-connector-template-subheading[b-3l55bofaq0] {
     margin-top: 1.5rem;
 }
-
-/* Pinout: the view into the connector on the left, the grids on the right; both fit the window so neither scrolls the
-   other out of view. Stacked when narrow */
-.orca-geometry[b-3l55bofaq0] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
-    gap: 1.5rem;
-    align-items: start;
-}
-
-@media (max-width: 900px) {
-    .orca-geometry[b-3l55bofaq0] {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-/* Right side: heading, filter, the cavities grid taking what's left, then Unassigned at a fixed height.
-   Each grid sits in an absolute box of definite size so its Height="100%" resolves */
-.orca-geometry-links[b-3l55bofaq0] {
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - 230px);
-    min-height: 24rem;
-}
-
-.orca-geometry-search[b-3l55bofaq0] {
-    width: 100%;
-    margin-bottom: 0.5rem;
-}
-
-.orca-geometry-grid-host[b-3l55bofaq0] {
-    position: relative;
-    min-height: 0;
-}
-
-.orca-geometry-grid-main[b-3l55bofaq0] {
-    flex: 1 1 auto;
-}
-
-.orca-geometry-grid-unassigned[b-3l55bofaq0] {
-    flex: 0 0 11rem;
-}
-
-.orca-geometry-grid-fill[b-3l55bofaq0] {
-    position: absolute;
-    inset: 0;
-}
-
-.orca-geometry-subheading[b-3l55bofaq0] {
-    margin-top: 0.75rem;
-}
-
-/* Status: a small circle, gray when the cavity is linked, white when not */
-.orca-geometry-status[b-3l55bofaq0] {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 1px solid #6b7280;
-    background: #fff;
-    vertical-align: middle;
-}
-
-    .orca-geometry-status.linked[b-3l55bofaq0] {
-        background: #9ca3af;
-    }
-
-/* Cavities grid: the cells lose their padding and the content box takes it, so the whole row drags and takes drops */
-.orca-geometry-links[b-3l55bofaq0]  .orca-geometry-cavity-grid .e-rowcell {
-    padding: 0;
-}
-
-.orca-geometry-cell[b-3l55bofaq0] {
-    display: flex;
-    align-items: center;
-    min-height: 32px;
-    padding: 0 8px;
-    height: 100%;
-}
-
-    .orca-geometry-cell.draggable[b-3l55bofaq0] {
-        cursor: grab;
-    }
-
-    /* The row being dragged: accent tint and a bar on its first cell */
-    .orca-geometry-cell.drag-source[b-3l55bofaq0] {
-        background: color-mix(in srgb, var(--color-sf-primary, #0d6efd) 22%, transparent);
-        font-weight: 600;
-        cursor: grabbing;
-    }
-
-    /* The row it would land on */
-    .orca-geometry-cell.drop-target[b-3l55bofaq0] {
-        background: color-mix(in srgb, var(--color-sf-primary, #0d6efd) 10%, transparent);
-        box-shadow: inset 0 2px 0 var(--color-sf-primary, #0d6efd), inset 0 -2px 0 var(--color-sf-primary, #0d6efd);
-    }
-
-.orca-geometry-links[b-3l55bofaq0]  .orca-geometry-cavity-grid .e-rowcell:first-child .orca-geometry-cell.drag-source {
-    box-shadow: inset 4px 0 0 var(--color-sf-primary, #0d6efd);
-}
-
-/* Text alignment inside the centered columns */
-.orca-geometry-links[b-3l55bofaq0]  .orca-geometry-cavity-grid .e-rowcell.e-centeralign .orca-geometry-cell,
-.orca-geometry-links[b-3l55bofaq0]  .orca-geometry-cavity-grid .e-rowcell[style*="center"] .orca-geometry-cell {
-    justify-content: center;
-}
-
-.orca-geometry-empty[b-3l55bofaq0] {
-    margin-top: 0.75rem;
-    opacity: 0.7;
-}
 /* _content/Orca.UI/Looms/Connectors/ConnectorTemplateSummary.razor.rz.scp.css */
 /* Used By: the connectors wrap inside the cell */
 .orca-connector-template-used-by[b-6vpzenlcvf] {
     white-space: normal;
-}
-/* _content/Orca.UI/Looms/Connectors/DeutschPartBuilder.razor.rz.scp.css */
-/* The three big buttons: stacked on a narrow screen, side by side when there's room */
-.orca-deutsch-home[b-e5l4urusds] {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 1rem;
-    padding: 0.5rem 0;
-}
-
-.orca-deutsch-big[b-e5l4urusds] {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.35rem;
-    min-height: 9rem;
-    padding: 1.25rem;
-    border: none;
-    border-radius: 14px;
-    background: var(--big-color);
-    color: #fff;
-    text-align: left;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    transition: transform 0.08s, box-shadow 0.08s;
-    -webkit-tap-highlight-color: transparent;
-}
-
-    .orca-deutsch-big:hover[b-e5l4urusds] {
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-    }
-
-    .orca-deutsch-big:active[b-e5l4urusds] {
-        transform: scale(0.98);
-    }
-
-    .orca-deutsch-big:focus-visible[b-e5l4urusds] {
-        outline: 3px solid var(--orca-color-primary, #0d6efd);
-        outline-offset: 2px;
-    }
-
-.orca-deutsch-big-title[b-e5l4urusds] {
-    font-family: var(--orca-font-content, monospace);
-    font-size: 1.6rem;
-    font-weight: 800;
-}
-
-.orca-deutsch-big-summary[b-e5l4urusds] {
-    font-size: 0.95rem;
-    opacity: 0.9;
-}
-
-/* In a view: Back and the view's name, in its color */
-.orca-deutsch-bar[b-e5l4urusds] {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-    padding: 0.35rem 0.75rem 0.35rem 0.25rem;
-    border-radius: 10px;
-    background: var(--big-color);
-    color: #fff;
-}
-
-.orca-deutsch-back[b-e5l4urusds] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    width: 40px;
-    min-height: 40px;
-    padding: 0;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: inherit;
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-    .orca-deutsch-back:hover[b-e5l4urusds],
-    .orca-deutsch-back:active[b-e5l4urusds] {
-        background: rgba(255, 255, 255, 0.2);
-    }
-
-    .orca-deutsch-back svg[b-e5l4urusds] {
-        width: 20px;
-        height: 20px;
-    }
-
-.orca-deutsch-bar-title[b-e5l4urusds] {
-    font-family: var(--orca-font-content, monospace);
-    font-size: 1.15rem;
-    font-weight: 800;
-}
-
-.orca-deutsch-todo[b-e5l4urusds] {
-    padding: 3rem 0;
-    text-align: center;
-    font-size: 1.1rem;
-    opacity: 0.7;
-}
-
-/* AS Series' part number in the title bar: "(AS024-35SN)" right after the title, then the copy icon, all on one line;
-   a long number is cut short with an ellipsis (hover shows it) rather than wrapping */
-.orca-deutsch-bar[b-e5l4urusds] {
-    flex-wrap: nowrap;
-    min-width: 0;
-}
-
-.orca-deutsch-bar-title[b-e5l4urusds] {
-    flex: 0 0 auto;
-}
-
-.orca-deutsch-bar-number[b-e5l4urusds] {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-family: var(--orca-font-content, monospace);
-    font-size: 1.15rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-}
-
-.orca-deutsch-bar-copy[b-e5l4urusds] {
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    margin-left: -0.25rem;
-    padding: 0;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-}
-
-    .orca-deutsch-bar-copy:hover[b-e5l4urusds],
-    .orca-deutsch-bar-copy:active[b-e5l4urusds] {
-        background: rgba(255, 255, 255, 0.2);
-    }
-
-/* Decode a part number: under the three buttons, the box and its button on one line */
-.orca-deutsch-decode[b-e5l4urusds] {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    max-width: 32rem;
-    margin-top: 1.25rem;
-}
-
-.orca-deutsch-decode-label[b-e5l4urusds] {
-    font-weight: 500;
-    font-size: var(--orca-font-size-sm);
-    color: var(--orca-color-text-muted);
-}
-
-.orca-deutsch-decode-row[b-e5l4urusds] {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.orca-deutsch-decode-row input[b-e5l4urusds] {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-/* _content/Orca.UI/Looms/Connectors/DeutschPartBuilderDialog.razor.rz.scp.css */
-.orca-deutsch-builder-footer[b-zyfvu6h1uv] {
-    display: flex;
-    justify-content: flex-end;
-}
-
-/* Room inside the phone's screen */
-.orca-deutsch-device-pad[b-zyfvu6h1uv] {
-    padding: 12px;
 }
 /* _content/Orca.UI/Looms/Connectors/PartNumberBuilder.razor.rz.scp.css */
 /* The built number, large, above the chart */
@@ -10781,6 +11108,17 @@
     opacity: 0.6;
     font-style: italic;
 }
+
+/* Equivalents tab: a part number that opens its builder, as a link */
+.orca-link-btn[b-7ve2hmv3mf] {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--bs-link-color, #0d6efd);
+    text-decoration: underline;
+    cursor: pointer;
+}
 /* _content/Orca.UI/Looms/Connectors/PartNumberBuilderDialog.razor.rz.scp.css */
 .orca-part-builder-footer[b-s91qzm02uy] {
     display: flex;
@@ -11024,6 +11362,16 @@
     font-size: 1rem;
     font-weight: 600;
     color: var(--orca-color-text);
+}
+
+/* Room between the tab headers and each tab's content */
+.orca-interconnect-tab[b-p2l8czirdy] {
+    padding-top: 1rem;
+}
+
+.orca-interconnect-pinout-empty[b-p2l8czirdy] {
+    margin-top: .75rem;
+    color: var(--orca-color-text-muted);
 }
 /* _content/Orca.UI/Looms/InterconnectSummary.razor.rz.scp.css */
 /* A loom dropdown with its error "!" beside it */
@@ -12142,7 +12490,7 @@
     font-weight: 700;
 }
 
-/* The chart, as in the DEUTSCH Part Builder: descriptor column, then a column per band. Each row's line runs across at
+/* The chart, as in the Connector Parts Builder: descriptor column, then a column per band. Each row's line runs across at
    the row's middle and turns up to its chip */
 .orca-ident-chart[b-8u7e7qpkis] {
     display: grid;
@@ -16016,7 +16364,7 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
         min-width: 0;
     }
 
-/* The chart, as in the DEUTSCH Part Builder and Wire IDENT: descriptor column, then a column per band */
+/* The chart, as in the Connector Parts Builder and Wire IDENT: descriptor column, then a column per band */
 .orca-resistor-chart[b-10qsk7aa0d] {
     display: grid;
     column-gap: 0;
