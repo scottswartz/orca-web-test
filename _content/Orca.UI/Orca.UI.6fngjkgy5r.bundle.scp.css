@@ -14080,7 +14080,8 @@ td[b-lapx70kw24] {
     pointer-events: none;
 }
 
-    .orca-geometry-trail line[b-lgxzmdhep3] {
+    .orca-geometry-trail path[b-lgxzmdhep3] {
+        fill: none;
         stroke: var(--color-sf-warning, #f59e0b);
         stroke-width: 0.18;
         stroke-linecap: round;
@@ -14096,7 +14097,7 @@ td[b-lapx70kw24] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .orca-geometry-trail line[b-lgxzmdhep3] {
+    .orca-geometry-trail path[b-lgxzmdhep3] {
         animation: none;
         stroke-dashoffset: 0;
     }
