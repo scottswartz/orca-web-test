@@ -159,6 +159,11 @@
     --radius: var(--orca-border-radius);
 }
 
+/* The lines in menus: their own color, --muted, can't be seen on a white menu */
+[role=menu] [role=separator] {
+    background-color: var(--border);
+}
+
 .orca-dock {
     font-family: var(--orca-font-nav);
 }

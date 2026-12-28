@@ -158,6 +158,12 @@ table.orca-grid-header-style > thead > tr > th {
     padding-left: 18px; /* always reserved, so the row's text doesn't jump when the box appears */
 }
 
+/* A frozen first column (FrozenColumns, Freeze): Syncfusion pins its cells with position: sticky, which the rule above
+   would undo, so the rows scrolled while the header stayed. Sticky still anchors the box below */
+.e-grid .e-row td.e-rowcell.e-leftfreeze:first-child {
+    position: sticky;
+}
+
     .e-grid .e-row td.e-rowcell:first-child::before {
         /* Empty box */
         --orca-row-select-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'><rect x='1.25' y='1.25' width='11.5' height='11.5' rx='3' fill='none' stroke='black' stroke-width='1.25'/></svg>");
@@ -944,6 +950,15 @@ textarea.orca-node-input {
         color: #fff;
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
     }
+
+/* Joins OrcaIconToggle buttons into one box (bold and italic, the alignments) */
+.orca-icon-toggles {
+    display: inline-flex;
+    align-self: flex-start;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: var(--orca-border-radius);
+    background: #fff;
+}
 
 /* Filter/search box docked to the right end of an orca-grid-toolbar. */
 .orca-grid-toolbar-search {

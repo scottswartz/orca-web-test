@@ -36,6 +36,11 @@ export function disposeDock(dockId) {
     docks.delete(dockId);
 }
 
+// Orca: for a panel that opens at the width its content needs (OrcaDockPanel.FitWidth); 0 when there's no such dock
+export function getDockWidth(dockId) {
+    return docks.get(dockId)?.rootEl.getBoundingClientRect().width ?? 0;
+}
+
 // Orca: right of the element, or left when there's no room
 export function getFloatSpotBeside(dockId, selector, width, gap) {
     const dock = docks.get(dockId);
