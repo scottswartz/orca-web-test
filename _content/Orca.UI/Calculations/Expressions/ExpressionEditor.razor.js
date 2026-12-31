@@ -39,7 +39,7 @@ function loadMonaco(functions) {
 }
 
 const KINDS = {
-    Function: 'Function', CanChannel: 'Field', Expression: 'Value', Counter: 'Value', Toggle: 'Value', Timer: 'Value', GaugeStatus: 'Value', AggregateFunction: 'Value', Table: 'Value', Setting: 'Value', Constant: 'Constant',
+    Function: 'Function', CanChannel: 'Field', Expression: 'Value', Counter: 'Value', Toggle: 'Value', OnOffState: 'Value', BuiltInChannel: 'Value', Timer: 'Value', GaugeStatus: 'Value', AggregateFunction: 'Value', Table: 'Value', Setting: 'Value', Constant: 'Constant',
     Enum: 'Enum', EnumEntry: 'EnumMember', Keyword: 'Keyword', Unit: 'Unit'
 };
 
@@ -59,6 +59,7 @@ function register(monaco, functions) {
                 [/\s+/, 'white'],
                 [/0[xX][0-9a-fA-F]+/, 'number.hex'],
                 [/(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?/, 'number'],
+                [/(\.)(true|false)\b/, ['delimiter', 'identifier']],
                 [/(true|false)\b/, 'keyword'],
                 [/[A-Za-z_]\w*(?=\s*\()/, { cases: { '@functions': 'predefined', '@default': 'identifier' } }],
                 [/[A-Za-z_]\w*/, 'identifier'],
@@ -131,8 +132,8 @@ function register(monaco, functions) {
 }
 
 // Makes an editor in host; null if Monaco can't be loaded (the component falls back to a text box)
-// compact: a one-line cell (the If / Else blocks), its line centred in a short box
-export async function create(host, dotnet, text, functions, readOnly, compact) {
+// compact: a one-line cell (the If / Else blocks), its line centred in a short box. singleLine: Enter leaves it
+export async function create(host, dotnet, text, functions, readOnly, compact, singleLine) {
     let monaco;
     try {
         monaco = await loadMonaco(functions);
@@ -154,7 +155,7 @@ export async function create(host, dotnet, text, functions, readOnly, compact) {
         overviewRulerLanes: 0,
         hideCursorInOverviewRuler: true,
         scrollBeyondLastLine: false,
-        wordWrap: 'on',
+        wordWrap: singleLine ? 'off' : 'on',
         automaticLayout: true,
         fixedOverflowWidgets: true,
         fontSize: 14,
@@ -181,6 +182,16 @@ export async function create(host, dotnet, text, functions, readOnly, compact) {
         clearTimeout(entry.timer);
         dotnet.invokeMethodAsync('OnCommitted', model.getValue());
     });
+
+    // Not while Enter picks a suggestion
+    if (singleLine)
+        editor.addAction({
+            id: 'orca-expr-done',
+            label: 'Done',
+            keybindings: [monaco.KeyCode.Enter],
+            precondition: '!suggestWidgetVisible',
+            run: () => document.activeElement?.blur()
+        });
 
     // Go To Definition, in the right-click menu (a right-click puts the cursor on the word) and on F12: .NET opens what the
     // name at the cursor stands for (a CAN channel's receive link, an expression, a constant, a value table)

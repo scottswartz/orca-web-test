@@ -39,24 +39,9 @@ let owner = null;
 // Font files stay in memory for as long as the app runs, shared by every page: by name, { at, length }
 const files = new Map();
 
-// A shape LVGL can't draw, or a picture that's missing or not picked yet
-function drawInstead(g, item) {
-    const { w, h } = item;
+// A picture that's missing or not picked yet
+function drawInstead(g, { w, h }) {
     g.beginPath();
-    if (item.kind === 'Ellipse') {
-        const thick = item.border ? Math.min(item.thick, w, h) : 0;
-        g.ellipse(w / 2, h / 2, Math.max(0, (w - thick) / 2), Math.max(0, (h - thick) / 2), 0, 0, 2 * Math.PI);
-        if (item.fill) {
-            g.fillStyle = item.fill;
-            g.fill();
-        }
-        if (thick) {
-            g.strokeStyle = item.border;
-            g.lineWidth = thick;
-            g.stroke();
-        }
-        return;
-    }
     g.strokeStyle = '#808080';
     g.setLineDash([4, 3]);
     g.strokeRect(0.5, 0.5, w - 1, h - 1);
@@ -208,8 +193,7 @@ export async function openLvgl(getFontFile) {
             case 'Rectangle':
                 return lv.web_rectangle(x, y, w, h, toColor(item.fill), toColor(item.border), item.thick, item.radius);
             case 'Ellipse':
-                // LVGL rounds a box's corners, which is only an ellipse when it's a circle
-                return w === h ? lv.web_rectangle(x, y, w, h, toColor(item.fill), toColor(item.border), item.thick, -1) : createPicture(item, pictures, entry);
+                return lv.web_ellipse(x, y, w, h, toColor(item.fill), toColor(item.border), item.thick);
             case 'Linear Gauge':
                 createScale(item);
                 return lv.web_linear_gauge(x, y, w, h, item.vertical ? 1 : 0, item.reversed ? 1 : 0, item.radius);

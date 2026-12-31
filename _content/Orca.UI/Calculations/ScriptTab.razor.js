@@ -1,6 +1,6 @@
 // Scrolls the Script tab to a line and highlights it for a moment. The tab may still be opening when this is called, so it
 // waits for the line to be drawn (a second at most). Scrolls only the script, not the page. Imported as a module by
-// ExpressionSummary (no script tag needed).
+// ScriptTab (no script tag needed).
 export function revealLine(host, number) {
     let tries = 60;
     const attempt = () => {

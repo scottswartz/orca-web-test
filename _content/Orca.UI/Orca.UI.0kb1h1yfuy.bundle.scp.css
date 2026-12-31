@@ -187,6 +187,55 @@
     margin: 0;
     accent-color: var(--orca-color-primary-dark);
 }
+/* _content/Orca.UI/Calculations/AlarmSummary.razor.rz.scp.css */
+.orca-alarm-toolbar-divider[b-qn2idh8w2k] {
+    align-self: stretch;
+    width: 1px;
+    margin: 4px .35rem;
+    background: var(--orca-color-border);
+}
+/* _content/Orca.UI/Calculations/BuiltInChannelGrid.razor.rz.scp.css */
+/* As the Constants table */
+.orca-grid-heading[b-p8q3prrb2j] {
+    margin: 22px 0 8px;
+}
+
+.orca-builtin-table[b-p8q3prrb2j] {
+    width: 100%;
+    max-width: 1100px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.orca-builtin-table th[b-p8q3prrb2j] {
+    text-align: left;
+    padding: 6px 8px;
+}
+
+.orca-builtin-table td[b-p8q3prrb2j] {
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--orca-color-faded-light, #eee);
+    vertical-align: top;
+}
+
+.orca-builtin-table .orca-builtin-text[b-p8q3prrb2j] {
+    padding: 4px 8px;
+    vertical-align: middle;
+}
+
+.orca-builtin-muted[b-p8q3prrb2j] {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-builtin-input[b-p8q3prrb2j] {
+    width: 100%;
+    min-height: 32px;
+    padding: 3px 6px;
+    font: inherit;
+    border: 1px solid var(--orca-color-border, #d7dde3);
+    border-radius: var(--orca-border-radius, 4px);
+    background: var(--orca-color-bg, #fff);
+}
 /* _content/Orca.UI/Calculations/CalculationsSummary.razor.rz.scp.css */
 /* A chip per count, as on the CAN database statistics and the bill of materials */
 .orca-calc-summary[b-e1sibdigid] {
@@ -239,27 +288,216 @@
     line-height: 1.2;
 }
 
-.orca-calc-device[b-e1sibdigid] {
-    margin-bottom: 14px;
-    max-width: 420px;
+.orca-calc-intro[b-e1sibdigid] {
+    margin: 0 0 14px;
+    color: var(--orca-color-text-muted);
 }
-
-.orca-calc-device-row[b-e1sibdigid] {
-    display: flex;
+/* _content/Orca.UI/Calculations/ChannelTestsButton.razor.rz.scp.css */
+.orca-tests-btn[b-y3rujjh57b] {
+    display: inline-flex;
     align-items: center;
     gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 15px;
+    background: var(--orca-color-primary, #3a83c4);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
 }
 
-.orca-calc-device-row select[b-e1sibdigid] {
-    flex: 1 1 auto;
+.orca-tests-btn:hover[b-y3rujjh57b] {
+    filter: brightness(1.08);
 }
-/* _content/Orca.UI/Calculations/ChannelDropDown.razor.rz.scp.css */
-/* The picked channel (icon and name) in the closed box: centered, and in line with the placeholder */
-.orca-channel-dropdown[b-eg48xn9mkt]  .e-input-value {
+
+.orca-tests-btn[aria-pressed="true"][b-y3rujjh57b] {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .3);
+}
+
+.orca-tests-btn-pass[b-y3rujjh57b] {
+    background: var(--orca-color-success, #107c10);
+}
+
+.orca-tests-btn-fail[b-y3rujjh57b] {
+    background: var(--orca-color-error, #c42b1c);
+}
+
+.orca-tests-badge[b-y3rujjh57b] {
+    padding: 0 7px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .25);
+    font-size: 12px;
+    line-height: 18px;
+}
+/* _content/Orca.UI/Calculations/ChannelTryIt.razor.rz.scp.css */
+.orca-try-heading[b-7t2apx5nm2] {
     display: flex;
     align-items: center;
-    height: 28px;
-    padding-left: 9px;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.orca-try-heading .orca-grid-heading[b-7t2apx5nm2] {
+    margin: 0;
+}
+/* _content/Orca.UI/Calculations/ChannelUnitDialog.razor.rz.scp.css */
+.orca-channel-unit[b-e2zmiy71sw] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 60vh;
+    overflow: auto;
+}
+
+.orca-channel-unit h4[b-e2zmiy71sw] {
+    margin: 8px 0 0;
+    font-size: var(--orca-font-size);
+    font-weight: 600;
+}
+
+.orca-channel-unit h4:first-child[b-e2zmiy71sw] {
+    margin-top: 0;
+}
+
+.orca-channel-unit p[b-e2zmiy71sw] {
+    margin: 0;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-channel-unit-table[b-e2zmiy71sw] {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orca-channel-unit-table td[b-e2zmiy71sw] {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--orca-color-border);
+    vertical-align: top;
+}
+
+.orca-channel-unit-type[b-e2zmiy71sw] {
+    display: block;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-channel-unit-text[b-e2zmiy71sw] {
+    font-family: var(--orca-font-mono, Consolas, monospace);
+    overflow-wrap: anywhere;
+}
+
+.orca-channel-unit-footer[b-e2zmiy71sw] {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+}
+/* _content/Orca.UI/Calculations/ConditionBlocksEditor.razor.rz.scp.css */
+.orca-cond-blocks[b-1zrd39bw6p] {
+    display: flex;
+    flex-direction: column;
+    max-width: 760px;
+}
+
+.orca-cond-block[b-1zrd39bw6p] {
+    padding: 8px 6px 6px 10px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 6px;
+    background: #f3f5f7;
+}
+
+/* AND, the channel, the comparison and value, and the remove button. An expression has the middle two's place */
+.orca-cond-row[b-1zrd39bw6p] {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) minmax(0, 260px) 32px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+/* No channel, or one that isn't there */
+.orca-cond-row-error[b-1zrd39bw6p]  .orca-search-dropdown .e-input-group {
+    border-color: var(--orca-color-error, #c42b1c);
+}
+
+.orca-cond-and[b-1zrd39bw6p],
+.orca-cond-or[b-1zrd39bw6p] {
+    font-size: var(--orca-font-size-sm);
+    font-weight: 700;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-cond-or[b-1zrd39bw6p] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.orca-cond-or[b-1zrd39bw6p]::before,
+.orca-cond-or[b-1zrd39bw6p]::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--orca-color-border);
+}
+
+.orca-cond-expression[b-1zrd39bw6p],
+.orca-cond-expression-open[b-1zrd39bw6p] {
+    grid-column: 2 / 4;
+    min-width: 0;
+    height: 30px;
+    box-sizing: border-box;
+}
+
+.orca-cond-expression[b-1zrd39bw6p] {
+    padding: 3px 10px;
+    border: 1px solid var(--orca-color-faded-medium, #d9dde3);
+    border-radius: 4px;
+    background: var(--orca-color-bg, #fff);
+    color: inherit;
+    text-align: left;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: text;
+}
+
+.orca-cond-expression:hover[b-1zrd39bw6p],
+.orca-cond-expression:focus-visible[b-1zrd39bw6p] {
+    border-color: var(--orca-color-primary, #3a83c4);
+}
+
+.orca-cond-expression.orca-cond-expression-error[b-1zrd39bw6p] {
+    border-color: var(--orca-color-error, #c42b1c);
+}
+
+.orca-cond-expression-open[b-1zrd39bw6p] {
+    overflow: hidden;
+}
+
+.orca-cond-expression-open[b-1zrd39bw6p]  .orca-expr-monaco {
+    box-sizing: border-box;
+}
+
+.orca-cond-placeholder[b-1zrd39bw6p] {
+    color: var(--orca-color-text-muted, #6b7480);
+    font-style: italic;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.orca-cond-buttons[b-1zrd39bw6p] {
+    display: flex;
+    gap: 4px;
+    padding-left: 34px;
+}
+
+.orca-cond-add-block[b-1zrd39bw6p] {
+    align-self: flex-start;
+    margin-top: 8px;
 }
 /* _content/Orca.UI/Calculations/ConditionEditor.razor.rz.scp.css */
 .orca-condition[b-0zvoc8qvch] {
@@ -289,35 +527,42 @@
     border-left-color: #2e9e4f;
 }
 
-.orca-condition-channel[b-0zvoc8qvch],
-.orca-condition-value[b-0zvoc8qvch] {
+.orca-condition-channel[b-0zvoc8qvch] {
     display: flex;
     align-items: center;
     gap: 6px;
     font-size: var(--orca-font-size-sm);
 }
 
-.orca-condition-channel[b-0zvoc8qvch]  .orca-channel-dropdown {
+.orca-condition-channel[b-0zvoc8qvch]  .orca-search-dropdown {
     flex: 1;
     min-width: 0;
 }
 
-.orca-condition-value select:first-child[b-0zvoc8qvch] {
-    flex: none;
-    width: 58px;
-}
-
-.orca-condition-value .orca-node-input:nth-child(2)[b-0zvoc8qvch] {
-    flex: 1;
-    min-width: 0;
-}
-
-.orca-condition-value[b-0zvoc8qvch] {
+.orca-condition-fields[b-0zvoc8qvch] {
     padding-right: 34px;
 }
 
 .orca-condition-add[b-0zvoc8qvch] {
     align-self: flex-start;
+}
+/* _content/Orca.UI/Calculations/ConditionTestFields.razor.rz.scp.css */
+.orca-condition-value[b-n7fyv7l2cu] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: var(--orca-font-size-sm);
+}
+
+.orca-condition-value select:first-child[b-n7fyv7l2cu] {
+    flex: none;
+    width: 58px;
+}
+
+.orca-condition-value .orca-node-input:nth-child(2)[b-n7fyv7l2cu] {
+    flex: 1;
+    min-width: 0;
 }
 /* _content/Orca.UI/Calculations/ConstantSummary.razor.rz.scp.css */
 /* Calculations > Constants */
@@ -418,6 +663,80 @@
     width: 18px;
     height: 18px;
     border-radius: 4px;
+}
+/* _content/Orca.UI/Calculations/EvaluationOrderTab.razor.rz.scp.css */
+.orca-expr-text[b-oinztpq06d] {
+    font-family: var(--orca-font-content);
+    font-size: 12px;
+}
+
+.orca-expr-empty[b-oinztpq06d] {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-expr-tree[b-oinztpq06d] {
+    padding: 8px 4px;
+    overflow: auto;
+    max-height: calc(100vh - 240px);
+}
+
+.orca-expr-level[b-oinztpq06d] {
+    font-weight: 700;
+    margin: 10px 0 4px;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-expr-list[b-oinztpq06d], .orca-expr-uses[b-oinztpq06d] {
+    list-style: none;
+    margin: 0;
+    padding-left: 12px;
+}
+
+.orca-expr-uses[b-oinztpq06d] {
+    padding-left: 44px;
+}
+
+.orca-expr-row[b-oinztpq06d] {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.orca-expr-caret[b-oinztpq06d] {
+    width: 18px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.orca-expr-order[b-oinztpq06d] {
+    min-width: 20px;
+    text-align: right;
+    font-family: var(--orca-font-content);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-expr-arrow[b-oinztpq06d], .orca-expr-kind[b-oinztpq06d] {
+    color: var(--orca-color-faded, #999);
+}
+
+.orca-expr-kind[b-oinztpq06d] {
+    margin-left: 6px;
+    font-size: 12px;
+}
+
+.orca-expr-reason[b-oinztpq06d] {
+    color: var(--orca-color-error-text, #c62828);
+    font-size: 12px;
+}
+
+.orca-expr-line-link[b-oinztpq06d] {
+    flex: none;
+    min-width: 60px;
+    font-size: 12px;
+    color: var(--orca-color-primary-dark);
 }
 /* _content/Orca.UI/Calculations/Expressions/ExpressionBlocksEditor.razor.rz.scp.css */
 .orca-blocks[b-0w1jp22h3d] {
@@ -902,45 +1221,8 @@
     margin-bottom: 0;
 }
 
-/* Stands out from the formula's own buttons: filled, blue with no tests, green when all pass, red when one fails */
-.orca-expr-tests-btn[b-fbbxng0qj9] {
+.orca-expr-toolbar[b-fbbxng0qj9]  .orca-tests-btn {
     margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: 15px;
-    background: var(--orca-color-primary, #3a83c4);
-    color: #fff;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
-}
-
-.orca-expr-tests-btn:hover[b-fbbxng0qj9] {
-    filter: brightness(1.08);
-}
-
-.orca-expr-tests-btn[aria-pressed="true"][b-fbbxng0qj9] {
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .3);
-}
-
-.orca-expr-tests-btn-pass[b-fbbxng0qj9] {
-    background: var(--orca-color-success, #107c10);
-}
-
-.orca-expr-tests-btn-fail[b-fbbxng0qj9] {
-    background: var(--orca-color-error, #c42b1c);
-}
-
-.orca-expr-tests-badge[b-fbbxng0qj9] {
-    padding: 0 7px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, .25);
-    font-size: 12px;
-    line-height: 18px;
 }
 
 /* The tips under the formula: × at their right to hide them */
@@ -1096,144 +1378,6 @@
     color: var(--orca-color-faded, #999);
     cursor: help;
 }
-
-.orca-expr-empty[b-6xeh17ihi6] {
-    color: var(--orca-color-text-muted);
-}
-
-/* Evaluation Order tab */
-.orca-expr-tree[b-6xeh17ihi6] {
-    padding: 8px 4px;
-    overflow: auto;
-    max-height: calc(100vh - 240px);
-}
-
-.orca-expr-level[b-6xeh17ihi6] {
-    font-weight: 700;
-    margin: 10px 0 4px;
-    color: var(--orca-color-text-muted);
-}
-
-.orca-expr-list[b-6xeh17ihi6], .orca-expr-uses[b-6xeh17ihi6] {
-    list-style: none;
-    margin: 0;
-    padding-left: 12px;
-}
-
-.orca-expr-uses[b-6xeh17ihi6] {
-    padding-left: 44px;
-}
-
-.orca-expr-row[b-6xeh17ihi6] {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    padding: 2px 0;
-}
-
-.orca-expr-caret[b-6xeh17ihi6] {
-    width: 18px;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    padding: 0;
-}
-
-.orca-expr-order[b-6xeh17ihi6] {
-    min-width: 20px;
-    text-align: right;
-    font-family: var(--orca-font-content);
-    color: var(--orca-color-text-muted);
-}
-
-.orca-expr-arrow[b-6xeh17ihi6], .orca-expr-kind[b-6xeh17ihi6] {
-    color: var(--orca-color-faded, #999);
-}
-
-.orca-expr-kind[b-6xeh17ihi6] {
-    margin-left: 6px;
-    font-size: 12px;
-}
-
-.orca-expr-reason[b-6xeh17ihi6] {
-    color: var(--orca-color-error-text, #c62828);
-    font-size: 12px;
-}
-
-.orca-expr-line-link[b-6xeh17ihi6] {
-    flex: none;
-    min-width: 60px;
-    font-size: 12px;
-    color: var(--orca-color-primary-dark);
-}
-
-/* Script tab */
-.orca-script-toolbar[b-6xeh17ihi6] {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--orca-color-text-muted);
-}
-
-.orca-script-left-out[b-6xeh17ihi6] {
-    color: var(--orca-color-error-text, #c62828);
-}
-
-.orca-script[b-6xeh17ihi6] {
-    overflow: auto;
-    height: calc(100vh - 290px);
-    border: 1px solid var(--orca-color-border);
-    /* The names line up only in a monospaced font */
-    font-family: 'JetBrains Mono', Consolas, monospace;
-    font-size: 12px;
-    line-height: 20px;
-}
-
-/* As wide as its text, so the highlight reaches the end of a long line */
-.orca-script-line[b-6xeh17ihi6] {
-    display: flex;
-    width: max-content;
-    min-width: 100%;
-}
-
-/* Stays put when long lines scroll sideways, and out of a text selection */
-.orca-script-number[b-6xeh17ihi6] {
-    position: sticky;
-    left: 0;
-    flex: none;
-    width: 48px;
-    padding-right: 10px;
-    margin-right: 10px;
-    box-sizing: border-box;
-    text-align: right;
-    color: var(--orca-color-faded);
-    background: var(--orca-color-surface);
-    border-right: 1px solid var(--orca-color-border);
-    user-select: none;
-}
-
-.orca-script-code[b-6xeh17ihi6] {
-    white-space: pre;
-}
-
-.orca-script-comment[b-6xeh17ihi6] {
-    color: var(--orca-color-faded);
-}
-
-/* Put on by revealLine: the line a link went to */
-.orca-script-line-shown[b-6xeh17ihi6] {
-    animation: orca-script-shown-b-6xeh17ihi6 2s ease-out;
-}
-
-@keyframes orca-script-shown-b-6xeh17ihi6 {
-    from, 40% {
-        background-color: var(--orca-color-warning-bg);
-    }
-
-    to {
-        background-color: transparent;
-    }
-}
 /* _content/Orca.UI/Calculations/Expressions/ExpressionTestPanel.razor.rz.scp.css */
 .orca-expr-test-toolbar[b-oz9clie92f] {
     display: flex;
@@ -1251,9 +1395,31 @@
     padding: 2px 12px 2px 0;
 }
 
+.orca-expr-test-slider-cell[b-oz9clie92f] {
+    width: 220px;
+}
+
+/* Orca's green, as a table's Try It. Any lighter, and Chrome makes the rest of the slider black */
+.orca-expr-test-slider-cell input[b-oz9clie92f] {
+    display: block;
+    width: 100%;
+    accent-color: color-mix(in srgb, var(--orca-color-success) 66%, #000);
+}
+
+.orca-expr-test-slider-none[b-oz9clie92f] {
+    opacity: .45;
+}
+
 /* Room for the value editor: a Hex/Dec switch, 0x and the box, or a list of a value table's entries */
 .orca-expr-test-value-cell[b-oz9clie92f] {
     width: 260px;
+}
+
+/* The unit right after the value */
+.orca-expr-test-value-unit[b-oz9clie92f] {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
 }
 
 .orca-expr-test-value[b-oz9clie92f] {
@@ -1276,6 +1442,17 @@
     font-size: 1.6rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+}
+
+.orca-expr-test-swatch[b-oz9clie92f] {
+    align-self: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.orca-expr-test-save[b-oz9clie92f] {
+    margin-left: 12px;
 }
 
 .orca-expr-test-result-none .orca-expr-test-result-value[b-oz9clie92f] {
@@ -1362,6 +1539,10 @@
 
 .orca-expr-tests-number[b-9vvu68avf1] {
     width: 80px;
+}
+
+.orca-expr-tests-choice[b-9vvu68avf1] {
+    width: 110px;
 }
 
 .orca-expr-tests-decimals[b-9vvu68avf1] {
@@ -1519,6 +1700,10 @@
 
 .orca-gauge-bar-number[b-t71wr6eifg] {
     position: absolute;
+    /* A channel's name can be long */
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     bottom: 0;
     left: -1px;
     transform: translateX(-50%);
@@ -1555,13 +1740,12 @@
     width: 170px;
 }
 
-.orca-gauge-col-number[b-t71wr6eifg] {
-    width: 120px;
+.orca-gauge-col-from[b-t71wr6eifg] {
+    width: 380px;
 }
 
-.orca-gauge-ranges th.orca-gauge-col-number[b-t71wr6eifg],
-.orca-gauge-number[b-t71wr6eifg] {
-    text-align: right;
+.orca-gauge-col-to[b-t71wr6eifg] {
+    width: 190px;
 }
 
 .orca-gauge-col-actions[b-t71wr6eifg] {
@@ -1583,8 +1767,13 @@
 }
 
 .orca-gauge-start .orca-cell-input[b-t71wr6eifg] {
+    width: 110px;
     min-width: 0;
-    text-align: right;
+}
+
+.orca-gauge-start[b-t71wr6eifg]  .orca-search-dropdown {
+    flex: 1;
+    min-width: 0;
 }
 
 .orca-gauge-start .orca-cell-input[aria-invalid="true"][b-t71wr6eifg] {
@@ -1665,9 +1854,57 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
         width: 124px;
     }
 
-    .orca-gauge-col-number[b-t71wr6eifg] {
+    .orca-gauge-col-from[b-t71wr6eifg],
+    .orca-gauge-col-to[b-t71wr6eifg] {
         width: auto;
     }
+}
+/* _content/Orca.UI/Calculations/OnOffStateDetail.razor.rz.scp.css */
+.orca-state-detail[b-0yjvm4uq7u] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.orca-node-field.orca-state-output[b-0yjvm4uq7u] {
+    flex-basis: 280px;
+}
+
+.orca-node-field.orca-state-notes[b-0yjvm4uq7u] {
+    flex: 1 1 320px;
+}
+
+.orca-state-seconds[b-0yjvm4uq7u] {
+    display: grid;
+    grid-template-columns: max-content max-content 1fr;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 14px;
+    font-size: var(--orca-font-size-sm);
+}
+
+/* A field without a message still has its place in the row */
+.orca-state-seconds label[b-0yjvm4uq7u] {
+    grid-column: 1;
+}
+
+.orca-state-number[b-0yjvm4uq7u] {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.orca-state-number input[b-0yjvm4uq7u] {
+    width: 90px;
+}
+
+.orca-node-panel > .orca-node-field-note[b-0yjvm4uq7u] {
+    margin: 10px 0 0;
+}
+
+.orca-node-panel > .orca-node-field-note:empty[b-0yjvm4uq7u] {
+    display: none;
 }
 /* _content/Orca.UI/Calculations/OptionalInputRow.razor.rz.scp.css */
 /* Measured on the row itself, wherever it sits */
@@ -1711,6 +1948,93 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     .orca-optional-input-effect[b-idp6ers4dn] {
         grid-column: 3;
         line-height: 1.5;
+    }
+}
+/* _content/Orca.UI/Calculations/PageCounterOptions.razor.rz.scp.css */
+.orca-node-field.orca-counter-page[b-mqv55qxj70] {
+    flex-basis: 180px;
+}
+/* _content/Orca.UI/Calculations/PreferredUnitsTab.razor.rz.scp.css */
+.orca-preferred-units[b-hsnkgnyj5h] {
+    padding: 12px;
+}
+
+.orca-preferred-units-apply[b-hsnkgnyj5h] {
+    margin-top: 12px;
+}
+/* _content/Orca.UI/Calculations/ScriptTab.razor.rz.scp.css */
+.orca-expr-empty[b-k2psxhaw3g] {
+    color: var(--orca-color-text-muted);
+}
+
+.orca-script-none[b-k2psxhaw3g] {
+    padding: 8px 4px;
+}
+
+.orca-script-toolbar[b-k2psxhaw3g] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-script-left-out[b-k2psxhaw3g] {
+    color: var(--orca-color-error-text, #c62828);
+}
+
+.orca-script[b-k2psxhaw3g] {
+    overflow: auto;
+    height: calc(100vh - 290px);
+    border: 1px solid var(--orca-color-border);
+    /* The names line up only in a monospaced font */
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+/* As wide as its text, so the highlight reaches the end of a long line */
+.orca-script-line[b-k2psxhaw3g] {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+}
+
+/* Stays put when long lines scroll sideways, and out of a text selection */
+.orca-script-number[b-k2psxhaw3g] {
+    position: sticky;
+    left: 0;
+    flex: none;
+    width: 48px;
+    padding-right: 10px;
+    margin-right: 10px;
+    box-sizing: border-box;
+    text-align: right;
+    color: var(--orca-color-faded);
+    background: var(--orca-color-surface);
+    border-right: 1px solid var(--orca-color-border);
+    user-select: none;
+}
+
+.orca-script-code[b-k2psxhaw3g] {
+    white-space: pre;
+}
+
+.orca-script-comment[b-k2psxhaw3g] {
+    color: var(--orca-color-faded);
+}
+
+/* Put on by revealLine: the line a link went to */
+.orca-script-line-shown[b-k2psxhaw3g] {
+    animation: orca-script-shown-b-k2psxhaw3g 2s ease-out;
+}
+
+@keyframes orca-script-shown-b-k2psxhaw3g {
+    from, 40% {
+        background-color: var(--orca-color-warning-bg);
+    }
+
+    to {
+        background-color: transparent;
     }
 }
 /* _content/Orca.UI/Calculations/SettingDetail.razor.rz.scp.css */
@@ -1811,13 +2135,6 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     gap: 6px 12px;
 }
 
-.orca-table-create[b-tke8upr0xd] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-left: auto;
-}
-
 .orca-table-heading .orca-grid-heading[b-tke8upr0xd],
 .orca-table-heading .orca-node-field-note[b-tke8upr0xd] {
     margin: 0;
@@ -1910,6 +2227,10 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
 .orca-table-grid .orca-cell-input[aria-invalid="true"][b-tke8upr0xd] {
     border-color: var(--orca-color-error);
     background: #fff5f5;
+}
+
+.orca-table-ends[b-tke8upr0xd] {
+    margin: 6px 0 0;
 }
 
 .orca-table-problems[b-tke8upr0xd] {
@@ -2067,6 +2388,41 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
 .orca-toggle-inputs[b-co6ciubfkn] {
     display: grid;
     gap: 10px;
+}
+/* _content/Orca.UI/Calculations/UnitsTable.razor.rz.scp.css */
+.orca-units[b-wz4ca220e6] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 640px;
+}
+
+.orca-units table[b-wz4ca220e6] {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orca-units td[b-wz4ca220e6] {
+    height: 32px;
+    padding: 2px 8px;
+    border-bottom: 1px solid var(--orca-color-border);
+    vertical-align: middle;
+}
+
+.orca-units select[b-wz4ca220e6] {
+    width: 280px;
+}
+
+.orca-units-all[b-wz4ca220e6] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--orca-font-size-sm);
+}
+
+.orca-units-all input[b-wz4ca220e6] {
+    margin: 0;
+    accent-color: var(--orca-color-primary-dark);
 }
 /* _content/Orca.UI/Calculations/UpDownDetail.razor.rz.scp.css */
 .orca-counter-detail[b-ui6477eray] {
@@ -6980,6 +7336,77 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     cursor: ns-resize;
     background: transparent;
 }
+/* _content/Orca.UI/Components/SearchDropDown.razor.rz.scp.css */
+.orca-search-dropdown-icon[b-m27c0bzqne] {
+    display: flex;
+    align-items: center;
+    padding-left: 9px;
+}
+
+/* A small button in the box, so it shows that it does something else than the text */
+.orca-search-dropdown-open[b-m27c0bzqne] {
+    align-self: center;
+    margin-left: 4px;
+    padding: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.orca-search-dropdown-open:hover[b-m27c0bzqne] {
+    background: color-mix(in srgb, var(--orca-color-primary) 18%, transparent);
+}
+
+/* As in Syncfusion's dropdowns: only while the pointer or the caret is in the box */
+.orca-search-dropdown-clear[b-m27c0bzqne] {
+    visibility: hidden;
+}
+
+.orca-search-dropdown:hover .orca-search-dropdown-clear[b-m27c0bzqne],
+.orca-search-dropdown:focus-within .orca-search-dropdown-clear[b-m27c0bzqne] {
+    visibility: visible;
+}
+
+/* Looks like Syncfusion's lists. Placed by SearchDropDown.razor.js */
+.orca-search-dropdown-popup[b-m27c0bzqne] {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 6px 4px;
+    max-width: calc(100vw - 16px);
+    overflow: hidden auto;
+    scroll-padding: 6px;
+    border: 1px solid #e0e0e0;
+    border-radius: 3.25px;
+    background: #fff;
+    color: #242424;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    box-shadow: rgba(0, 0, 0, 0.14) 0 8px 16px 0, rgba(0, 0, 0, 0.12) 0 0 2px 0;
+}
+
+.orca-search-dropdown-item[b-m27c0bzqne] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    margin-bottom: 2px;
+    padding: 0 16px 0 4px;
+    border-radius: 4.875px;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.orca-search-dropdown-item:hover[b-m27c0bzqne],
+.orca-search-dropdown-active[b-m27c0bzqne] {
+    background: #f5f5f5;
+}
+
+.orca-search-dropdown-empty[b-m27c0bzqne] {
+    padding: 14px;
+    font-size: 14px;
+    text-align: center;
+}
 /* _content/Orca.UI/Components/SignalValueEditor.razor.rz.scp.css */
 /* Fills its cell: the Hex/Dec switch and the 0x keep their size, the box takes the rest */
 .orca-signal-value[b-4c8swjzwv2] {
@@ -7456,6 +7883,37 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     color: var(--orca-color-text-muted);
 }
 
+.orca-connect-firmware[b-g5cln41zpv] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: 4px;
+    font-size: var(--orca-font-size-sm);
+}
+
+.orca-connect-buttons[b-g5cln41zpv] {
+    display: flex;
+    gap: .4rem;
+    margin-left: auto;
+}
+
+.orca-connect-help[b-g5cln41zpv] {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-left: 3px solid #d99a00;
+    background: #fff8e6;
+}
+
+.orca-connect-help ol[b-g5cln41zpv] {
+    margin: 4px 0 0;
+    padding-left: 18px;
+}
+
 /* Room for the bar, so the dialog doesn't jump when it shows */
 .orca-connect-result[b-g5cln41zpv] {
     min-height: 44px;
@@ -7624,9 +8082,8 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     border-top: 1px solid var(--orca-color-border);
 }
 
-.orca-node-field.orca-capacity-model[b-4zx7cz4rsh] {
-    flex-basis: 270px;
-    min-width: 0;
+.orca-capacity-known[b-4zx7cz4rsh] {
+    padding: 5px 0;
 }
 
 .orca-node-field.orca-capacity-limit[b-4zx7cz4rsh] {
@@ -7893,10 +8350,6 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     white-space: pre;
 }
 /* _content/Orca.UI/Displays/DisplayGeneralTab.razor.rz.scp.css */
-.orca-node-field.orca-display-name[b-dfexke16xy] {
-    flex-basis: 280px;
-}
-
 .orca-node-field.orca-display-type[b-dfexke16xy] {
     flex-basis: 150px;
     min-width: 0;
@@ -7939,6 +8392,11 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     width: 1px;
     margin: 4px .35rem;
     background: var(--orca-color-border);
+}
+
+.orca-display-page-off[b-dfexke16xy] {
+    color: var(--orca-color-text-muted);
+    font-style: italic;
 }
 /* _content/Orca.UI/Displays/DisplayIconsTab.razor.rz.scp.css */
 .orca-icons-shape[b-3lyv6mncz6] {
@@ -8300,24 +8758,8 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-width: 640px;
 }
 
-.orca-display-units select[b-lzl75sgiyn] {
-    width: 280px;
-}
-
-.orca-display-units-all[b-lzl75sgiyn] {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: var(--orca-font-size-sm);
-}
-
-.orca-display-units-all input[b-lzl75sgiyn] {
-    margin: 0;
-    accent-color: var(--orca-color-primary-dark);
-}
 /* _content/Orca.UI/Displays/IconLibraryDialog.razor.rz.scp.css */
 .orca-icon-library > .orca-node-input[b-4p3q5vn53w] {
     width: 100%;
@@ -8595,6 +9037,89 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
 
 .orca-monitor-grid[b-6fvyv9z9hs]  .e-gridcontent .e-content {
     height: 100% !important;
+}
+
+.orca-monitor-ok[b-6fvyv9z9hs] {
+    color: color-mix(in srgb, var(--orca-color-success) 55%, var(--orca-color-text));
+}
+
+.orca-monitor-warning[b-6fvyv9z9hs] {
+    padding-top: 0;
+    color: color-mix(in srgb, var(--orca-color-warning) 55%, var(--orca-color-text));
+}
+
+/* What was last known, while there's no connection */
+.orca-monitor-old .orca-monitor-stat dd[b-6fvyv9z9hs],
+.orca-monitor-old .orca-monitor-grid[b-6fvyv9z9hs] {
+    opacity: 0.45;
+}
+
+.orca-monitor-page[b-6fvyv9z9hs] {
+    max-width: 170px;
+    height: 24px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-bg);
+    font: inherit;
+}
+
+.orca-monitor-release[b-6fvyv9z9hs] {
+    flex: none;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-warning-bg);
+    font: inherit;
+    cursor: pointer;
+}
+/* _content/Orca.UI/Displays/MonitorValue.razor.rz.scp.css */
+.orca-monitor-value[b-972rnm92mv] {
+    padding: 0 4px;
+    border: 1px solid transparent;
+    border-radius: var(--orca-border-radius);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    cursor: pointer;
+}
+
+.orca-monitor-value:hover[b-972rnm92mv],
+.orca-monitor-value:focus-visible[b-972rnm92mv] {
+    border-color: var(--orca-color-border);
+    background: var(--orca-color-bg);
+}
+
+/* A value the user set: it isn't what the display works out */
+.orca-monitor-held[b-972rnm92mv] {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-warning-bg);
+    font-weight: 600;
+}
+
+.orca-monitor-let-go[b-972rnm92mv] {
+    padding: 0 6px;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.orca-monitor-edit[b-972rnm92mv] {
+    box-sizing: border-box;
+    width: 100%;
+    height: 24px;
+    padding: 0 4px;
+    border: 1px solid var(--orca-color-primary);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-bg);
+    font: inherit;
+    text-align: right;
 }
 /* _content/Orca.UI/Displays/Pages/CaseValues.razor.rz.scp.css */
 .orca-case-values[b-ll07q9wbci] {
@@ -10160,6 +10685,14 @@ td[b-lapx70kw24] {
 }
 
 /* Name shown after a row matched by Name, not label (e.g. "0x440  M1_Brake_Status") */
+/* A display page's number or an alarm's priority, before its name */
+[b-rgm7p7fzfe] .orca-tree-number {
+    min-width: 10px;
+    font-size: 11px;
+    text-align: right;
+    color: var(--orca-color-text-muted);
+}
+
 [b-rgm7p7fzfe] .orca-tree-match-name {
     font-size: 11px;
     color: var(--orca-color-text-muted);
@@ -12691,11 +13224,15 @@ td[b-lapx70kw24] {
     margin: .5rem 0 0;
 }
 
+.orca-rename-identifier-taken[b-7kp195bqil] {
+    margin: .5rem 0 .25rem;
+}
+
 .orca-rename-identifier-location[b-7kp195bqil] {
     font-weight: 600;
 }
 
-/* Cancel and Rename on the right */
+/* The buttons, on the right */
 .orca-rename-identifier-footer[b-7kp195bqil] {
     display: flex;
     justify-content: flex-end;
@@ -12943,6 +13480,507 @@ td[b-lapx70kw24] {
 .orca-issue-test-table[b-pyrwo3xw2q] {
     margin-top: 0.75rem;
     font-size: 0.85rem;
+}
+/* _content/Orca.UI/Keypads/KeyFace.razor.rz.scp.css */
+.orca-key-face[b-9uoye1sfbq] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #3a424a;
+    border-radius: 50%;
+    background: #22272c;
+}
+
+.orca-key-face img[b-9uoye1sfbq] {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.orca-key-face-text[b-9uoye1sfbq] {
+    font-family: var(--orca-font-nav);
+    font-size: 16px;
+    font-weight: 700;
+}
+/* _content/Orca.UI/Keypads/KeyIconPicker.razor.rz.scp.css */
+.orca-key-icon[b-ybfirao4sy] {
+    display: flex;
+    gap: 20px;
+}
+
+.orca-key-icon-side[b-ybfirao4sy] {
+    flex: 0 0 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.orca-key-icon-preview[b-ybfirao4sy] {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 6px;
+}
+
+.orca-key-icon-warning[b-ybfirao4sy] {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    border: 1px solid var(--orca-color-warning);
+    border-radius: var(--orca-border-radius);
+    background: #fff6e6;
+    font-size: var(--orca-font-size-sm);
+    text-align: left;
+}
+
+.orca-key-icon-main[b-ybfirao4sy] {
+    flex: 1;
+    min-width: 0;
+}
+
+.orca-key-icon-main h4[b-ybfirao4sy] {
+    margin: 18px 0 8px;
+    font-size: var(--orca-font-size);
+    font-weight: 700;
+    color: var(--orca-color-primary-dark);
+}
+
+.orca-key-icon-main h4:first-child[b-ybfirao4sy] {
+    margin-top: 0;
+}
+
+.orca-key-icon-main p[b-ybfirao4sy] {
+    margin: 0 0 8px;
+}
+
+/* Stands out without pointing at it: it's the first step */
+.orca-key-icon-main .orca-key-icon-store[b-ybfirao4sy] {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.orca-key-icon-main > .orca-node-input[b-ybfirao4sy] {
+    width: 100%;
+}
+
+.orca-key-icon-main .orca-key-icon-problem[b-ybfirao4sy] {
+    margin: 6px 0 0;
+    color: var(--orca-color-error-text);
+}
+
+.orca-key-icon-tiles[b-ybfirao4sy] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px;
+}
+
+.orca-key-icon-tile[b-ybfirao4sy] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #0c0e10;
+    border-radius: 50%;
+    background: #1b1f23;
+    cursor: pointer;
+}
+
+.orca-key-icon-tile[aria-pressed=true][b-ybfirao4sy] {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--orca-color-primary-dark);
+}
+
+.orca-key-icon-tile:focus-visible[b-ybfirao4sy] {
+    outline: 2px solid var(--orca-color-primary);
+    outline-offset: 4px;
+}
+
+.orca-key-icon-file[b-ybfirao4sy] {
+    position: relative;
+    overflow: hidden;
+}
+
+.orca-key-icon-file:focus-within[b-ybfirao4sy] {
+    outline: 2px solid var(--orca-color-primary-light);
+    outline-offset: 1px;
+}
+
+.orca-key-icon-file[b-ybfirao4sy]  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 0;
+}
+/* _content/Orca.UI/Keypads/KeypadDetail.razor.rz.scp.css */
+.orca-keypad-detail[b-k8si66sskb] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.orca-node-field.orca-keypad-logic[b-k8si66sskb] {
+    flex-basis: 230px;
+}
+
+.orca-node-field.orca-keypad-auto[b-k8si66sskb],
+.orca-node-field.orca-keypad-type[b-k8si66sskb] {
+    flex: 0 0 auto;
+    align-items: flex-start;
+}
+
+/* As high as the boxes beside them */
+.orca-keypad-slider[b-k8si66sskb],
+.orca-keypad-auto > .orca-keypad-swatches[b-k8si66sskb] {
+    min-height: 32px;
+}
+
+.orca-keypad-slider[b-k8si66sskb] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.orca-keypad-slider input[b-k8si66sskb] {
+    width: 120px;
+}
+
+.orca-keypad-slider span[b-k8si66sskb] {
+    width: 40px;
+}
+
+.orca-keypad-swatches[b-k8si66sskb] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.orca-keypad-swatch[b-k8si66sskb] {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #7b8794;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.orca-keypad-swatch.square[b-k8si66sskb] {
+    border-radius: 4px;
+}
+
+.orca-keypad-swatch.none[b-k8si66sskb] {
+    background: linear-gradient(135deg, #fff 45%, #c62828 46%, #c62828 54%, #fff 55%);
+}
+
+.orca-keypad-swatch[aria-pressed=true][b-k8si66sskb] {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--orca-color-primary-dark);
+}
+
+.orca-keypad-swatch:focus-visible[b-k8si66sskb] {
+    outline: 2px solid var(--orca-color-primary);
+    outline-offset: 4px;
+}
+
+.orca-keypad-color-name[b-k8si66sskb] {
+    margin-left: 4px;
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-text-muted);
+}
+
+.orca-keypad-main[b-k8si66sskb] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.orca-keypad-left[b-k8si66sskb] {
+    flex: 999 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.orca-keypad-bar[b-k8si66sskb] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    min-height: 32px;
+}
+
+.orca-keypad-scroll[b-k8si66sskb] {
+    overflow-x: auto;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: var(--orca-color-surface);
+}
+
+.orca-keypad-side[b-k8si66sskb] {
+    flex: 1 1 330px;
+    min-width: 0;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.orca-keypad-side > .orca-node-field[b-k8si66sskb] {
+    flex: none;
+}
+
+.orca-keypad-side p[b-k8si66sskb],
+.orca-keypad-side h3[b-k8si66sskb],
+.orca-keypad-side h4[b-k8si66sskb] {
+    margin: 0;
+}
+
+.orca-keypad-icon[b-k8si66sskb] {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.orca-keypad-icon-face[b-k8si66sskb] {
+    flex: none;
+    width: 64px;
+    height: 64px;
+}
+
+.orca-keypad-buttons[b-k8si66sskb] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.orca-keypad-pair[b-k8si66sskb] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.orca-keypad-pair > .orca-node-field[b-k8si66sskb] {
+    min-width: 0;
+}
+
+.orca-keypad-state[b-k8si66sskb] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-keypad-state.shown[b-k8si66sskb] {
+    border-color: var(--orca-color-primary);
+}
+
+.orca-keypad-state-top[b-k8si66sskb] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.orca-keypad-state-top label[b-k8si66sskb] {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: var(--orca-font-size-sm);
+}
+
+.orca-keypad-state-name[b-k8si66sskb] {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Close together, without the panel's gap */
+.orca-keypad-side .orca-keypad-group[b-k8si66sskb] {
+    margin: 0 0 -14px;
+    padding: 5px 8px;
+    background: #e6eef7;
+    color: var(--orca-color-primary-dark);
+    font-size: var(--orca-font-size);
+    font-weight: 700;
+}
+
+.orca-keypad-group + .orca-node-field-note[b-k8si66sskb] {
+    padding-top: 14px;
+}
+
+.orca-keypad-row[b-k8si66sskb] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 8px;
+    border-bottom: 1px solid var(--orca-color-border);
+}
+
+.orca-keypad-row + .orca-keypad-row[b-k8si66sskb] {
+    margin-top: -14px;
+}
+
+.orca-keypad-row.hit[b-k8si66sskb] {
+    background: #fff3c4;
+}
+
+.orca-keypad-row.hit .orca-keypad-row-name[b-k8si66sskb] {
+    font-weight: 700;
+}
+
+.orca-keypad-row-name[b-k8si66sskb] {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+.orca-keypad-row-name small[b-k8si66sskb] {
+    font-size: var(--orca-font-size-sm);
+    font-weight: 400;
+    color: var(--orca-color-text-muted);
+}
+
+.orca-keypad-value[b-k8si66sskb] {
+    padding: 1px 9px;
+    border-radius: 10px;
+    background: #e4e9ee;
+    color: #333;
+    font-weight: 600;
+}
+
+.orca-keypad-value.on[b-k8si66sskb] {
+    background: #1f7a43;
+    color: #fff;
+}
+
+#keypadCeremony[b-k8si66sskb] {
+    width: 130px;
+}
+/* _content/Orca.UI/Keypads/KeypadDrawing.razor.rz.scp.css */
+.orca-keypad-stage[b-6rw5b21jpt] {
+    position: relative;
+    margin: 14px auto;
+}
+
+.orca-keypad-body[b-6rw5b21jpt] {
+    position: absolute;
+    box-sizing: border-box;
+    border-radius: 26px;
+    background: #1b1f23;
+    border: 2px solid #0c0e10;
+    box-shadow: inset 0 0 0 3px #2b3137;
+}
+
+.orca-keypad-key[b-6rw5b21jpt] {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #0d0f11;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+.orca-keypad-key.selected[b-6rw5b21jpt] {
+    box-shadow: 0 0 0 3px #1b1f23, 0 0 0 5px #7db8ea;
+}
+
+.orca-keypad-key:focus-visible[b-6rw5b21jpt] {
+    outline: 2px solid #ffffff;
+    outline-offset: 6px;
+}
+
+.orca-keypad-ring[b-6rw5b21jpt] {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 5px solid var(--led, #2b3137);
+}
+
+.orca-keypad-ring.blinks[b-6rw5b21jpt] {
+    animation: orca-keypad-blink-b-6rw5b21jpt 1s steps(1) infinite;
+}
+
+.orca-keypad-ring.show[b-6rw5b21jpt] {
+    animation: orca-keypad-show-b-6rw5b21jpt 2.2s linear both;
+}
+
+.orca-keypad-ring.flash[b-6rw5b21jpt] {
+    animation: orca-keypad-flash-b-6rw5b21jpt .22s steps(1) 5;
+}
+
+@keyframes orca-keypad-blink-b-6rw5b21jpt {
+    50% { border-color: #2b3137; box-shadow: none; }
+}
+
+@keyframes orca-keypad-flash-b-6rw5b21jpt {
+    0% { border-color: #f4f7fa; }
+    50% { border-color: #2b3137; }
+}
+
+@keyframes orca-keypad-show-b-6rw5b21jpt {
+    0%, 100% { border-color: #2b3137; }
+    12% { border-color: #ff2d2d; }
+    25% { border-color: #ffd60a; }
+    38% { border-color: #1fce58; }
+    51% { border-color: #19d8e6; }
+    64% { border-color: #2f7bff; }
+    77% { border-color: #b45cff; }
+    90% { border-color: #f4f7fa; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orca-keypad-ring[b-6rw5b21jpt] {
+        animation: none !important;
+    }
+}
+
+.orca-keypad-cap[b-6rw5b21jpt] {
+    position: absolute;
+    inset: 9px;
+    pointer-events: none;
+}
+
+.orca-keypad-label[b-6rw5b21jpt] {
+    position: absolute;
+    font-family: var(--orca-font-nav);
+    font-size: var(--orca-font-size-sm);
+    line-height: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.orca-keypad-label.selected[b-6rw5b21jpt] {
+    font-weight: 700;
+}
+
+.orca-keypad-number[b-6rw5b21jpt] {
+    color: var(--orca-color-text-muted);
+    font-weight: 400;
 }
 /* _content/Orca.UI/Layout/ActionBar.razor.rz.scp.css */
 /* Same height and look as a tool window's title bar (.orca-dock-caption), so it lines up with Explorer's;
@@ -20218,15 +21256,6 @@ button.orca-mobile-back[b-hqdsqqbtxl] {
     margin-top: 3px;
 }
 
-.orca-telemetry-channel-row[b-q8dpshtybs] {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.orca-telemetry-channel-row select[b-q8dpshtybs] {
-    flex: 1 1 auto;
-}
 /* _content/Orca.UI/Track/TireCarView.razor.rz.scp.css */
 .orca-tire-car[b-1fhnbn8hnz] {
     display: flex;
