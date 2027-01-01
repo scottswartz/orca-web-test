@@ -1,13 +1,18 @@
 window.orcaField = {
     // Puts the cursor in the input next to a validation error, after jumping to it from the
     // validation grid. Works for form fields and grid cells (same container classes as the CSS).
-    focus: function (errorElement) {
-        var container = errorElement && errorElement.closest('.orca-node-field, .e-rowcell');
+    // selectsText: a new element's name, selected so typing replaces it.
+    focus: function (errorElement, selectsText) {
+        var container = errorElement && errorElement.closest('.orca-node-field, .e-rowcell, td');
         var input = container && container.querySelector('input:not([type=hidden]):not([disabled]), select, textarea');
         if (!input) { return; }
 
         input.scrollIntoView({ block: 'center', inline: 'nearest' });
         input.focus({ preventScroll: true });
+        if (selectsText) {
+            if (input.select) { input.select(); }
+            return;
+        }
 
         // Brief flash so the eye finds the field; removing first restarts it on a repeat jump
         input.classList.remove('orca-field-flash');

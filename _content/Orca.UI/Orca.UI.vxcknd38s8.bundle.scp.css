@@ -621,6 +621,34 @@
 .orca-calc-remove:hover[b-ls7zk8646y] {
     color: var(--orca-color-error-text, #c62828);
 }
+/* _content/Orca.UI/Calculations/CreatedByLink.razor.rz.scp.css */
+.orca-created-by[b-5la2qh36wa] {
+    color: var(--orca-color-primary-dark);
+}
+/* _content/Orca.UI/Calculations/CreatedChannelGrid.razor.rz.scp.css */
+.orca-created-grid[b-tfbpx96xki] {
+    width: 100%;
+    max-width: 1100px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.orca-created-grid th[b-tfbpx96xki] {
+    text-align: left;
+    padding: 6px 8px;
+}
+
+.orca-created-grid td[b-tfbpx96xki] {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--orca-color-border);
+    overflow-wrap: anywhere;
+}
+
+.orca-created-kind[b-tfbpx96xki] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
 /* _content/Orca.UI/Calculations/EnumDetail.razor.rz.scp.css */
 .orca-enum-detail[b-od2o8gnk6a] {
     display: flex;
@@ -1176,6 +1204,11 @@
 
 .orca-expr-muted[b-fbbxng0qj9] {
     color: var(--orca-color-faded, #999);
+}
+
+/* Why Data Type and Enum can't be changed */
+.orca-expr-from[b-fbbxng0qj9] {
+    font-size: 11px;
 }
 
 /* The editor with the lookups beside it; stacked when narrow */
@@ -1971,6 +2004,10 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     padding: 8px 4px;
 }
 
+.orca-script-problem[b-k2psxhaw3g] {
+    color: var(--orca-color-error-text, #c62828);
+}
+
 .orca-script-toolbar[b-k2psxhaw3g] {
     display: flex;
     align-items: center;
@@ -2068,6 +2105,100 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
 
 .orca-node-panel > .orca-node-field-note[b-2cyo4t7czh] {
     margin: 10px 0 0;
+}
+/* _content/Orca.UI/Calculations/StartupSummary.razor.rz.scp.css */
+/* RT Logic Core > Startup. The table as on Constants */
+.orca-calc-page[b-j9wbzqhx1b] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.orca-calc-empty[b-j9wbzqhx1b] {
+    color: var(--orca-color-text-muted);
+    margin: 8px 0;
+}
+
+.orca-calc-table[b-j9wbzqhx1b] {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.orca-calc-table th[b-j9wbzqhx1b] {
+    text-align: left;
+    padding: 6px 8px;
+}
+
+.orca-calc-table td[b-j9wbzqhx1b] {
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--orca-color-faded-light, #eee);
+    vertical-align: middle;
+}
+
+.orca-calc-input[b-j9wbzqhx1b] {
+    width: 100%;
+    min-height: 28px;
+    padding: 3px 6px;
+    font: inherit;
+    border: 1px solid var(--orca-color-border, #d7dde3);
+    border-radius: var(--orca-border-radius, 4px);
+    background: var(--orca-color-bg, #fff);
+}
+
+.orca-calc-number[b-j9wbzqhx1b] {
+    font-family: var(--orca-font-content);
+    text-align: right;
+}
+
+.orca-calc-remove[b-j9wbzqhx1b] {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--orca-color-text-muted);
+    padding: 4px;
+}
+
+.orca-calc-remove:hover[b-j9wbzqhx1b] {
+    color: var(--orca-color-error-text, #c62828);
+}
+
+.orca-startup-intro[b-j9wbzqhx1b] {
+    margin: 0;
+}
+
+/* Orca's rows, only shown */
+.orca-startup-keypad td[b-j9wbzqhx1b] {
+    padding: 9px 6px;
+    background: var(--orca-color-faded-light, #f7f7f7);
+}
+
+.orca-startup-keypad td:nth-child(3)[b-j9wbzqhx1b] {
+    text-align: right;
+    padding-right: 13px;
+}
+
+.orca-startup-creator[b-j9wbzqhx1b] {
+    color: var(--orca-color-primary);
+}
+
+.orca-startup-runs[b-j9wbzqhx1b] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* A link as wide as its text; elsewhere it fills its cell */
+.orca-startup-runs .orca-cell-link[b-j9wbzqhx1b] {
+    flex: none;
+    width: auto;
+    color: var(--orca-color-primary);
+}
+
+.orca-startup-add select[b-j9wbzqhx1b] {
+    width: auto;
+    min-width: 220px;
 }
 /* _content/Orca.UI/Calculations/TableDetail.razor.rz.scp.css */
 .orca-table-detail[b-tke8upr0xd] {
@@ -2278,6 +2409,37 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
 .orca-table-result strong[b-tke8upr0xd] {
     font-size: 24px;
     font-variant-numeric: tabular-nums;
+}
+
+.orca-table-ripple[b-tke8upr0xd] {
+    margin: 10px 0 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--orca-color-border);
+}
+
+.orca-table-ripple-heading[b-tke8upr0xd] {
+    margin: 0 0 4px;
+    font-size: var(--orca-font-size);
+    font-weight: 600;
+}
+
+.orca-table-ripple-row[b-tke8upr0xd] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+}
+
+.orca-table-ripple-name[b-tke8upr0xd] {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.orca-table-ripple-swatch[b-tke8upr0xd] {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
 }
 
 @container (max-width: 760px) {
@@ -3776,8 +3938,9 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     padding-bottom: 4px;
 }
 /* _content/Orca.UI/CAN/CanMessageLinkRxSummary.razor.rz.scp.css */
-/* Toolbar: Messages / Signals filters and the search on the left, HEX/DEC centered, the count on the right */
+/* Toolbar: Messages / Signals filters and the search on the left, HEX/DEC and the count on the right. In a narrow panel it takes a second line */
 .orca-rx-toolbar[b-uoevchmwyf] {
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -3801,8 +3964,14 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     margin-left: 12px;
 }
 
-.orca-rx-count[b-uoevchmwyf] {
+.orca-rx-toolbar-end[b-uoevchmwyf] {
+    display: flex;
+    align-items: center;
+    gap: 16px;
     margin-left: auto;
+}
+
+.orca-rx-count[b-uoevchmwyf] {
     white-space: nowrap;
     color: var(--orca-color-faded);
 }
@@ -3880,15 +4049,80 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
     color: var(--orca-color-text-muted);
 }
 /* _content/Orca.UI/CAN/CanMessageLinkTxSummary.razor.rz.scp.css */
+/* Toolbar: the filter, search, All On and All Off on the left, HEX/DEC and the count on the right */
+.orca-tx-toolbar[b-tm47bnnv2u] {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.orca-tx-filter-label[b-tm47bnnv2u] {
+    font-size: var(--orca-font-size-sm);
+    color: var(--orca-color-faded);
+}
+
+/* The search sits after the filter, not pushed to the far right */
+.orca-tx-search[b-tm47bnnv2u] {
+    margin-left: 12px;
+}
+
+    .orca-tx-search input[b-tm47bnnv2u] {
+        width: 240px;
+    }
+
+.orca-tx-toolbar-end[b-tm47bnnv2u] {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+}
+
+.orca-tx-count[b-tm47bnnv2u] {
+    white-space: nowrap;
+    color: var(--orca-color-faded);
+}
+
+/* The grid's wrapper: sized by orcaLayout.fillHeight; the tree grid fills it */
+.orca-tx-grid[b-tm47bnnv2u] {
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+}
+
+/* Message names read as headings, and signal rows are gray from the Name column's indent on, as in the Rx list. The selected row keeps its
+   own highlight */
+.orca-tx-grid[b-tm47bnnv2u]  .orca-tx-message-name {
+    font-weight: 600;
+}
+
+.orca-tx-grid[b-tm47bnnv2u]  tr.orca-tx-signal-row > td:not(.orca-tx-switch-cell):not(.e-active) {
+    background-color: #dde2e7;
+}
+
+.orca-tx-grid[b-tm47bnnv2u]  tr.orca-tx-signal-row > td.orca-tx-name-cell:not(.e-active) {
+    background: linear-gradient(to right, transparent 34px, #dde2e7 34px);
+}
+
+.orca-tx-grid[b-tm47bnnv2u]  tr.orca-tx-signal-row > td.orca-tx-switch-cell {
+    background-color: #fff !important;
+}
+
 /* A Tx link whose message doesn't exist (or is a duplicate): red, with the problem on hover */
-.orca-tx-bad[b-tm47bnnv2u] {
+.orca-tx-grid[b-tm47bnnv2u]  .orca-tx-bad {
     color: var(--orca-color-error-text);
     white-space: nowrap;
 }
 
-    .orca-tx-bad .e-icons[b-tm47bnnv2u] {
+    .orca-tx-grid[b-tm47bnnv2u]  .orca-tx-bad .e-icons {
         font-size: 12px;
     }
+/* _content/Orca.UI/CAN/CanMessagesGrid.razor.rz.scp.css */
+/* The CAN FD toggle, beside the buttons */
+.orca-message-fd[b-dwoekt3dep] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 4px;
+}
 /* _content/Orca.UI/CAN/CanMessageSignalsSummary.razor.rz.scp.css */
 /* Guided Add stands out from the plain toolbar buttons */
 .orca-guided-add-btn[b-9xsk7m9ogw] {
@@ -5026,6 +5260,82 @@ td.orca-gauge-meaning[b-t71wr6eifg] {
 .orca-value-table-hint[b-pqmq9pe1jf] {
     font-size: var(--orca-font-size-sm);
     color: var(--orca-color-text-muted);
+}
+/* _content/Orca.UI/CAN/CommandSequenceDetail.razor.rz.scp.css */
+.orca-sequence-notes[b-y0qlch29q0] {
+    flex: 1 1 300px;
+}
+
+.orca-sequence-run[b-y0qlch29q0] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.orca-sequence-step-header[b-y0qlch29q0] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.orca-sequence-number[b-y0qlch29q0] {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-weight: 600;
+    color: #fff;
+    background: var(--orca-color-primary);
+}
+
+.orca-sequence-command[b-y0qlch29q0] {
+    font-weight: 600;
+}
+
+.orca-sequence-step-buttons[b-y0qlch29q0] {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.orca-sequence-sent[b-y0qlch29q0] {
+    color: var(--orca-color-success);
+}
+
+.orca-sequence-error[b-y0qlch29q0] {
+    color: var(--orca-color-error-text);
+}
+
+.orca-sequence-timing[b-y0qlch29q0] {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--orca-color-border);
+}
+
+.orca-sequence-timing input[b-y0qlch29q0] {
+    max-width: 140px;
+}
+
+.orca-sequence-add select[b-y0qlch29q0] {
+    width: auto;
+    min-width: 220px;
+}
+
+/* The editors are borderless for grid cells; here they need to look like boxes, as on Send Command */
+.orca-node-fields[b-y0qlch29q0]  .orca-cell-input,
+.orca-node-fields[b-y0qlch29q0]  .orca-cell-select {
+    height: 30px;
+    padding: 2px 10px;
+    border: 1px solid var(--orca-color-faded-medium);
+    border-radius: var(--orca-border-radius);
+}
+
+.orca-node-panel + .orca-node-panel[b-y0qlch29q0],
+.orca-sequence-add[b-y0qlch29q0] {
+    margin-top: 12px;
 }
 /* _content/Orca.UI/CAN/DBC/DbcExport.razor.rz.scp.css */
 .orca-dbc-export[b-7ijyeie9i7] {
@@ -10563,13 +10873,12 @@ td[b-lapx70kw24] {
 }
 
 .orca-explorer-tree-filter[b-rgm7p7fzfe] {
-    flex: 0 0 35%;
-    min-width: 0;
+    flex: 0 0 auto;
 }
 
-    /* Same text size as the search box beside it, and less right padding, so "Embedded" fits */
+    /* Same text size as the search box beside it, and as wide as "CAN & Logic" */
     .orca-explorer-tree-filter select[b-rgm7p7fzfe] {
-        width: 100%;
+        width: auto;
         padding-right: 4px;
         font-size: var(--orca-font-size-sm);
     }
@@ -10663,6 +10972,18 @@ td[b-lapx70kw24] {
     .orca-explorer-tree-search-status.empty[b-rgm7p7fzfe] {
         color: var(--orca-color-error);
     }
+
+/* Matches the filter hides: shows everything */
+.orca-explorer-tree-search-all[b-rgm7p7fzfe] {
+    margin-left: .4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--orca-color-primary);
+    text-decoration: underline;
+    cursor: pointer;
+}
 
 /* The tree's own scroll area (both directions), below the fixed Project bar and filter */
 .orca-explorer-tree-scroll[b-rgm7p7fzfe] {
@@ -13874,6 +14195,56 @@ td[b-lapx70kw24] {
 
 #keypadCeremony[b-k8si66sskb] {
     width: 130px;
+}
+
+.orca-node-field.orca-keypad-prefix[b-k8si66sskb] {
+    flex: 0 1 150px;
+}
+
+.orca-keypad-problem[b-k8si66sskb] {
+    color: var(--orca-color-error-text);
+}
+
+/* A box like the others, with the kind of channel in it, as in the lookup */
+.orca-keypad-channel-box[b-k8si66sskb] {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    border: 1px solid var(--orca-color-border);
+    border-radius: var(--orca-border-radius);
+    background: #fff;
+}
+
+.orca-keypad-channel-box:focus-within[b-k8si66sskb] {
+    border-color: var(--orca-color-primary);
+}
+
+.orca-keypad-channel-box input[b-k8si66sskb] {
+    flex: 1;
+    min-width: 0;
+    padding: 3px 8px;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+}
+
+.orca-keypad-channel-box input[b-k8si66sskb]::placeholder {
+    color: var(--orca-color-text-muted);
+    opacity: 1;
+}
+
+.orca-keypad-channel-icon[b-k8si66sskb] {
+    display: flex;
+    margin-left: 4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+}
+
+button.orca-keypad-channel-icon:hover[b-k8si66sskb] {
+    background: color-mix(in srgb, var(--orca-color-primary) 18%, transparent);
 }
 /* _content/Orca.UI/Keypads/KeypadDrawing.razor.rz.scp.css */
 .orca-keypad-stage[b-6rw5b21jpt] {
